@@ -5,29 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dengue em Campinas: quando sobe e quanto antes dá para ver | Luan Carvalho</title>
 <meta name="description" content="Painel com $casos casos prováveis de dengue em Campinas, temporadas $periodo: quando a dengue sobe, quantas temporadas viram epidemia e quanto antes dá para prever.">
-<meta name="theme-color" content="#ECEEE9">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='16' width='6' height='12' fill='%2318202D'/%3E%3Crect x='13' y='9' width='6' height='19' fill='%23F2C230'/%3E%3Crect x='22' y='4' width='6' height='24' fill='%2318202D'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F3EEE3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231E2A26'/%3E%3Crect x='6' y='8' width='5' height='5' fill='%23EEAA78'/%3E%3Crect x='13.5' y='8' width='5' height='5' fill='%23B4432B'/%3E%3Crect x='21' y='8' width='5' height='5' fill='%23EEAA78'/%3E%3Crect x='6' y='15.5' width='5' height='5' fill='%23B4432B'/%3E%3Crect x='13.5' y='15.5' width='5' height='5' fill='%23F1EADC'/%3E%3Crect x='21' y='15.5' width='5' height='5' fill='%23B4432B'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&family=Public+Sans:wght@400..750&display=swap">
 <style>
-/* Mesma família visual do portfólio (carvalhoo3.github.io): papel frio, tinta grafite,
-   cobalto para ação e marca-texto amarelo só no dado que importa.
-   Detalhe próprio deste painel: o calendário da dengue, uma linha por temporada. */
+/* Identidade própria deste painel, de boletim de vigilância: papel quente, tinta
+   verde-escura, terracota para epidemia (a mesma rampa de calor do calendário) e
+   verde-água só para o que está em andamento ou em destaque. Títulos em serifa
+   (Fraunces), texto em Public Sans. Os nomes das variáveis ficaram os antigos
+   (--cobalto, --marca-texto) para não mexer no JavaScript. */
 :root {
-  --papel: #ECEEE9;
-  --papel-2: #E1E5DE;
-  --folha: #F7F8F5;
-  --tinta: #18202D;
-  --grafite: #475163;
-  --linha: rgba(24, 32, 45, 0.16);
-  --linha-forte: rgba(24, 32, 45, 0.32);
-  --cobalto: #2B45D8;
-  --cobalto-escuro: #1F34AE;
-  --marca-texto: #F2C230;
-  --abaixo: #7D8696;
+  --papel: #F3EEE3;
+  --papel-2: #E7DFCF;
+  --folha: #FBF8F1;
+  --tinta: #1E2A26;
+  --grafite: #4F5A55;
+  --linha: rgba(30, 42, 38, 0.15);
+  --linha-forte: rgba(30, 42, 38, 0.32);
+  --cobalto: #B4432B;
+  --cobalto-escuro: #8E3020;
+  --marca-texto: #7FC8BC;
+  --abaixo: #8C9187;
 
-  --fonte: "Schibsted Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --fonte: "Public Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --fonte-titulo: "Fraunces", Georgia, "Times New Roman", serif;
   --texto: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
   --pequeno: 0.875rem;
   --mini: 0.8125rem;
@@ -56,7 +59,7 @@ td.num { font-variant-numeric: tabular-nums; }
 a { color: var(--cobalto); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a:hover { color: var(--cobalto-escuro); text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--cobalto); outline-offset: 3px; border-radius: 2px; }
-h1, h2, h3 { margin: 0; line-height: 1.08; font-weight: 750; letter-spacing: -0.025em; text-wrap: balance; }
+h1, h2, h3 { margin: 0; line-height: 1.08; font-family: var(--fonte-titulo); font-weight: 650; letter-spacing: -0.015em; text-wrap: balance; font-variation-settings: "opsz" 96; }
 p { margin: 0 0 1em; max-width: 64ch; text-wrap: pretty; }
 .pular { position: absolute; left: 1rem; top: -4rem; z-index: 30; background: var(--tinta); color: var(--papel); padding: 0.75rem 1rem; text-decoration: none; }
 .pular:focus { top: 1rem; color: var(--papel); }
@@ -86,7 +89,7 @@ p { margin: 0 0 1em; max-width: 64ch; text-wrap: pretty; }
 /* Topo */
 .topo { padding: clamp(2rem, 1.5rem + 3vw, 4rem) 0 0; }
 .sobrelinha { margin: 0 0 0.9rem; font-size: var(--pequeno); font-weight: 600; color: var(--grafite); }
-.topo h1 { font-size: var(--display); letter-spacing: -0.045em; line-height: 0.98; max-width: 20ch; margin-bottom: 1.1rem; }
+.topo h1 { font-size: var(--display); letter-spacing: -0.03em; line-height: 1; max-width: 20ch; margin-bottom: 1.1rem; }
 .lide { font-size: clamp(1.0625rem, 0.95rem + 0.6vw, 1.3125rem); line-height: 1.45; max-width: 52ch; }
 .grifo {
   background: linear-gradient(transparent 58%, var(--marca-texto) 58%, var(--marca-texto) 92%, transparent 92%);
@@ -97,7 +100,8 @@ p { margin: 0 0 1em; max-width: 64ch; text-wrap: pretty; }
 .indicadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr)); margin: 2rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--linha); }
 .indicadores li { display: grid; gap: 0.3rem; align-content: start; padding: 1.25rem 1.25rem 1.25rem 0; border-bottom: 1px solid var(--linha); }
 .ind-rotulo { font-size: var(--pequeno); font-weight: 600; color: var(--grafite); }
-.ind-valor { font-size: var(--numero); font-weight: 750; letter-spacing: -0.04em; line-height: 1; }
+.ind-valor { font-family: var(--fonte-titulo); font-size: var(--numero); font-weight: 650; letter-spacing: -0.02em; line-height: 1; }
+.ind-ic { font-size: var(--mini); font-weight: 650; color: var(--tinta); }
 .ind-valor small { font-size: 0.5em; letter-spacing: 0; font-weight: 600; margin-left: 0.15em; }
 .ind-contexto { font-size: var(--mini); color: var(--grafite); line-height: 1.45; max-width: 28ch; }
 
@@ -184,7 +188,7 @@ button.barra { cursor: pointer; }
 .dica {
   position: fixed; z-index: 40; left: 0; top: 0; pointer-events: none; max-width: min(18rem, calc(100vw - 2rem));
   padding: 0.6rem 0.75rem; border-radius: var(--raio); background: var(--tinta); color: var(--papel);
-  font-size: var(--mini); line-height: 1.45; box-shadow: 0 8px 24px rgba(24, 32, 45, 0.22);
+  font-size: var(--mini); line-height: 1.45; box-shadow: 0 8px 24px rgba(30, 42, 38, 0.22);
   opacity: 0; transition: opacity 120ms;
 }
 .dica.visivel { opacity: 1; }
@@ -310,7 +314,7 @@ img.reserva + img.reserva { margin-top: 1rem; }
 
 <header class="cabecalho">
   <a class="marca" href="https://carvalhoo3.github.io/" aria-label="Luan Carvalho, voltar ao portfólio">
-    <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="16" width="6" height="12" fill="currentColor"/><rect x="13" y="9" width="6" height="19" fill="#F2C230"/><rect x="22" y="4" width="6" height="24" fill="currentColor"/></svg>
+    <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="7" height="7" fill="#EEAA78"/><rect x="12.5" y="7" width="7" height="7" fill="#B4432B"/><rect x="22" y="7" width="7" height="7" fill="currentColor"/><rect x="3" y="17" width="7" height="7" fill="#B4432B"/><rect x="12.5" y="17" width="7" height="7" fill="currentColor"/><rect x="22" y="17" width="7" height="7" fill="#EEAA78"/></svg>
     <span>Luan Carvalho <small>· caderno</small></span>
   </a>
   <nav aria-label="Seções do painel">
@@ -352,7 +356,7 @@ img.reserva + img.reserva { margin-top: 1rem; }
       <li><span class="ind-rotulo">Casos prováveis</span><span class="ind-valor">$casos_curto</span><span class="ind-contexto">Moradores de Campinas, $periodo. $obitos óbitos por dengue.</span></li>
       <li><span class="ind-rotulo">Nas $n_epidemias epidemias</span><span class="ind-valor">$pct_casos_epidemias<small>%</small></span><span class="ind-contexto">dos casos ficaram em $n_epidemias das $temporadas temporadas, as de 20 mil casos ou mais.</span></li>
       <li><span class="ind-rotulo">Semana típica do pico</span><span class="ind-valor">$pico_tipico</span><span class="ind-contexto">Mediana das temporadas, perto de $pico_tipico_data. Nas epidemias, entre a $pico_epid_min e a $pico_epid_max.</span></li>
-      <li><span class="ind-rotulo">Erro da previsão no fim de fevereiro</span><span class="ind-valor">$erro_se8<small>vezes</small></span><span class="ind-contexto">Sem olhar os casos, o erro típico seria de $erro_sem_dado vezes. Testado em temporadas que o modelo não viu.</span></li>
+      <li><span class="ind-rotulo">Erro da previsão no fim de fevereiro</span><span class="ind-valor">$erro_se8<small>vezes</small></span><span class="ind-ic">IC 95%: $erro_se8_ic_inf a $erro_se8_ic_sup vezes</span><span class="ind-contexto">Sem olhar os casos, o erro típico seria de $erro_sem_dado vezes. Testado em temporadas que o modelo não viu.</span></li>
     </ul>
   </section>
 
@@ -425,7 +429,8 @@ img.reserva + img.reserva { margin-top: 1rem; }
       <span class="num">Pergunta 3</span>
       <h2 id="s3">Quanto antes dá para ver o surto chegando?</h2>
       <p class="resposta">No fim de fevereiro. Com os casos das semanas 1 a 8, uma regressão simples erra tipicamente <strong>$erro_se8 vezes</strong> para mais ou para menos, cerca de $semanas_antes_se8 semanas antes do pico típico. Com os casos de agosto a dezembro, erra $erro_agodez vezes, pior do que não olhar nada ($erro_sem_dado vezes).</p>
-      <p class="apoio">Cada temporada foi prevista por um modelo ajustado sem ela. São só $temporadas temporadas, então é uma régua aproximada, boa para separar "temporada pequena" de "epidemia".</p>
+      <p class="apoio">Cada temporada foi prevista por um modelo ajustado sem ela. O intervalo de 95% do erro, por bootstrap, vai de $erro_se8_ic_inf a $erro_se8_ic_sup vezes. Contra chutar a média, o modelo ganhou em $melhor_que_media_se8 de $temporadas temporadas (teste exato pareado, p = $p_se8_uni unilateral e $p_se8_bi bilateral).</p>
+      <p class="apoio">Como alarme de epidemia (20 mil casos ou mais), acertou $acerto_epid_se8 de $temporadas temporadas (intervalo exato: $acerto_epid_ic_inf% a $acerto_epid_ic_sup%) e deixou passar $epid_perdidas.</p>
     </div>
     <div class="painel">
       <div class="bloco">
@@ -519,7 +524,7 @@ img.reserva + img.reserva { margin-top: 1rem; }
       <ol class="linha-tempo">
         <li><span class="quando">Agosto a dezembro</span><b>Vigiar, sem tirar conclusão</b><p>Os casos desse período não dizem o tamanho da temporada.</p></li>
         <li><span class="quando">Janeiro e fevereiro</span><b>Agir contra criadouros e comunicar</b><p>É quando a curva começa a se formar.</p></li>
-        <li class="chave"><span class="quando">Fim de fevereiro (semana 8)</span><b>Rodar a conta e decidir</b><p>Erro típico de $erro_se8 vezes, com cerca de $semanas_antes_se8 semanas até o pico típico.</p></li>
+        <li class="chave"><span class="quando">Fim de fevereiro (semana 8)</span><b>Rodar a conta e decidir</b><p>Erro típico de $erro_se8 vezes (IC 95%: $erro_se8_ic_inf a $erro_se8_ic_sup), com cerca de $semanas_antes_se8 semanas até o pico típico.</p></li>
         <li><span class="quando">Março a maio</span><b>Pico e atendimento</b><p>Pico típico na semana $pico_tipico, perto de $pico_tipico_data.</p></li>
       </ol>
       <ul class="quem" aria-label="Para quem contrata em Campinas">
@@ -543,7 +548,8 @@ img.reserva + img.reserva { margin-top: 1rem; }
         <div><dt>Licença</dt><dd>Creative Commons Atribuição (CC BY), conforme a <a href="https://dadosabertos.saude.gov.br/dataset/arboviroses-dengue">página do conjunto</a>. Por ser dado federal aberto, vale também o <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm">Decreto 8.777/2016</a>, que libera o reuso citando a fonte. O aviso CC BY-ND 3.0 do rodapé do portal vale para os textos e as páginas do site; os dados têm licença própria (CC BY). Este projeto usa só os dados e publica apenas números agregados.</dd></div>
         <div><dt>Período</dt><dd>Temporadas de agosto a julho, de $periodo, mais a $temporada_atual até a semana $semana_atual de 2026. Contados pelo município onde a pessoa mora e pela semana dos primeiros sintomas.</dd></div>
         <div><dt>Caso provável</dt><dd>Toda notificação, menos as descartadas, como faz o Ministério da Saúde. Nenhum dado pessoal foi guardado: só município, semana, classificação, internação e evolução.</dd></div>
-        <div><dt>Previsão</dt><dd>Regressão linear entre o logaritmo dos casos até o corte e o logaritmo do total da temporada, testada deixando uma temporada de fora de cada vez. O erro é o fator entre previsto e real (2 = metade ou o dobro).</dd></div>
+        <div><dt>Previsão</dt><dd>Regressão linear entre o logaritmo dos casos até o corte e o logaritmo do total da temporada, testada deixando uma temporada de fora de cada vez. Os casos até cada corte vêm de uma consulta SQL com CTE e funções de janela (sql/07_acumulado_por_corte.sql). O erro é o fator entre previsto e real (2 = metade ou o dobro).</dd></div>
+        <div><dt>Estatística</dt><dd>Intervalo de 95% do erro mediano por bootstrap ($sorteios sorteios das temporadas, semente fixa). Comparação com chutar a média nas mesmas temporadas, por teste exato de permutação pareado. Acerto de epidemia com intervalo exato de Clopper-Pearson.</dd></div>
         <div><dt>Cuidados</dt><dd>São só $temporadas temporadas. O SINAN não traz chuva nem temperatura. Os dados de 2026 são preliminares e os casos entram com atraso. Sem população, os números são contagens, não taxas. Esta página descreve o histórico e não traz orientação médica.</dd></div>
       </dl>
       <div class="acoes">
@@ -724,10 +730,10 @@ img.reserva + img.reserva { margin-top: 1rem; }
   var porTemp = {}; TEMP.forEach(function (t) { porTemp[t.ano] = t; });
 
   // ---------- 0. calendário da dengue ----------
-  // rampa sequencial de um tom só: papel -> cobalto -> azul-noite
-  var RAMPA = [[225, 229, 222], [151, 166, 236], [43, 69, 216], [16, 24, 92]];
+  // rampa sequencial de calor: papel -> pêssego -> terracota -> vinho
+  var RAMPA = [[231, 223, 207], [238, 170, 120], [180, 67, 43], [74, 20, 14]];
   function cor(t) {
-    if (t <= 0) return "rgb(225,229,222)";
+    if (t <= 0) return "rgb(231,223,207)";
     t = Math.min(t, 1) * (RAMPA.length - 1);
     var i = Math.min(Math.floor(t), RAMPA.length - 2), f = t - i, a = RAMPA[i], b = RAMPA[i + 1];
     return "rgb(" + [0, 1, 2].map(function (k) { return Math.round(a[k] + (b[k] - a[k]) * f); }).join(",") + ")";
@@ -881,15 +887,17 @@ img.reserva + img.reserva { margin-top: 1rem; }
     desenharBarras(document.getElementById("graf-prev"), PREV.map(function (p) {
       var v = erro ? p.erro_mediano_fator : p.pct_dentro_de_2x;
       return { nome: p.corte === "ago a dez" ? "Agosto a dezembro" : "Janeiro até a semana " + p.semana_corte, valor: v,
-        rotulo: erro ? num(v, 1) + "×" : num(v, 0) + "%", abaixo: p.erro_mediano_fator > base, marcada: p.semana_corte === 8,
+        rotulo: erro ? num(v, 2) + "×" : num(v, 0) + "%", abaixo: p.erro_mediano_fator > base, marcada: p.semana_corte === 8,
         dica: [p.corte === "ago a dez" ? "Casos de agosto a dezembro" : "Casos de janeiro até a semana " + p.semana_corte,
-          "erro típico: " + num(p.erro_mediano_fator, 1) + " vezes", "dentro do dobro em " + num(p.pct_dentro_de_2x, 0) + "% das temporadas",
+          "erro típico: " + num(p.erro_mediano_fator, 2) + " vezes (IC 95%: " + num(p.erro_ic95_inferior, 2) + " a " + num(p.erro_ic95_superior, 2) + ")",
+          "dentro do dobro em " + num(p.pct_dentro_de_2x, 0) + "% das temporadas",
+          "melhor que a média em " + p.temporadas_melhor_que_media + " de " + TEMP.length + " temporadas (p = " + num(p.p_vs_media_unilateral, 3) + ", unilateral)",
           "correlação (em log): " + num(p.correlacao_log, 2),
           p.semanas_antes_do_pico === null ? "antes de janeiro" : "cerca de " + p.semanas_antes_do_pico + " semanas antes do pico típico"] };
     }), max, erro ? base : null, medida);
     legenda(document.getElementById("prev-legenda"), (erro ? [
       { cor: "var(--cobalto)", texto: "melhor que chutar a média" }, { cor: "var(--abaixo)", texto: "pior que chutar a média" },
-      { classe: "tracejado", texto: "chutar a média: " + num(base, 1) + "×" }] : [
+      { classe: "tracejado", texto: "chutar a média: " + num(base, 2) + "×" }] : [
       { cor: "var(--cobalto)", texto: "melhor que chutar a média" }, { cor: "var(--abaixo)", texto: "pior que chutar a média" }])
       .concat([{ cor: "var(--marca-texto)", texto: "fim de fevereiro (semana 8)" }]));
   }
@@ -943,7 +951,7 @@ img.reserva + img.reserva { margin-top: 1rem; }
     var alvo = document.getElementById("graf-disp"); alvo.textContent = ""; alvo.appendChild(svg);
     var tit = document.getElementById("disp-titulo"); tit.textContent = "";
     tit.appendChild(document.createTextNode(selCorte.options[selCorte.selectedIndex].text + " contra o total da temporada"));
-    tit.appendChild(el("span", null, "Correlação (em log) " + num(p.correlacao_log, 2) + ". Erro típico testado: " + num(p.erro_mediano_fator, 1) + " vezes."));
+    tit.appendChild(el("span", null, "Correlação (em log) " + num(p.correlacao_log, 2) + ". Erro típico testado: " + num(p.erro_mediano_fator, 2) + " vezes."));
   }
   legenda(document.getElementById("disp-legenda"), [
     { cor: "var(--cobalto)", texto: "epidemia" }, { cor: "var(--abaixo)", texto: "temporada menor" }, { classe: "tracejado", texto: "reta ajustada" }]);

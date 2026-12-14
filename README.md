@@ -1,38 +1,50 @@
-# Dengue em Campinas: em que mês dá para saber se vem epidemia
+# Dengue em Campinas: dá para saber em fevereiro se vem epidemia?
 
 Português | [English](README.en.md)
 
-No fim de fevereiro. Com os casos de janeiro até a semana 8, uma regressão simples prevê o tamanho da temporada com erro típico de cerca de 1,9 vezes para mais ou para menos, contra 4,0 vezes de quem só chuta a média, e a resposta chega umas 7 semanas antes do pico típico. A primeira régua que testei, com os casos de agosto a dezembro, errou 7,9 vezes: pior do que não olhar dado nenhum.
+Dá, com margem larga. Com os casos de janeiro até a semana epidemiológica 8 (fim de fevereiro), uma regressão simples prevê o tamanho da temporada com erro típico de **1,95 vezes** para mais ou para menos (intervalo de 95% por bootstrap: 1,49 a 2,98 vezes). Quem só chuta a média das outras temporadas erra 3,96 vezes. Como alarme de epidemia, a conta acertou 11 das 13 temporadas (intervalo exato de 95%: 55% a 98%), nunca chamou de epidemia uma temporada menor e deixou passar duas: 2013/14 e 2018/19. A resposta chega cerca de 7 semanas antes do pico típico, que cai perto de 12 de abril.
 
-A base são 340.187 casos prováveis de dengue em 13 temporadas (2013/14 a 2025/26), das notificações do SINAN. O calendário interativo, as temporadas e a régua de previsão estão no [painel](https://carvalhoo3.github.io/dengue-campinas/painel.html).
+São 340.187 casos prováveis de dengue de moradores de Campinas em 13 temporadas (2013/14 a 2025/26), das notificações do SINAN. O calendário semana a semana, as temporadas e o teste da previsão estão no [painel interativo](https://carvalhoo3.github.io/dengue-campinas/painel.html).
 
 ![Calendário da dengue em Campinas: cada linha é uma temporada, e a cor escura se repete de março a maio](graficos/calendario_dengue.png)
 
-Abaixo está o caminho até essa resposta, na ordem das dúvidas.
+## Por que fevereiro
 
-## 1. O que baixei e o que deixei de fora
+Quem organiza plantão, estoque de soro e testes e mutirão contra criadouros precisa decidir antes do pico, e o pico de Campinas é previsível no calendário. Nas 5 temporadas de epidemia (20 mil casos ou mais), ele caiu entre as semanas 14 e 19 (de 5 de abril a 10 de maio, no calendário de 2026), e de 74,0% a 92,7% dos casos ficaram entre março e maio. Essas 5 temporadas somam 88,5% de todos os casos do período; a maior, 2023/24, teve 120.005 casos e 8.518 numa só semana. Fora delas, nenhuma passou de 10.858.
 
-Os dados vêm do conjunto [Arboviroses: Dengue, no Portal de Dados Abertos do SUS](https://dadosabertos.saude.gov.br/dataset/arboviroses-dengue) (SINAN, Ministério da Saúde): um CSV compactado por ano, de `DENGBR13.csv.zip` a `DENGBR26.csv.zip`, baixados em 07/12/2026. Cada linha é uma notificação.
+O que muda de um ano para outro é o tamanho. A pergunta que guiou o projeto foi: qual é a semana mais cedo em que os próprios casos já dizem se a temporada vai ser uma epidemia, e com que erro?
 
-Licença: a página do conjunto traz "Creative Commons Atribuição" (CC BY). Como dado aberto do governo federal, vale também o [Decreto 8.777/2016](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm) (art. 2º, III, e art. 3º, IV): reuso livre, citando a fonte. O rodapé do portal mostra outro aviso, Creative Commons Atribuição-SemDerivações 3.0 (CC BY-ND 3.0), que vale para os textos e as páginas do site; os dados do conjunto têm licença própria (CC BY). A primeira versão deste README só citava a CC BY, e acrescentei essa explicação num commit separado. O projeto usa só os dados, não copia texto do site e publica apenas números agregados. Fonte citada: SINAN, Ministério da Saúde.
+## Tentativa 1: o fim do ano anterior
 
-Do arquivo, o `analise.py` guarda só município, semana dos primeiros sintomas, classificação, internação e evolução. Nada que identifique uma pessoa entra no banco SQLite, que fica em `dados/`, fora do Git.
+O aviso mais cedo possível seria olhar agosto a dezembro. Ajustei uma reta entre o logaritmo dos casos até o corte e o logaritmo do total da temporada (as temporadas vão de 286 a 120.005 casos, por isso o log) e previ cada temporada com um modelo ajustado sem ela, a validação "deixa uma de fora". O erro é medido em vezes: 2 vezes quer dizer que a previsão deu metade ou o dobro do real.
 
-## 2. Decidir o que conta como caso
+Deu errado. A correlação em log ficou em 0,45 e o erro típico em 7,91 vezes, pior do que chutar a média. Em 2018/19 foram 73 casos de agosto a dezembro, e a temporada fechou com 26.139.
 
-Os arquivos anuais não seguem o mesmo padrão. Alguns anos (2014, 2015 e de 2022 em diante) já vêm sem as notificações descartadas, e os outros trazem tudo. Escolhi chamar de caso provável toda notificação que a vigilância não descartou (classificação diferente de 5), a regra dos boletins do Ministério da Saúde, porque ela dá o mesmo resultado nos dois formatos. O arquivo de 2013 usa a classificação antiga (dengue clássica, com complicações, hemorrágica) e também entra por essa regra.
+## Tentativa 2: janeiro, de duas em duas semanas
 
-A temporada vai da semana epidemiológica 31 (começo de agosto) até a semana 30 do ano seguinte, porque a dengue sobe no verão e atravessa a virada do ano. O filtro é o município de residência: Campinas, código IBGE 350950. Os outros 19 municípios da Região Metropolitana e o resto do estado entram só para comparação.
+Mudei o corte para os casos de janeiro em diante e fui avançando a semana. O resultado completo está em [`resultados/08_previsao_tamanho.csv`](resultados/08_previsao_tamanho.csv):
 
-## 3. O calendário se repete
+| Casos usados | Semanas até o pico típico | Erro típico | IC 95% (bootstrap) | Ganhou da média | p (unilateral) | Acertou epidemia ou não |
+|---|---|---|---|---|---|---|
+| agosto a dezembro | | 7,91 vezes | 1,91 a 10,14 | 8 de 13 | 0,569 | 8 de 13 |
+| janeiro até a semana 2 | 13 | 4,92 vezes | 1,82 a 5,53 | 7 de 13 | 0,161 | 10 de 13 |
+| janeiro até a semana 4 | 11 | 3,08 vezes | 1,68 a 5,62 | 7 de 13 | 0,122 | 10 de 13 |
+| janeiro até a semana 6 | 9 | 2,37 vezes | 1,70 a 4,54 | 8 de 13 | 0,074 | 11 de 13 |
+| **janeiro até a semana 8** | **7** | **1,95 vezes** | **1,49 a 2,98** | **8 de 13** | **0,039** | **11 de 13** |
+| janeiro até a semana 10 | 5 | 1,87 vezes | 1,38 a 2,49 | 9 de 13 | 0,015 | 11 de 13 |
+| janeiro até a semana 12 | 3 | 1,53 vezes | 1,14 a 2,12 | 12 de 13 | 0,004 | 12 de 13 |
 
-Cinco temporadas passaram de 20 mil casos (2013/14, 2014/15, 2018/19, 2023/24 e 2024/25) e somam 88,5% de todos os casos do período. A maior, 2023/24, teve 120.005 casos e 8.518 numa só semana; fora das cinco, nenhuma passou de 10.858. Nessas epidemias o pico caiu sempre entre as semanas 14 e 19 (de 5 de abril a 10 de maio, no calendário de 2026), e de 74,0% a 92,7% dos casos ficaram entre as semanas 9 e 22, de março a maio. Somando as 13 temporadas, a semana mediana do pico é a 15, perto de 12 de abril.
+O erro cai a cada corte, e a folga até o pico também. Fiquei com a semana 8.
 
-Para achar o pico de cada temporada, a consulta [`sql/01_temporadas.sql`](sql/01_temporadas.sql) conta os casos por semana numa CTE, com `LEFT JOIN` num calendário para que semana sem caso entre com zero, e depois ordena as semanas de cada temporada com uma função de janela. A semana que fica na posição 1 é o pico, e a mesma janela soma o total da temporada:
+![Erro típico da previsão em cada ponto de corte, com o intervalo de 95% de cada um](graficos/antecedencia.png)
+
+## A consulta que alimenta a previsão
+
+Os casos acumulados até cada corte saem de [`sql/07_acumulado_por_corte.sql`](sql/07_acumulado_por_corte.sql), que o `analise.py` roda no SQLite antes de ajustar a regressão. A primeira CTE conta os casos por semana, com `LEFT JOIN` num calendário para que semana sem caso entre com zero. A segunda usa duas funções de janela: uma soma acumulada dentro de cada pedaço da temporada (agosto a dezembro, e depois janeiro em diante) e o total da temporada. A terceira lista os cortes.
 
 ```sql
 WITH semanal AS (
-    SELECT s.temporada, s.ano, s.semana, s.inicio,
+    SELECT s.temporada, s.ano, s.semana, s.semana_temporada,
            COUNT(n.municipio) AS casos
     FROM semanas s
     LEFT JOIN notificacoes n
@@ -42,84 +54,90 @@ WITH semanal AS (
     WHERE s.temporada BETWEEN 2014 AND 2026
     GROUP BY s.se
 ),
-ordenado AS (
-    SELECT *,
-           ROW_NUMBER() OVER (PARTITION BY temporada ORDER BY casos DESC, semana_temporada) AS posicao,
-           SUM(casos)   OVER (PARTITION BY temporada) AS total_temporada
+acumulado AS (
+    SELECT temporada, ano, semana,
+           SUM(casos) OVER (PARTITION BY temporada, ano
+                            ORDER BY semana_temporada
+                            ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS casos_no_trecho,
+           SUM(casos) OVER (PARTITION BY temporada)                          AS casos_temporada
     FROM semanal
+),
+cortes(semana_corte) AS (
+    VALUES (0), (2), (4), (6), (8), (10), (12)
 )
-SELECT temporada,
-       total_temporada                                AS casos,
-       MAX(CASE WHEN posicao = 1 THEN semana END)     AS semana_pico,
-       SUM(CASE WHEN ano = temporada AND semana BETWEEN 1 AND 8
-                THEN casos ELSE 0 END)                AS casos_se1_8
-FROM ordenado
-GROUP BY temporada;
+SELECT c.semana_corte,
+       a.temporada,
+       MAX(a.casos_no_trecho) AS casos_ate_o_corte,
+       MAX(a.casos_temporada) AS casos_temporada
+FROM cortes c
+JOIN acumulado a
+  ON (c.semana_corte = 0 AND a.ano < a.temporada)
+  OR (c.semana_corte > 0 AND a.ano = a.temporada AND a.semana <= c.semana_corte)
+GROUP BY c.semana_corte, a.temporada
+ORDER BY c.semana_corte, a.temporada;
 ```
 
-O trecho está resumido. O arquivo completo também separa os casos de agosto a dezembro, a parte de março a maio e os óbitos, e as outras seis consultas da pasta `sql/` cobrem a série semanal, o perfil médio do ano, os vizinhos e a temporada atual.
+Como o acumulado só cresce, o `MAX` de cada grupo é o valor no corte. Para não confiar na consulta às cegas, o script refaz a mesma soma em pandas a partir da série semanal e para com erro se os dois resultados divergirem. As outras consultas da pasta `sql/` usam `ROW_NUMBER()` e `FIRST_VALUE()` por temporada para achar a semana do pico de Campinas e dos vizinhos.
 
-## 4. Primeira régua: agosto a dezembro. Não serviu
+## Quanto dá para confiar no 1,95
 
-Se o calendário se repete, a pergunta seguinte é se os primeiros casos já dizem o tamanho do que vem. O aviso mais cedo possível seria olhar o fim do ano anterior, e esse foi o primeiro corte do teste: somar os casos de agosto a dezembro e prever com eles o total da temporada.
+Com 13 temporadas, cada número tem incerteza grande, e preferi mostrar isso a esconder.
 
-O teste ajusta uma reta entre o logaritmo dos casos até o corte e o logaritmo do total (as temporadas vão de 286 a 120.005 casos, por isso o log). Cada temporada é prevista por um modelo ajustado sem ela, a validação "deixa uma de fora". O erro é medido em vezes: 2 vezes significa que a previsão deu metade ou o dobro do real. A base de comparação é chutar a média das outras temporadas, que erra tipicamente 4,0 vezes.
+O intervalo do erro típico vem de bootstrap: sorteei 10.000 vezes, com reposição, as 13 temporadas já testadas e recalculei a mediana em cada sorteio (semente fixa, então o resultado se repete). Com tão poucos pontos a mediana sorteada só pode assumir os 13 valores observados, então o intervalo é grosseiro. Na semana 8 ele vai de 1,49 a 2,98 vezes; o teto fica abaixo dos 3,96 de chutar a média.
 
-Com agosto a dezembro, a correlação em log ficou em 0,45 e o erro típico em 7,9 vezes. A previsão caiu dentro do dobro em só 30,8% das temporadas. O fim do ano anterior quase não diz nada: 2018/19 teve 73 casos de agosto a dezembro e fechou com 26.139; 2025/26 teve 3.376 e fechou com 7.132.
+A comparação com a média é justa porque as duas previsões são feitas nas mesmas temporadas, cada uma sem ver a temporada prevista. Para testar se o modelo erra menos, usei um teste exato de permutação pareado: em cada temporada calculei a diferença entre os dois erros (em log) e listei as 8.192 maneiras de trocar os sinais dessas 13 diferenças. Na semana 8 o p é 0,039 na hipótese de que o modelo é melhor e 0,078 no teste bilateral. O modelo ganhou da média em 8 das 13 temporadas. Perdeu em 2015/16, 2018/19, 2021/22, 2022/23 e 2025/26; tirando 2018/19, eram temporadas de tamanho médio, em que chutar a média já acerta bem. O pior caso foi 2021/22: 180 casos até a semana 8, previsão de 1.546 e fechamento com 10.858, 7,02 vezes acima ([`resultados/09_previsao_fevereiro_por_temporada.csv`](resultados/09_previsao_fevereiro_por_temporada.csv)).
 
-## 5. Mudei o corte para janeiro
+O acerto de "epidemia ou não" (11 de 13) tem intervalo exato de Clopper-Pearson de 55% a 98%. As duas epidemias perdidas foram subestimadas: 2013/14 teve 1.473 casos até a semana 8, previsão de 14.236 e fechou com 42.465; 2018/19 teve 431, previsão de 4.020 e fechou com 26.139. Nas duas o pico veio mais tarde que o típico (semanas 16 e 19).
 
-Passei a cortar em janeiro, de duas em duas semanas. O resultado de cada corte está em [`resultados/07_previsao_tamanho.csv`](resultados/07_previsao_tamanho.csv):
+## Decisões que tomei, e as que eu mudaria
 
-| Casos usados | Semanas antes do pico típico | Correlação (log) | Erro típico | Dentro do dobro |
-|---|---|---|---|---|
-| agosto a dezembro | | 0,45 | 7,91 vezes | 30,8% |
-| janeiro até a semana 2 | 13 | 0,75 | 4,92 vezes | 30,8% |
-| janeiro até a semana 4 | 11 | 0,77 | 3,08 vezes | 38,5% |
-| janeiro até a semana 6 | 9 | 0,82 | 2,37 vezes | 38,5% |
-| janeiro até a semana 8 | 7 | 0,88 | 1,95 vezes | 53,8% |
-| janeiro até a semana 10 | 5 | 0,92 | 1,87 vezes | 61,5% |
-| janeiro até a semana 12 | 3 | 0,96 | 1,53 vezes | 69,2% |
+Chamei de caso provável toda notificação que a vigilância não descartou (classificação diferente de 5), a regra dos boletins do Ministério da Saúde. Os arquivos anuais não seguem um padrão só: 2014, 2015 e de 2022 em diante já vêm sem os descartados, e os outros trazem tudo. Essa regra dá o mesmo resultado nos dois formatos. O arquivo de 2013 usa a classificação antiga (dengue clássica, com complicações, hemorrágica) e entra pela mesma regra.
 
-O erro cai a cada semana, mas a antecedência também. Fiquei com a semana 8, o fim de fevereiro: é o primeiro corte que acerta dentro do dobro em mais da metade das temporadas (54%) e ainda deixa cerca de 7 semanas até o pico. Na primeira versão eu escrevi "erra 1,9 vezes"; como o CSV mostra 1,95, troquei por "cerca de 1,9" em todo o texto.
+Defini a temporada da semana 31 (começo de agosto) até a semana 30 do ano seguinte, porque a dengue atravessa a virada do ano. Contei pelo município de residência, Campinas (código IBGE 350950).
 
-Essa régua separa temporada pequena de epidemia. O número exato ela não acerta.
+A primeira régua, com agosto a dezembro, foi um erro meu: parecia o aviso mais útil e se mostrou pior do que não olhar nada. Deixei esse resultado no projeto porque ele explica por que o corte ficou em fevereiro.
 
-![Erro da previsão para cada ponto de corte: cai de 7,9 vezes com agosto a dezembro para cerca de 1,9 vezes com janeiro até a semana 8](graficos/antecedencia.png)
+Na primeira versão do README eu escrevi "erra 1,9 vezes" a partir de um valor de 1,95 arredondado no texto. Agora o script grava o número com duas casas e o texto usa o mesmo valor do CSV.
 
-## 6. Os vizinhos avisam antes? Pouco
+Escolhi a semana 8 antes de calcular os testes, pelo equilíbrio entre erro e folga: é o primeiro corte que acerta dentro do dobro em mais da metade das temporadas (54%) e ainda deixa cerca de 7 semanas até o pico. Depois de calcular, vi que o teste bilateral só fica abaixo de 0,05 a partir da semana 10 (p = 0,029), com 5 semanas de folga. Mantive a semana 8 e deixo as duas opções na tabela, para quem precisar de mais certeza trocar tempo por ela.
 
-Outra pergunta da lista era se os outros 19 municípios da Região Metropolitana, somados, mostram a subida antes de Campinas. Nas epidemias eles fizeram o pico de 0 a 4 semanas antes, e em 1 das 13 temporadas fizeram depois. Servem para confirmar a subida; como aviso antecipado, rendem pouco tempo.
+Testei os vizinhos como aviso antecipado. Nas epidemias, os outros 19 municípios da Região Metropolitana, somados, fizeram o pico de 0 a 4 semanas antes de Campinas, e em 1 das 13 temporadas fizeram depois. Servem para confirmar a subida, e rendem pouco tempo.
 
-## 7. A temporada que está começando
+## O que a fonte não conta
 
-Até a semana 45 de 2026, a temporada 2026/27 tinha 1.240 casos prováveis (dado preliminar), mais do que qualquer temporada anterior a 2023/24 no mesmo ponto, que chegaram no máximo a 404. Esse número sozinho não prevê nada: em 2018/19 eram 46 nesse ponto e a temporada fechou com 26.139; em 2025/26 eram 2.350 e ela fechou com 7.132. A conta que vale para 2026/27 é a do fim de fevereiro de 2027.
+O SINAN registra notificação. Uma temporada com mais procura por atendimento ou mais testagem pode parecer maior sem que a transmissão tenha mudado na mesma proporção, e o arquivo não permite separar as duas coisas.
 
-## Para quem decide em fevereiro
+Caso provável inclui notificações ainda em investigação. Das 340.187, 99,6% acabaram classificadas como dengue e 31 ficaram sem classificação.
 
-Fevereiro é o mês de decisão. A ação contra criadouros e a comunicação rendem mais em janeiro e fevereiro, enquanto ainda dá para mudar a curva. No fim de fevereiro, rodar a conta com os casos das semanas 1 a 8; se ela apontar epidemia, preparar atendimento e equipes para o pico de abril.
+O dado de 2026 é preliminar e entra com atraso. A temporada 2026/27 tinha 1.240 casos até a semana 45, mais do que qualquer temporada anterior a 2023/24 no mesmo ponto (no máximo 404), e isso sozinho não prevê nada: em 2018/19 eram 46 nesse ponto e a temporada fechou com 26.139. A conta que vale para 2026/27 é a do fim de fevereiro de 2027, e ela também vai sofrer com o atraso de digitação das últimas semanas.
 
-O mesmo calendário serve a quem contrata em Campinas. Hospitais, clínicas e planos de saúde podem reforçar plantão e estoque de soro e testes para abril. Indústria, logística e energia podem planejar cobertura de faltas e turnos do fim de março ao começo de maio, com a decisão tomada em fevereiro.
+O arquivo não traz população, chuva nem temperatura. Os números são contagens, sem taxa por 100 mil habitantes, e a previsão usa só os próprios casos.
 
-É uma análise de dados históricos de notificação, sem orientação médica. Em caso de sintomas, procure um serviço de saúde.
+Em município pequeno o pico é ruído; na tabela da região, quem teve menos de 100 casos na temporada fica sem semana de pico. As datas do texto ("perto de 12 de abril") usam o calendário de 2026 só para leitura.
 
-## Onde essa conta é fraca
+Esta é uma análise de dados históricos de notificação e não traz orientação médica. Em caso de sintomas, procure um serviço de saúde.
 
-Treze temporadas é pouco. Uma temporada fora do padrão muda bastante o erro, então a régua é aproximada.
+## Próximos passos
 
-O dado de 2026 é preliminar e entra no sistema com atraso; por isso o corte da temporada atual fica 2 semanas antes da última semana com caso.
+Corrigir o atraso de notificação das últimas semanas (nowcasting) antes de rodar a conta em fevereiro, porque é exatamente ali que o dado está incompleto.
 
-O SINAN não traz população nem clima. Os números são contagens de casos, sem taxa por 100 mil habitantes, e a previsão usa só os próprios casos, sem chuva ou temperatura.
+Juntar os 20 municípios da Região Metropolitana num modelo só, para ter mais do que 13 pontos e um intervalo mais estreito.
 
-Caso provável inclui notificações ainda em investigação.
+Testar chuva e temperatura do INMET como variáveis extras e ver se elas pegam as epidemias de pico tardio, como 2013/14 e 2018/19.
 
-Em município pequeno o pico é ruído: na tabela da região, quem teve menos de 100 casos na temporada fica sem semana de pico.
+Trocar contagem por taxa com as estimativas de população do IBGE, para comparar Campinas com os vizinhos em pé de igualdade.
 
-As datas do texto ("perto de 12 de abril") usam o calendário de 2026 só para leitura; em outros anos a semana começa alguns dias antes ou depois.
+## Fonte e licença
+
+Os dados vêm do conjunto [Arboviroses: Dengue, no Portal de Dados Abertos do SUS](https://dadosabertos.saude.gov.br/dataset/arboviroses-dengue) (SINAN, Ministério da Saúde), um CSV compactado por ano, de `DENGBR13.csv.zip` a `DENGBR26.csv.zip`, baixados em 07/12/2026.
+
+A página do conjunto informa a licença "Creative Commons Atribuição" (CC BY). Como dado aberto do governo federal, vale também o [Decreto 8.777/2016](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm) (art. 2º, III, e art. 3º, IV): reuso livre, citando a fonte. O rodapé do portal mostra outro aviso, Creative Commons Atribuição-SemDerivações 3.0, que vale para os textos e as páginas do site. Este projeto usa só os dados, não copia texto do site e publica apenas números agregados. Do arquivo, o `analise.py` guarda só município, semana dos primeiros sintomas, classificação, internação e evolução; nada que identifique uma pessoa entra no banco, que fica em `dados/`, fora do Git.
+
+O código está sob a [licença MIT](LICENSE).
 
 ## Rodar de novo
 
-Python 3.9 ou mais novo, com pandas, numpy e matplotlib (`python -m pip install pandas numpy matplotlib`). Baixe os 14 arquivos anuais para `dados/` (PowerShell, na pasta do projeto; são grandes) e rode o script:
+Python 3.9 ou mais novo, com pandas, numpy e matplotlib. Na pasta do projeto, no PowerShell (os arquivos são grandes e levam alguns minutos):
 
 ```powershell
 mkdir dados
@@ -129,6 +147,4 @@ foreach ($a in 13..26) {
 python -I analise.py
 ```
 
-O script confere cada arquivo, monta o banco, roda as consultas, testa a previsão e reescreve `resultados/`, `graficos/` e o `painel.html` (a partir de `painel_modelo.html`). Leva alguns minutos; para repetir sem reler os arquivos, use `--reusar-banco`. Se o `-I` esconder o pandas instalado só para o seu usuário, use um ambiente virtual.
-
-O Ministério da Saúde atualiza os arquivos de tempos em tempos, e baixar de novo muda os números da temporada atual.
+O script confere cada arquivo, monta o banco SQLite, roda as consultas de `sql/`, testa a previsão e reescreve `resultados/`, `graficos/` e o `painel.html` (a partir de `painel_modelo.html`). Para repetir sem reler os arquivos, use `python -I analise.py --reusar-banco`. O Ministério da Saúde atualiza os arquivos de tempos em tempos, e baixar de novo pode mudar os números da temporada atual.

@@ -16,6 +16,7 @@ Como rodar:  python -I analise.py
 import datetime as dt
 import html
 import json
+import math
 import sqlite3
 import sys
 import zipfile
@@ -67,10 +68,12 @@ RMC = {
 }
 CAMPINAS = "350950"
 
-AZUL = "#2B45D8"
-CINZA = "#9AA3B0"
-TEXTO = "#18202D"
-AMARELO = "#F2C230"
+# identidade deste projeto: papel quente, tinta verde-escura, terracota para epidemia
+# e verde-água para a temporada em andamento
+TERRACOTA = "#B4432B"
+CINZA = "#A3A69B"
+TEXTO = "#1E2A26"
+VERDE_AGUA = "#2F8F83"
 MESES = "jan fev mar abr mai jun jul ago set out nov dez".split()
 MESES_LONGOS = ("janeiro fevereiro março abril maio junho julho agosto setembro outubro "
                 "novembro dezembro").split()
@@ -79,7 +82,7 @@ plt.rcParams.update({
     "font.size": 11,
     "axes.spines.top": False,
     "axes.spines.right": False,
-    "axes.edgecolor": "#b0b8c1",
+    "axes.edgecolor": "#B9B3A6",
     "axes.titlesize": 13,
     "axes.titleweight": "bold",
     "axes.titlelocation": "left",
@@ -205,42 +208,118 @@ def data_semana(semana):
     return f"{inicio.day} de {MESES_LONGOS[inicio.month - 1]}"
 
 
-def testar_previsao(semanal, temporadas):
+EPIDEMIA = 20000       # casos na temporada para chamar de epidemia (mesmo corte do sql/01)
+SORTEIOS_BOOTSTRAP = 10000
+SEMENTE = 2026
+
+
+def intervalo_exato(acertos, n, nivel=0.95):
+    """Intervalo de Clopper-Pearson para uma proporção, por bisseção na binomial
+    (sem scipy): o menor e o maior p que ainda tornam 'acertos' plausível."""
+    alfa = (1 - nivel) / 2
+
+    def cauda_acima(p):   # P(X >= acertos)
+        return sum(math.comb(n, i) * p**i * (1 - p)**(n - i) for i in range(acertos, n + 1))
+
+    def cauda_abaixo(p):  # P(X <= acertos)
+        return sum(math.comb(n, i) * p**i * (1 - p)**(n - i) for i in range(0, acertos + 1))
+
+    def bissecao(f, alvo, crescente):
+        lo, hi = 0.0, 1.0
+        for _ in range(60):
+            meio = (lo + hi) / 2
+            if (f(meio) < alvo) == crescente:
+                lo = meio
+            else:
+                hi = meio
+        return (lo + hi) / 2
+
+    inferior = 0.0 if acertos == 0 else bissecao(cauda_acima, alfa, True)
+    superior = 1.0 if acertos == n else bissecao(cauda_abaixo, alfa, False)
+    return inferior, superior
+
+
+def teste_pareado(erro_log_modelo, erro_log_base):
+    """Teste exato de permutação pareado (troca de sinais): em cada temporada, a
+    diferença entre o erro (em log) de chutar a média e o erro do modelo. Se o
+    modelo não fosse melhor, o sinal de cada diferença seria cara ou coroa; com 13
+    temporadas dá para listar as 2^13 = 8.192 combinações. Devolve o p unilateral
+    (modelo melhor) e o bilateral."""
+    d = np.asarray(erro_log_base) - np.asarray(erro_log_modelo)
+    n = len(d)
+    sinais = ((np.arange(2**n)[:, None] >> np.arange(n)) & 1) * 2 - 1
+    medias = (sinais * np.abs(d)).mean(axis=1)
+    obs = d.mean()
+    unilateral = float((medias >= obs - 1e-12).mean())
+    bilateral = float((np.abs(medias) >= abs(obs) - 1e-12).mean())
+    return unilateral, bilateral
+
+
+def testar_previsao(acumulado, semanal, temporadas):
     """Para cada corte (só agosto a dezembro, ou janeiro até a semana k), ajusta uma
     regressão linear entre log(casos até o corte) e log(casos da temporada inteira)
     e mede o erro deixando uma temporada de fora de cada vez (validação cruzada
     'deixa um de fora'): o modelo nunca vê a temporada que está prevendo.
-    O erro é o fator entre previsto e real (2 = metade ou o dobro)."""
+    O erro é o fator entre previsto e real (2 = metade ou o dobro).
+    Os casos até o corte vêm do sql/07_acumulado_por_corte.sql; a soma refeita em
+    pandas a partir da série semanal só confere a consulta."""
     completas = semanal[semanal["temporada"].between(PRIMEIRA_TEMPORADA, ULTIMA_TEMPORADA_COMPLETA)]
     total = temporadas.set_index("temporada")["casos"].astype(float)
     y = np.log(total)
     pico_tipico = float(temporadas["semana_pico"].median())
+    epidemia_real = total.values >= EPIDEMIA
+    rng = np.random.default_rng(SEMENTE)
     cortes = [("ago a dez", 0)] + [(f"jan até a semana {k}", k) for k in (2, 4, 6, 8, 10, 12)]
-    linhas, ajustes = [], {}
+    linhas, ajustes, por_temporada = [], {}, {}
     for nome, k in cortes:
+        sql_k = acumulado[acumulado["semana_corte"] == k].set_index("temporada")
         if k == 0:
             parte = completas[completas["ano"] < completas["temporada"]]
         else:
             parte = completas[(completas["ano"] == completas["temporada"]) & (completas["semana"] <= k)]
-        x = np.log(parte.groupby("temporada")["campinas"].sum().reindex(total.index) + 1)
-        erros, base = [], []
+        conferencia = parte.groupby("temporada")["campinas"].sum().reindex(total.index)
+        assert (conferencia.values == sql_k["casos_ate_o_corte"].reindex(total.index).values).all(), \
+            f"sql/07 não bate com a série semanal no corte {k}"
+        assert (sql_k["casos_temporada"].reindex(total.index).values == total.values).all()
+        x = np.log(sql_k["casos_ate_o_corte"].reindex(total.index).astype(float) + 1)
+        previsto, base = [], []
         for t in total.index:
             fora = x.index != t
             a, b = np.polyfit(x[fora], y[fora], 1)
-            erros.append(abs(a * x[t] + b - y[t]))
-            base.append(abs(y[fora].mean() - y[t]))  # sem dado nenhum: a média das outras
-        erros, base = np.exp(erros), np.exp(base)
+            previsto.append(a * x[t] + b)
+            base.append(y[fora].mean())  # sem dado nenhum: a média das outras
+        previsto, base = np.array(previsto), np.array(base)
+        erro_log, base_log = np.abs(previsto - y.values), np.abs(base - y.values)
+        erros, base_fator = np.exp(erro_log), np.exp(base_log)
+        # intervalo de 95% do erro mediano: bootstrap das 13 temporadas (semente fixa)
+        sorteios = rng.choice(erros, size=(SORTEIOS_BOOTSTRAP, len(erros)), replace=True)
+        ic_inf, ic_sup = np.percentile(np.median(sorteios, axis=1), [2.5, 97.5])
+        p_uni, p_bi = teste_pareado(erro_log, base_log)
+        epidemia_prevista = np.exp(previsto) >= EPIDEMIA
+        acertos = int((epidemia_prevista == epidemia_real).sum())
         a, b = np.polyfit(x, y, 1)
         ajustes[k] = {"x": x, "a": a, "b": b}
+        por_temporada[k] = pd.DataFrame({
+            "temporada": total.index, "casos_ate_o_corte": sql_k["casos_ate_o_corte"].reindex(total.index).values,
+            "casos_temporada": total.values.astype(int), "previsto": np.round(np.exp(previsto)).astype(int),
+            "erro_fator": np.round(erros, 2), "previsto_sem_dado": np.round(np.exp(base)).astype(int),
+            "erro_fator_sem_dado": np.round(base_fator, 2),
+            "epidemia_real": epidemia_real, "epidemia_prevista": epidemia_prevista})
         linhas.append({
             "corte": nome, "semana_corte": k,
             "semanas_antes_do_pico": None if k == 0 else round(pico_tipico - k),
             "correlacao_log": round(float(np.corrcoef(x, y)[0, 1]), 2),
             "erro_mediano_fator": round(float(np.median(erros)), 2),
+            "erro_ic95_inferior": round(float(ic_inf), 2),
+            "erro_ic95_superior": round(float(ic_sup), 2),
             "pct_dentro_de_2x": round(100 * float((erros <= 2).mean()), 1),
-            "erro_mediano_sem_dado": round(float(np.median(base)), 2),
+            "erro_mediano_sem_dado": round(float(np.median(base_fator)), 2),
+            "temporadas_melhor_que_media": int((erro_log < base_log).sum()),
+            "p_vs_media_unilateral": round(p_uni, 3),
+            "p_vs_media_bilateral": round(p_bi, 3),
+            "acerto_epidemia": acertos,
         })
-    return pd.DataFrame(linhas), ajustes, pico_tipico
+    return pd.DataFrame(linhas), ajustes, pico_tipico, por_temporada
 
 
 # ---------- 4. gráficos ----------
@@ -251,7 +330,7 @@ def salvar(fig, nome):
 
 
 def eixo_limpo(ax):
-    ax.grid(axis="y", color="#e6e9ed")
+    ax.grid(axis="y", color="#ECE6DA")
     ax.set_axisbelow(True)
     ax.tick_params(length=0)
 
@@ -270,8 +349,8 @@ def grafico_calendario(semanal):
     from matplotlib.colors import LinearSegmentedColormap, LogNorm
     tabela = semanal.pivot_table(index="temporada", columns="semana_temporada", values="campinas")
     tabela = tabela.reindex(columns=range(1, 53))  # a semana 53 (rara) fica de fora do desenho
-    mapa = LinearSegmentedColormap.from_list("cobalto", ["#EEF0FB", "#9AA8EE", AZUL, "#111A5E"])
-    mapa.set_bad("#F4F5F2")
+    mapa = LinearSegmentedColormap.from_list("febre", ["#F1EADC", "#EEAA78", TERRACOTA, "#4A140E"])
+    mapa.set_bad("#F7F4EE")
     fig, ax = plt.subplots(figsize=(11, 5.6))
     img = ax.imshow(tabela.clip(lower=1), aspect="auto", cmap=mapa, norm=LogNorm(vmin=1, vmax=tabela.max().max()),
                     interpolation="nearest")
@@ -296,7 +375,7 @@ def grafico_calendario(semanal):
 def grafico_temporadas(temporadas):
     fig, ax = plt.subplots(figsize=(10, 4.4))
     x = range(len(temporadas))
-    cores = [AZUL if t == "epidemia" else CINZA for t in temporadas["tipo"]]
+    cores = [TERRACOTA if t == "epidemia" else CINZA for t in temporadas["tipo"]]
     ax.bar(x, temporadas["casos"], color=cores, width=0.68)
     for i, (c, s) in enumerate(zip(temporadas["casos"], temporadas["semana_pico"])):
         ax.text(i, c + temporadas["casos"].max() * 0.015, milhares(c), ha="center", fontsize=9)
@@ -305,7 +384,7 @@ def grafico_temporadas(temporadas):
     ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: milhares(v)))
     eixo_limpo(ax)
     ax.set_title("Casos prováveis por temporada em Campinas\n"
-                 "azul: temporadas de epidemia (20 mil casos ou mais)")
+                 "terracota: temporadas de epidemia (20 mil casos ou mais)")
     salvar(fig, "temporadas.png")
 
 
@@ -313,25 +392,26 @@ def grafico_antecedencia(previsao):
     df = previsao
     fig, ax = plt.subplots(figsize=(10, 4.4))
     x = range(len(df))
-    cores = [CINZA if k == 0 else AZUL for k in df["semana_corte"]]
+    cores = [CINZA if k == 0 else TERRACOTA for k in df["semana_corte"]]
     ax.bar(x, df["erro_mediano_fator"], color=cores, width=0.62)
-    for i, erro in enumerate(df["erro_mediano_fator"]):
-        ax.text(i, erro + 0.12, f"{br(erro, 1)}x", ha="center", va="bottom", fontsize=10, fontweight="bold",
-                bbox=dict(facecolor="white", edgecolor="none", pad=1))
+    ax.vlines(list(x), df["erro_ic95_inferior"], df["erro_ic95_superior"], color=TEXTO, linewidth=1.2)
+    for i, (erro, topo) in enumerate(zip(df["erro_mediano_fator"], df["erro_ic95_superior"])):
+        ax.text(i, topo + 0.15, f"{br(erro, 2)}x", ha="center", va="bottom", fontsize=10, fontweight="bold")
     base = df["erro_mediano_sem_dado"].iloc[0]
     ax.axhline(base, color=TEXTO, linewidth=1, linestyle=(0, (3, 3)), zorder=0)
-    ax.text(len(df) - 0.6, base + 0.15, f"chutar a média das outras temporadas: {br(base, 1)}x",
+    ax.text(len(df) - 0.6, base + 0.15, f"chutar a média das outras temporadas: {br(base, 2)}x",
             ha="right", fontsize=9, bbox=dict(facecolor="white", edgecolor="none", pad=1))
     rotulos = ["ago a dez\n(ano anterior)"] + [
         f"jan até sem. {int(k)}\n{int(a)} sem. antes\ndo pico" for k, a in
         zip(df["semana_corte"][1:], df["semanas_antes_do_pico"][1:])]
     ax.set_xticks(list(x))
     ax.set_xticklabels(rotulos, fontsize=9)
-    ax.set_ylim(0, max(df["erro_mediano_fator"].max(), df["erro_mediano_sem_dado"].max()) * 1.3)
+    ax.set_ylim(0, max(df["erro_ic95_superior"].max(), df["erro_mediano_sem_dado"].max()) * 1.12)
     ax.set_ylabel("erro típico da previsão (vezes)")
     eixo_limpo(ax)
     ax.set_title("Quanto mais perto de março, melhor a previsão do tamanho da temporada\n"
-                 "erro mediano testado em temporadas que o modelo não viu (quanto menor, melhor)")
+                 "erro mediano em temporadas que o modelo não viu (quanto menor, melhor)\n"
+                 "o traço vertical é o intervalo de 95% por bootstrap")
     salvar(fig, "antecedencia.png")
 
 
@@ -342,7 +422,7 @@ def grafico_sinal(temporadas, ajustes):
         aj = ajustes[k]
         x = np.exp(aj["x"]) - 1
         y = temporadas.set_index("temporada")["casos"]
-        cores = [AZUL if t == "epidemia" else CINZA for t in temporadas["tipo"]]
+        cores = [TERRACOTA if t == "epidemia" else CINZA for t in temporadas["tipo"]]
         ax.scatter(x + 1, y, s=46, color=cores, edgecolor="white", linewidth=1.5, zorder=3)
         for t in y.index:
             desvio = (5, -11) if t in (2016, 2020) else (5, 3)
@@ -355,7 +435,7 @@ def grafico_sinal(temporadas, ajustes):
         ax.set_title(f"{titulo}\ncorrelação (em log) {br(r, 2)}", fontsize=11)
         ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: milhares(v)))
         ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: milhares(v)))
-        ax.grid(color="#e6e9ed")
+        ax.grid(color="#ECE6DA")
         ax.set_axisbelow(True)
     eixos[0].set_ylabel("casos da temporada inteira")
     fig.suptitle("O começo do ano diz mais sobre o tamanho da temporada que o fim do ano anterior",
@@ -367,7 +447,7 @@ def grafico_sinal(temporadas, ajustes):
 def grafico_atual(atual):
     fig, ax = plt.subplots(figsize=(11.5, 4))
     x = range(len(atual))
-    cores = [AMARELO if t > ULTIMA_TEMPORADA_COMPLETA else CINZA for t in atual["temporada"]]
+    cores = [VERDE_AGUA if t > ULTIMA_TEMPORADA_COMPLETA else CINZA for t in atual["temporada"]]
     ax.bar(x, atual["casos_ate_o_corte"], color=cores, width=0.68,
            edgecolor=[TEXTO if t > ULTIMA_TEMPORADA_COMPLETA else "none" for t in atual["temporada"]])
     for i, c in enumerate(atual["casos_ate_o_corte"]):
@@ -378,7 +458,7 @@ def grafico_atual(atual):
     eixo_limpo(ax)
     semana = int(atual["ate_a_semana"].iloc[0])
     ax.set_title(f"Casos prováveis de agosto até a semana {semana}, temporada por temporada\n"
-                 "amarelo: temporada atual (dado preliminar)")
+                 "verde: temporada atual (dado preliminar)")
     salvar(fig, "temporada_atual.png")
 
 
@@ -387,7 +467,7 @@ def grafico_regiao(semanal, temporada):
     fig, ax = plt.subplots(figsize=(10, 4))
     for coluna, cor, nome, largura in (("estado_sem_rmc", CINZA, "resto do estado de SP", 1.6),
                                       ("rmc_sem_campinas", TEXTO, "outros 19 municípios da RMC", 1.6),
-                                      ("campinas", AZUL, "Campinas", 2.4)):
+                                      ("campinas", TERRACOTA, "Campinas", 2.4)):
         serie = 100 * df[coluna] / df[coluna].max()
         ax.plot(df["semana_temporada"], serie, color=cor, linewidth=largura, label=nome)
     posicoes, nomes = marcas_de_mes(df)
@@ -403,7 +483,7 @@ def grafico_regiao(semanal, temporada):
 
 # ---------- 5. números e conclusões ----------
 
-def calcular_numeros(r, previsao, pico_tipico):
+def calcular_numeros(r, previsao, pico_tipico, fev):
     g = r["00_visao_geral"].iloc[0]
     temp = r["01_temporadas"]
     picos = r["04_picos_regiao"]
@@ -420,6 +500,7 @@ def calcular_numeros(r, previsao, pico_tipico):
     t19 = antes[antes["temporada"] == 2019].iloc[0]
     t26 = antes[antes["temporada"] == 2026].iloc[0]
     semana_atual = int(agora["ate_a_semana"])
+    acerto_ic = intervalo_exato(int(k8["acerto_epidemia"]), len(fev))
 
     t = {
         "periodo": f"{rotulo_temporada(PRIMEIRA_TEMPORADA)} a {rotulo_temporada(ULTIMA_TEMPORADA_COMPLETA)}",
@@ -443,11 +524,29 @@ def calcular_numeros(r, previsao, pico_tipico):
         "pct_mar_mai_epid_min": br(epid["pct_se9_22"].min()),
         "pct_mar_mai_epid_max": br(epid["pct_se9_22"].max()),
         "r_agodez": br(agodez["correlacao_log"], 2),
-        "erro_agodez": br(agodez["erro_mediano_fator"], 1),
+        "erro_agodez": br(agodez["erro_mediano_fator"], 2),
         "r_se8": br(k8["correlacao_log"], 2),
-        "erro_se8": br(k8["erro_mediano_fator"], 1),
+        "erro_se8": br(k8["erro_mediano_fator"], 2),
+        "erro_se8_ic_inf": br(k8["erro_ic95_inferior"], 2),
+        "sorteios": inteiro(SORTEIOS_BOOTSTRAP),
+        "permutacoes": inteiro(2 ** len(fev)),
+        "limiar_epidemia": inteiro(EPIDEMIA),
+        "erro_se8_ic_sup": br(k8["erro_ic95_superior"], 2),
+        "p_se8_uni": br(k8["p_vs_media_unilateral"], 3),
+        "p_se8_bi": br(k8["p_vs_media_bilateral"], 3),
+        "melhor_que_media_se8": inteiro(k8["temporadas_melhor_que_media"]),
+        "p_agodez_uni": br(agodez["p_vs_media_unilateral"], 2),
+        "acerto_epid_se8": inteiro(k8["acerto_epidemia"]),
+        "acerto_epid_ic_inf": br(100 * acerto_ic[0], 0),
+        "acerto_epid_ic_sup": br(100 * acerto_ic[1], 0),
+        "epid_detectadas_se8": inteiro((fev["epidemia_real"] & fev["epidemia_prevista"]).sum()),
+        "falsos_alarmes_se8": inteiro((~fev["epidemia_real"] & fev["epidemia_prevista"]).sum()),
+        "epid_perdidas": " e ".join(rotulo_temporada(x) for x in
+                                    fev.loc[fev["epidemia_real"] & ~fev["epidemia_prevista"], "temporada"]),
+        "erro_se10": br(previsao.loc[previsao["semana_corte"] == 10, "erro_mediano_fator"].iloc[0], 2),
+        "erro_se12": br(previsao.loc[previsao["semana_corte"] == 12, "erro_mediano_fator"].iloc[0], 2),
         "pct_2x_se8": br(k8["pct_dentro_de_2x"], 0),
-        "erro_sem_dado": br(k8["erro_mediano_sem_dado"], 1),
+        "erro_sem_dado": br(k8["erro_mediano_sem_dado"], 2),
         "semanas_antes_se8": inteiro(k8["semanas_antes_do_pico"]),
         "data_se8": data_semana(9),  # fim da semana 8 = começo da 9
         "rmc_antes_min": inteiro(-epid_picos["rmc_menos_campinas"].max()),
@@ -479,7 +578,14 @@ def calcular_numeros(r, previsao, pico_tipico):
         f"do que chutar a média das outras temporadas ({t['erro_sem_dado']} vezes). Com os casos de "
         f"janeiro até a semana 8 (fim de fevereiro), uma regressão simples erra tipicamente {t['erro_se8']} vezes "
         f"para mais ou para menos e acerta dentro do dobro em {t['pct_2x_se8']}% das temporadas, testando cada "
-        f"temporada com um modelo que não a viu. São só 13 temporadas, então é uma régua aproximada. Isso dá cerca de {t['semanas_antes_se8']} semanas de antecedência em relação ao pico típico.",
+        f"temporada com um modelo que não a viu. O intervalo de 95% desse erro, por bootstrap das temporadas, vai "
+        f"de {t['erro_se8_ic_inf']} a {t['erro_se8_ic_sup']} vezes. O modelo errou menos que a média em "
+        f"{t['melhor_que_media_se8']} das {t['temporadas']} temporadas (teste exato de permutação pareado: "
+        f"p = {t['p_se8_uni']} unilateral, {t['p_se8_bi']} bilateral). Separando epidemia (20 mil casos ou mais) "
+        f"de temporada menor, acertou {t['acerto_epid_se8']} de {t['temporadas']} (intervalo exato de 95%: "
+        f"{t['acerto_epid_ic_inf']}% a {t['acerto_epid_ic_sup']}%). Deixou passar {t['epid_perdidas']}, e "
+        f"{'nenhuma temporada menor foi apontada como epidemia' if t['falsos_alarmes_se8'] == '0' else t['falsos_alarmes_se8'] + ' temporadas menores foram apontadas como epidemia'}. São só {t['temporadas']} temporadas, então é uma régua aproximada. Isso dá cerca "
+        f"de {t['semanas_antes_se8']} semanas de antecedência em relação ao pico típico.",
         f"Vizinhos: nas epidemias, os outros 19 municípios da Região Metropolitana, somados, fizeram o pico "
         f"de {t['rmc_antes_min']} a {t['rmc_antes_max']} semanas antes de Campinas. Em {t['rmc_depois']} das "
         f"{t['temporadas']} temporadas a região fez o pico depois. Olhar os vizinhos ajuda a confirmar a "
@@ -507,7 +613,8 @@ def destaques(t):
         {"numero": f"{t['pct_casos_epidemias']}%",
          "texto": f"dos casos de dengue de Campinas vieram de {t['n_epidemias']} das {t['temporadas']} temporadas"},
         {"numero": f"{t['erro_se8']} vezes",
-         "texto": f"é o erro típico da previsão de fevereiro; sem os casos, {t['erro_sem_dado']} vezes"},
+         "texto": f"é o erro típico da previsão de fevereiro (IC 95%: {t['erro_se8_ic_inf']} a "
+                  f"{t['erro_se8_ic_sup']}); sem os casos, {t['erro_sem_dado']} vezes"},
     ]
 
 
@@ -569,8 +676,9 @@ def main():
 
     semanal = r["02_semanal"]
     temporadas = r["01_temporadas"]
-    previsao, ajustes, pico_tipico = testar_previsao(semanal, temporadas)
-    previsao.to_csv(RESULTADOS / "07_previsao_tamanho.csv", index=False, encoding="utf-8-sig")
+    previsao, ajustes, pico_tipico, por_temporada = testar_previsao(r["07_acumulado_por_corte"], semanal, temporadas)
+    previsao.to_csv(RESULTADOS / "08_previsao_tamanho.csv", index=False, encoding="utf-8-sig")
+    por_temporada[8].to_csv(RESULTADOS / "09_previsao_fevereiro_por_temporada.csv", index=False, encoding="utf-8-sig")
     print(f"\nTeste da previsão (deixa uma temporada de fora)\n{previsao.to_string(index=False)}")
 
     grafico_calendario(semanal)
@@ -580,7 +688,7 @@ def main():
     grafico_atual(r["06_temporada_atual"])
     grafico_regiao(semanal, 2025)
 
-    t, conclusoes = calcular_numeros(r, previsao, pico_tipico)
+    t, conclusoes = calcular_numeros(r, previsao, pico_tipico, por_temporada[8])
     (RESULTADOS / "numeros.json").write_text(
         json.dumps({"destaques": destaques(t), "texto": t, "conclusoes": conclusoes},
                    ensure_ascii=False, indent=2), encoding="utf-8")

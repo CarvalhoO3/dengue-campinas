@@ -1,0 +1,8 @@
+﻿corte,semana_corte,semanas_antes_do_pico,correlacao_log,erro_mediano_fator,erro_ic95_inferior,erro_ic95_superior,pct_dentro_de_2x,erro_mediano_sem_dado,temporadas_melhor_que_media,p_vs_media_unilateral,p_vs_media_bilateral,acerto_epidemia
+ago a dez,0,,0.45,7.91,1.91,10.14,30.8,3.96,8,0.569,0.863,8
+jan até a semana 2,2,13.0,0.75,4.92,1.82,5.53,30.8,3.96,7,0.161,0.322,10
+jan até a semana 4,4,11.0,0.77,3.08,1.68,5.62,38.5,3.96,7,0.122,0.245,10
+jan até a semana 6,6,9.0,0.82,2.37,1.7,4.54,38.5,3.96,8,0.074,0.148,11
+jan até a semana 8,8,7.0,0.88,1.95,1.49,2.98,53.8,3.96,8,0.039,0.078,11
+jan até a semana 10,10,5.0,0.92,1.87,1.38,2.49,61.5,3.96,9,0.015,0.029,11
+jan até a semana 12,12,3.0,0.96,1.53,1.14,2.12,69.2,3.96,12,0.004,0.008,12

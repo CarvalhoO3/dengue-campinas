@@ -1,40 +1,75 @@
-# Dengue in Campinas: which month tells you an epidemic is coming
+# Dengue in Campinas: can you tell in February whether an epidemic is coming?
 
 [Português](README.md) | English
 
-The end of February. Using cases from January up to epidemiological week 8, a simple regression predicts the size of the season with a typical error of about 1.9 times either way, against 4.0 times for someone who just guesses the average, and the answer comes about 7 weeks before the typical peak. The first cutoff I tested, cases from August to December, missed by 7.9 times: worse than looking at no data at all.
+Yes, with a wide margin. Using cases from January up to epidemiological week 8 (end of February), a simple regression predicts the size of the season with a typical error of **1.95 times** either way (95% bootstrap interval: 1.49 to 2.98 times). Guessing the average of the other seasons misses by 3.96 times. As an epidemic alarm, it was right in 11 of 13 seasons (exact 95% interval: 55% to 98%), never flagged a smaller season as an epidemic and missed two: 2013/14 and 2018/19. The answer arrives about 7 weeks before the typical peak, around April 12.
 
-The data: 340,187 probable dengue cases over 13 seasons (2013/14 to 2025/26) in Campinas, Brazil, from SINAN notifications. The interactive calendar and the forecast are in the [dashboard](https://carvalhoo3.github.io/dengue-campinas/painel.html) (in Portuguese).
+The data: 340,187 probable dengue cases among residents of Campinas, Brazil, over 13 seasons (2013/14 to 2025/26), from SINAN notifications. The week-by-week calendar and the forecast test are in the [interactive dashboard](https://carvalhoo3.github.io/dengue-campinas/painel.html) (in Portuguese).
 
 ![Dengue calendar for Campinas: one row per season, the dark cells repeat from March to May](graficos/calendario_dengue.png)
 
-## Notebook
+## Why February
 
-1. Source. [Arboviroses: Dengue, SUS Open Data Portal](https://dadosabertos.saude.gov.br/dataset/arboviroses-dengue) (SINAN, Brazilian Ministry of Health), one zipped CSV per year, downloaded on 2026-12-07. The dataset page lists "Creative Commons Atribuição" (CC BY), and federal open data also follows [Decree 8,777/2016](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm) (free reuse, citing the source). The portal footer notice (Creative Commons Attribution-NoDerivatives 3.0, CC BY-ND 3.0) applies to the site's texts and pages; the dataset has its own license (CC BY). The first version of this README cited only CC BY; I added this explanation in a later commit. The project uses only the data, copies no text from the site and publishes aggregated numbers only. Only municipality, week, classification, hospitalization and outcome are kept.
+Whoever plans staff shifts, stocks of saline and tests, or campaigns against mosquito breeding sites has to decide before the peak, and the timing of the peak in Campinas is predictable. In the 5 epidemic seasons (20,000 cases or more) it fell between weeks 14 and 19 (April 5 to May 10 on the 2026 calendar), and 74.0% to 92.7% of cases fell between March and May. Those 5 seasons hold 88.5% of all cases; the largest, 2023/24, had 120,005 cases and 8,518 in a single week. No other season passed 10,858.
 
-2. What counts as a case. Some yearly files come without discarded notifications and others include them, so I count every notification not discarded (classification other than 5), the rule used in Ministry of Health bulletins. A season runs from epidemiological week 31 (early August) to week 30 of the next year.
+What changes from year to year is the size. The question behind the project: what is the earliest week in which the cases themselves tell you whether the season will be an epidemic, and with what error?
 
-3. The calendar repeats. The 5 epidemic seasons (20,000 cases or more) account for 88.5% of all cases, and in all of them the peak fell between weeks 14 and 19 (April 5 to May 10). [`sql/01_temporadas.sql`](sql/01_temporadas.sql) counts weekly cases in a CTE (weeks with no cases count as zero) and uses `ROW_NUMBER() OVER (PARTITION BY temporada ...)` to find each season's peak week and `SUM() OVER` for the season total. The Portuguese README shows the query.
+## Attempt 1: the end of the previous year
 
-4. First cutoff, August to December: it did not work. Each season is predicted by a log-log regression fitted without it (leave-one-out). Correlation 0.45, typical error 7.9 times, within a factor of 2 in only 30.8% of seasons. Guessing the average of the other seasons misses by 4.0 times.
+The earliest warning would be August to December. I fitted a line between the log of cases up to the cutoff and the log of the season total, predicting each season with a model fitted without it (leave-one-out). The error is a factor: 2 times means the forecast was half or double the actual value.
 
-5. I moved the cutoff to January, every two weeks. With cases up to week 8 the correlation is 0.88, the typical error is 1.95 times and the forecast lands within a factor of 2 in 54% of seasons, about 7 weeks before the typical peak. Later cutoffs are more accurate but leave less time. Full table in `resultados/07_previsao_tamanho.csv`.
+It failed. Log correlation 0.45, typical error 7.91 times, worse than guessing the average. In 2018/19 there were 73 cases from August to December, and the season ended with 26,139.
 
-6. Neighbors. In epidemic seasons, the other 19 municipalities of the metropolitan region peaked 0 to 4 weeks before Campinas, so they add little lead time.
+## Attempt 2: January, two weeks at a time
 
-7. Current season. 1,240 probable cases by week 45 of 2026 (preliminary), more than any season before 2023/24 at the same point. That alone predicts nothing: 2018/19 had 46 at that point and ended with 26,139.
+| Cases used | Weeks before typical peak | Typical error | 95% CI (bootstrap) | Beat the average | p (one-sided) | Epidemic call right |
+|---|---|---|---|---|---|---|
+| August to December | | 7.91 times | 1.91 to 10.14 | 8 of 13 | 0.569 | 8 of 13 |
+| January to week 2 | 13 | 4.92 times | 1.82 to 5.53 | 7 of 13 | 0.161 | 10 of 13 |
+| January to week 4 | 11 | 3.08 times | 1.68 to 5.62 | 7 of 13 | 0.122 | 10 of 13 |
+| January to week 6 | 9 | 2.37 times | 1.70 to 4.54 | 8 of 13 | 0.074 | 11 of 13 |
+| **January to week 8** | **7** | **1.95 times** | **1.49 to 2.98** | **8 of 13** | **0.039** | **11 of 13** |
+| January to week 10 | 5 | 1.87 times | 1.38 to 2.49 | 9 of 13 | 0.015 | 11 of 13 |
+| January to week 12 | 3 | 1.53 times | 1.14 to 2.12 | 12 of 13 | 0.004 | 12 of 13 |
 
-## Weak spots
+Source: [`resultados/08_previsao_tamanho.csv`](resultados/08_previsao_tamanho.csv). The error drops with each cutoff, and so does the lead time. I kept week 8.
 
-Only 13 seasons, so the forecast is a rough guide. 2026 data is preliminary. SINAN has no population or weather data, so the numbers are counts and the forecast uses cases only. This is a historical data analysis and gives no medical advice.
+## The query behind the forecast
 
-## Run it
+Cumulative cases at each cutoff come from [`sql/07_acumulado_por_corte.sql`](sql/07_acumulado_por_corte.sql), which `analise.py` runs in SQLite before fitting the regression. One CTE counts weekly cases (a `LEFT JOIN` to a calendar keeps weeks with zero cases); the next uses two window functions, `SUM() OVER (PARTITION BY temporada, ano ORDER BY semana_temporada ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)` for the running total inside each part of the season and `SUM() OVER (PARTITION BY temporada)` for the season total; a third CTE lists the cutoffs with `VALUES`. The script recomputes the same sums in pandas and stops if they differ. The Portuguese README shows the full query.
 
-Download the 14 yearly files into `dados/` (PowerShell loop in the Portuguese README), then:
+## How much to trust the 1.95
 
-```
-python -m pip install pandas numpy matplotlib
-python -I analise.py
-```
+The interval comes from a bootstrap: 10,000 resamples of the 13 tested seasons, recomputing the median each time, with a fixed seed. With 13 points the interval is coarse. At week 8 it runs from 1.49 to 2.98; its top stays below the 3.96 of guessing the average.
 
-It checks the files, builds a SQLite database, runs the queries in `sql/`, tests the forecast and rewrites the CSVs, `resultados/numeros.json`, the charts and `painel.html`.
+The comparison with the average is fair because both forecasts are made on the same seasons, each without seeing the season it predicts. An exact paired permutation test (all 8,192 sign flips of the 13 log-error differences) gives p = 0.039 one-sided and 0.078 two-sided at week 8. The model beat the average in 8 of 13 seasons. It lost in 2015/16, 2018/19, 2021/22, 2022/23 and 2025/26; apart from 2018/19 these were mid-sized seasons, where the average is already close. The worst case was 2021/22: 180 cases by week 8, a forecast of 1,546 and a final count of 10,858, 7.02 times higher ([`resultados/09_previsao_fevereiro_por_temporada.csv`](resultados/09_previsao_fevereiro_por_temporada.csv)).
+
+The epidemic call (11 of 13) has an exact Clopper-Pearson interval of 55% to 98%. Both missed epidemics were underestimated and peaked later than usual (weeks 16 and 19).
+
+## Choices I made
+
+A probable case is any notification not discarded by surveillance (classification other than 5), the rule used in Ministry of Health bulletins; it works both for yearly files that already exclude discarded cases and for those that include them. A season runs from week 31 (early August) to week 30 of the next year. Cases are counted by municipality of residence.
+
+The August to December cutoff was my mistake, and I kept it in the project because it explains why the cutoff ended up in February. An earlier version of this README said "1.9 times" for a value of 1.95; the script now writes two decimals and the text uses the CSV value.
+
+I picked week 8 before running the tests, balancing error and lead time. The two-sided test only drops below 0.05 from week 10 on (p = 0.029), with 5 weeks of lead time. I kept week 8 and show both in the table.
+
+Neighbors as an early warning: in epidemic seasons the other 19 municipalities of the metropolitan region peaked 0 to 4 weeks before Campinas, and in 1 of 13 seasons they peaked later. Useful to confirm a rise, with little lead time.
+
+## What the source does not tell you
+
+SINAN records notifications, so more testing or more people seeking care can make a season look bigger. 2026 data is preliminary and arrives with a delay: the 2026/27 season had 1,240 cases by week 45 of 2026, more than any season before 2023/24 at that point, which alone predicts nothing (2018/19 had 46 and ended with 26,139). The files have no population or weather data, so the numbers are counts and the forecast uses cases only. This is a historical data analysis and gives no medical advice.
+
+## Next steps
+
+Correct the reporting delay of the latest weeks (nowcasting) before running the February check. Pool the 20 municipalities of the metropolitan region to get more than 13 data points. Test rainfall and temperature from INMET to catch late-peaking epidemics. Use IBGE population estimates to compare rates.
+
+## Source and license
+
+Data: [Arboviroses: Dengue, SUS Open Data Portal](https://dadosabertos.saude.gov.br/dataset/arboviroses-dengue) (SINAN, Brazilian Ministry of Health), files `DENGBR13.csv.zip` to `DENGBR26.csv.zip`, downloaded on 2026-12-07. The dataset page lists "Creative Commons Atribuição" (CC BY), and federal open data also falls under [Decree 8,777/2016](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm) (free reuse, citing the source). The portal footer notice (CC BY-ND 3.0) covers the site's texts and pages. Only aggregated numbers are published; no personal data is stored.
+
+Code: [MIT license](LICENSE).
+
+## Run it again
+
+Python 3.9+ with pandas, numpy and matplotlib. Download the yearly files to `dados/` (see the PowerShell loop in the Portuguese README) and run `python -I analise.py`. To rerun without reading the files again: `python -I analise.py --reusar-banco`.

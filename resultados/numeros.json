@@ -9,8 +9,8 @@
       "texto": "dos casos de dengue de Campinas vieram de 5 das 13 temporadas"
     },
     {
-      "numero": "1,9 vezes",
-      "texto": "é o erro típico da previsão de fevereiro; sem os casos, 4,0 vezes"
+      "numero": "1,95 vezes",
+      "texto": "é o erro típico da previsão de fevereiro (IC 95%: 1,49 a 2,98); sem os casos, 3,96 vezes"
     }
   ],
   "texto": {
@@ -35,11 +35,28 @@
     "pct_mar_mai_epid_min": "74,0",
     "pct_mar_mai_epid_max": "92,7",
     "r_agodez": "0,45",
-    "erro_agodez": "7,9",
+    "erro_agodez": "7,91",
     "r_se8": "0,88",
-    "erro_se8": "1,9",
+    "erro_se8": "1,95",
+    "erro_se8_ic_inf": "1,49",
+    "sorteios": "10.000",
+    "permutacoes": "8.192",
+    "limiar_epidemia": "20.000",
+    "erro_se8_ic_sup": "2,98",
+    "p_se8_uni": "0,039",
+    "p_se8_bi": "0,078",
+    "melhor_que_media_se8": "8",
+    "p_agodez_uni": "0,57",
+    "acerto_epid_se8": "11",
+    "acerto_epid_ic_inf": "55",
+    "acerto_epid_ic_sup": "98",
+    "epid_detectadas_se8": "3",
+    "falsos_alarmes_se8": "0",
+    "epid_perdidas": "2013/14 e 2018/19",
+    "erro_se10": "1,87",
+    "erro_se12": "1,53",
     "pct_2x_se8": "54",
-    "erro_sem_dado": "4,0",
+    "erro_sem_dado": "3,96",
     "semanas_antes_se8": "7",
     "data_se8": "1 de março",
     "rmc_antes_min": "0",
@@ -57,7 +74,7 @@
   "conclusoes": [
     "Volume: Campinas teve 340.187 casos prováveis de dengue em 13 temporadas (de agosto a julho, 2013/14 a 2025/26). As 5 temporadas de epidemia, com 20 mil casos ou mais (2013/14, 2014/15, 2018/19, 2023/24, 2024/25), somam 88,5% de todos eles. A maior foi 2023/24, com 120.005 casos e 8.518 numa só semana. Nenhuma outra temporada passou de 10.858.",
     "Quando sobe: nas 5 epidemias, o pico caiu entre as semanas epidemiológicas 14 e 19 (por volta de 5 de abril a 10 de maio), e de 74,0% a 92,7% dos casos da temporada ficaram entre as semanas 9 e 22 (março a maio). Somando todas as temporadas, a semana do pico mediana é a 15, perto de 12 de abril.",
-    "Quanto antes dá para ver: os casos de agosto a dezembro quase não dizem o tamanho da temporada (correlação 0,45 em escala log): prever por eles erra tipicamente 7,9 vezes, mais do que chutar a média das outras temporadas (4,0 vezes). Com os casos de janeiro até a semana 8 (fim de fevereiro), uma regressão simples erra tipicamente 1,9 vezes para mais ou para menos e acerta dentro do dobro em 54% das temporadas, testando cada temporada com um modelo que não a viu. São só 13 temporadas, então é uma régua aproximada. Isso dá cerca de 7 semanas de antecedência em relação ao pico típico.",
+    "Quanto antes dá para ver: os casos de agosto a dezembro quase não dizem o tamanho da temporada (correlação 0,45 em escala log): prever por eles erra tipicamente 7,91 vezes, mais do que chutar a média das outras temporadas (3,96 vezes). Com os casos de janeiro até a semana 8 (fim de fevereiro), uma regressão simples erra tipicamente 1,95 vezes para mais ou para menos e acerta dentro do dobro em 54% das temporadas, testando cada temporada com um modelo que não a viu. O intervalo de 95% desse erro, por bootstrap das temporadas, vai de 1,49 a 2,98 vezes. O modelo errou menos que a média em 8 das 13 temporadas (teste exato de permutação pareado: p = 0,039 unilateral, 0,078 bilateral). Separando epidemia (20 mil casos ou mais) de temporada menor, acertou 11 de 13 (intervalo exato de 95%: 55% a 98%). Deixou passar 2013/14 e 2018/19, e nenhuma temporada menor foi apontada como epidemia. São só 13 temporadas, então é uma régua aproximada. Isso dá cerca de 7 semanas de antecedência em relação ao pico típico.",
     "Vizinhos: nas epidemias, os outros 19 municípios da Região Metropolitana, somados, fizeram o pico de 0 a 4 semanas antes de Campinas. Em 1 das 13 temporadas a região fez o pico depois. Olhar os vizinhos ajuda a confirmar a subida, mas dá pouca vantagem de tempo.",
     "Temporada atual (2026/27, dado preliminar): até a semana 45 de 2026 foram 1.240 casos prováveis, mais do que qualquer temporada antes de 2023/24 no mesmo ponto (no máximo 404). Esse número sozinho não prevê epidemia: em 2018/19 eram 46 nesse ponto e a temporada fechou com 26.139; em 2025/26 eram 2.350 e ela fechou com 7.132.",
     "Recomendação: usar fevereiro como mês de decisão. Ação contra criadouros e comunicação em janeiro e fevereiro, quando ainda dá tempo de mudar a curva; no fim de fevereiro, rodar a conta com os casos das semanas 1 a 8 e, se ela apontar epidemia, preparar atendimento e equipes para o pico de abril. Para quem contrata em Campinas, o mesmo calendário serve: hospitais, clínicas e planos de saúde podem reforçar plantão e estoque de soro e testes para abril; indústria, logística e energia podem planejar cobertura de faltas e turnos para o fim de março ao começo de maio, decidindo em fevereiro."

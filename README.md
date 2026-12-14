@@ -7,7 +7,7 @@ Português | [English](README.en.md)
 **Resultado em 30 segundos** (340.187 casos prováveis em 13 temporadas, 2013/14 a 2025/26):
 
 - **88,5% dos casos** vieram de 5 das 13 temporadas, as de epidemia; nelas o pico caiu entre 5 de abril e 10 de maio (semanas 14 a 19).
-- Com os casos de janeiro até o fim de fevereiro, uma previsão simples erra o tamanho da temporada em **1,9 vezes** (sem olhar os casos, 4,0 vezes), cerca de **7 semanas antes** do pico típico.
+- Com os casos de janeiro até o fim de fevereiro, uma previsão simples erra o tamanho da temporada em **cerca de 1,9 vezes** (sem olhar os casos, 4,0 vezes), cerca de **7 semanas antes** do pico típico.
 - Os casos de agosto a dezembro quase não dizem nada: prever por eles erra 7,9 vezes, pior do que chutar a média.
 
 **[Ver o painel](https://carvalhoo3.github.io/dengue-campinas/painel.html)**
@@ -30,7 +30,7 @@ Quando a dengue sobe em Campinas e quanto antes dá para ver o surto chegando?
 ## Dados
 
 - **Fonte:** [Arboviroses: Dengue, Portal de Dados Abertos do SUS](https://dadosabertos.saude.gov.br/dataset/arboviroses-dengue) (SINAN, Ministério da Saúde), um arquivo CSV compactado por ano (`DENGBR13.csv.zip` a `DENGBR26.csv.zip`). Cada linha é uma notificação.
-- **Licença:** a página do conjunto traz a licença "Creative Commons Atribuição" (CC BY). Como dado aberto do governo federal, vale também o [Decreto 8.777/2016](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm) (art. 2º, III, e art. 3º, IV): reuso livre, citando a fonte. Fonte citada: SINAN, Ministério da Saúde.
+- **Licença:** a página do conjunto traz a licença "Creative Commons Atribuição" (CC BY). Como dado aberto do governo federal, vale também o [Decreto 8.777/2016](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm) (art. 2º, III, e art. 3º, IV): reuso livre, citando a fonte. Fonte citada: SINAN, Ministério da Saúde. O aviso no rodapé do portal (Creative Commons Atribuição-SemDerivações 3.0, ou CC BY-ND 3.0) vale para os textos e as páginas do site; os dados do conjunto têm licença própria (CC BY). Este projeto usa só os dados, sem copiar textos do site, e publica apenas números agregados.
 - **Período:** temporadas de agosto a julho, de 2013/14 a 2025/26 (13 completas), mais a 2026/27 até a semana 45 de 2026, com dado preliminar. Arquivos baixados em 07/12/2026.
 - **Filtros:** moradores de Campinas (código IBGE 350950) pela semana dos primeiros sintomas. Para a comparação com os vizinhos, os outros 19 municípios da Região Metropolitana de Campinas e o resto do estado de SP.
 - **Privacidade:** o `analise.py` guarda só município, semana, classificação, internação e evolução. Nenhum dado que identifique pessoa entra no banco, e o repositório tem só números agregados.
@@ -92,9 +92,9 @@ A pergunta é: olhando só os casos até um certo ponto do ano, dá para saber s
 - O teste é honesto: cada temporada é prevista por um modelo feito sem ela (validação "deixa uma de fora"). O erro é medido em "vezes": 2 vezes quer dizer que a previsão deu metade ou o dobro do real.
 - A comparação é com não olhar os casos: chutar a média das outras temporadas erra tipicamente 4,0 vezes.
 
-Resultado (`resultados/07_previsao_tamanho.csv`): com agosto a dezembro, a correlação em log é 0,45 e o erro típico é 7,9 vezes, pior que o chute. Com janeiro até a semana 8, a correlação sobe para 0,88, o erro cai para 1,9 vezes e a previsão fica dentro do dobro em 54% das temporadas. Na prática, a conta separa bem "temporada pequena" de "epidemia", mas não acerta o número exato.
+Resultado (`resultados/07_previsao_tamanho.csv`): com agosto a dezembro, a correlação em log é 0,45 e o erro típico é 7,9 vezes, pior que o chute. Com janeiro até a semana 8, a correlação sobe para 0,88, o erro cai para cerca de 1,9 vezes e a previsão fica dentro do dobro em 54% das temporadas. Na prática, a conta separa bem "temporada pequena" de "epidemia", mas não acerta o número exato.
 
-![Erro da previsão para cada ponto de corte: cai de 7,9 vezes com agosto a dezembro para 1,9 vezes com janeiro até a semana 8](graficos/antecedencia.png)
+![Erro da previsão para cada ponto de corte: cai de 7,9 vezes com agosto a dezembro para cerca de 1,9 vezes com janeiro até a semana 8](graficos/antecedencia.png)
 
 ## Cuidados nas contas
 
@@ -114,7 +114,7 @@ Números gerados pelo `analise.py` (também em `resultados/conclusoes.md`):
 
 1. Volume: Campinas teve 340.187 casos prováveis de dengue em 13 temporadas (de agosto a julho, 2013/14 a 2025/26). As 5 temporadas de epidemia, com 20 mil casos ou mais (2013/14, 2014/15, 2018/19, 2023/24, 2024/25), somam 88,5% de todos eles. A maior foi 2023/24, com 120.005 casos e 8.518 numa só semana. Nenhuma outra temporada passou de 10.858.
 2. Quando sobe: nas 5 epidemias, o pico caiu entre as semanas epidemiológicas 14 e 19 (por volta de 5 de abril a 10 de maio), e de 74,0% a 92,7% dos casos da temporada ficaram entre as semanas 9 e 22 (março a maio). Somando todas as temporadas, a semana do pico mediana é a 15, perto de 12 de abril.
-3. Quanto antes dá para ver: os casos de agosto a dezembro quase não dizem o tamanho da temporada (correlação 0,45 em escala log): prever por eles erra tipicamente 7,9 vezes, mais do que chutar a média das outras temporadas (4,0 vezes). Com os casos de janeiro até a semana 8 (fim de fevereiro), uma regressão simples erra tipicamente 1,9 vezes para mais ou para menos e acerta dentro do dobro em 54% das temporadas, testando cada temporada com um modelo que não a viu. São só 13 temporadas, então é uma régua aproximada. Isso dá cerca de 7 semanas de antecedência em relação ao pico típico.
+3. Quanto antes dá para ver: os casos de agosto a dezembro quase não dizem o tamanho da temporada (correlação 0,45 em escala log): prever por eles erra tipicamente 7,9 vezes, mais do que chutar a média das outras temporadas (4,0 vezes). Com os casos de janeiro até a semana 8 (fim de fevereiro), uma regressão simples erra tipicamente cerca de 1,9 vezes para mais ou para menos e acerta dentro do dobro em 54% das temporadas, testando cada temporada com um modelo que não a viu. São só 13 temporadas, então é uma régua aproximada. Isso dá cerca de 7 semanas de antecedência em relação ao pico típico.
 4. Vizinhos: nas epidemias, os outros 19 municípios da Região Metropolitana, somados, fizeram o pico de 0 a 4 semanas antes de Campinas. Em 1 das 13 temporadas a região fez o pico depois. Olhar os vizinhos ajuda a confirmar a subida, mas dá pouca vantagem de tempo.
 5. Temporada atual (2026/27, dado preliminar): até a semana 45 de 2026 foram 1.240 casos prováveis, mais do que qualquer temporada antes de 2023/24 no mesmo ponto (no máximo 404). Esse número sozinho não prevê epidemia: em 2018/19 eram 46 nesse ponto e a temporada fechou com 26.139; em 2025/26 eram 2.350 e ela fechou com 7.132.
 

@@ -7,7 +7,7 @@
 **Result in 30 seconds** (340,187 probable cases over 13 seasons, 2013/14 to 2025/26):
 
 - **88.5% of cases** came from 5 of the 13 seasons, the epidemic ones; in those, the peak fell between April 5 and May 10 (epidemiological weeks 14 to 19).
-- With cases from January to the end of February, a simple forecast misses the season size by a typical factor of **1.9** (4.0 without looking at cases), about **7 weeks before** the typical peak.
+- With cases from January to the end of February, a simple forecast misses the season size by a typical factor of **about 1.9** (4.0 without looking at cases), about **7 weeks before** the typical peak.
 - Cases from August to December say almost nothing: forecasting from them misses by a factor of 7.9, worse than guessing the average.
 
 **[Open the dashboard](https://carvalhoo3.github.io/dengue-campinas/painel.html)** (in Portuguese)
@@ -25,7 +25,7 @@ For each cutoff (August to December; January up to week 2, 4, ..., 12), a linear
 ## Data
 
 - Source: [Arboviroses: Dengue, SUS Open Data Portal](https://dadosabertos.saude.gov.br/dataset/arboviroses-dengue) (SINAN, Brazilian Ministry of Health), one zipped CSV per year.
-- License: the dataset page lists "Creative Commons Atribuição" (CC BY). Federal open data also follows [Decree 8,777/2016](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm) (free reuse, citing the source).
+- License: the dataset page lists "Creative Commons Atribuição" (CC BY). Federal open data also follows [Decree 8,777/2016](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm) (free reuse, citing the source). The portal footer notice (Creative Commons Attribution-NoDerivatives 3.0, CC BY-ND 3.0) applies to the site's texts and pages; the dataset itself has its own license (CC BY). This project uses only the data, copies no text from the site, and publishes aggregated numbers only.
 - Only municipality, week, classification, hospitalization and outcome are kept. No personal data enters the database; the repository holds aggregated numbers only.
 
 ## How to run

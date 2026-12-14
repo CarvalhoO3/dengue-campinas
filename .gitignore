@@ -1,0 +1,7 @@
+# arquivos baixados do SINAN e o banco SQLite montado a partir deles (grandes)
+dados/
+__pycache__/
+.venv/
+linkedin.txt
+linkedin-imagem.png
+prints-v2/

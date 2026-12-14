@@ -1,0 +1,260 @@
+﻿municipio,temporada,casos,semana_pico,semanas_vs_campinas
+Campinas,2014,42465,16.0,0.0
+Americana,2014,9061,15.0,-1.0
+Sumaré,2014,4514,17.0,1.0
+Santa Bárbara d'Oeste,2014,3302,15.0,-1.0
+Hortolândia,2014,2114,16.0,0.0
+Pedreira,2014,1363,15.0,-1.0
+Paulínia,2014,1001,16.0,0.0
+Nova Odessa,2014,600,16.0,0.0
+Santo Antônio de Posse,2014,368,15.0,-1.0
+Monte Mor,2014,342,17.0,1.0
+Indaiatuba,2014,290,17.0,1.0
+Valinhos,2014,283,16.0,0.0
+Vinhedo,2014,194,15.0,-1.0
+Cosmópolis,2014,161,22.0,6.0
+Jaguariúna,2014,124,15.0,-1.0
+Artur Nogueira,2014,104,16.0,0.0
+Itatiba,2014,93,,
+Holambra,2014,76,,
+Engenheiro Coelho,2014,17,,
+Morungaba,2014,3,,
+Campinas,2015,66150,14.0,0.0
+Sumaré,2015,14604,10.0,-4.0
+Americana,2015,7531,12.0,-2.0
+Hortolândia,2015,5779,11.0,-3.0
+Santa Bárbara d'Oeste,2015,4708,12.0,-2.0
+Paulínia,2015,3550,14.0,0.0
+Santo Antônio de Posse,2015,3160,14.0,0.0
+Nova Odessa,2015,2871,12.0,-2.0
+Indaiatuba,2015,2278,17.0,3.0
+Jaguariúna,2015,1562,10.0,-4.0
+Valinhos,2015,1134,10.0,-4.0
+Monte Mor,2015,1067,12.0,-2.0
+Vinhedo,2015,962,11.0,-3.0
+Artur Nogueira,2015,960,10.0,-4.0
+Engenheiro Coelho,2015,535,15.0,1.0
+Cosmópolis,2015,499,18.0,4.0
+Pedreira,2015,379,14.0,0.0
+Itatiba,2015,236,12.0,-2.0
+Holambra,2015,87,,
+Morungaba,2015,3,,
+Campinas,2016,3808,13.0,0.0
+Hortolândia,2016,1257,13.0,0.0
+Americana,2016,1144,14.0,1.0
+Sumaré,2016,637,9.0,-4.0
+Indaiatuba,2016,603,13.0,0.0
+Santa Bárbara d'Oeste,2016,553,9.0,-4.0
+Paulínia,2016,332,11.0,-2.0
+Santo Antônio de Posse,2016,208,12.0,-1.0
+Artur Nogueira,2016,173,8.0,-5.0
+Nova Odessa,2016,156,11.0,-2.0
+Valinhos,2016,152,6.0,-7.0
+Itatiba,2016,141,16.0,3.0
+Cosmópolis,2016,110,7.0,-6.0
+Jaguariúna,2016,90,,
+Monte Mor,2016,55,,
+Pedreira,2016,50,,
+Vinhedo,2016,43,,
+Holambra,2016,31,,
+Engenheiro Coelho,2016,27,,
+Morungaba,2016,16,,
+Campinas,2017,286,7.0,0.0
+Hortolândia,2017,265,45.0,-14.0
+Indaiatuba,2017,118,12.0,5.0
+Valinhos,2017,87,,
+Santa Bárbara d'Oeste,2017,44,,
+Sumaré,2017,35,,
+Itatiba,2017,29,,
+Jaguariúna,2017,27,,
+Santo Antônio de Posse,2017,23,,
+Cosmópolis,2017,22,,
+Americana,2017,18,,
+Paulínia,2017,18,,
+Pedreira,2017,13,,
+Artur Nogueira,2017,12,,
+Monte Mor,2017,10,,
+Holambra,2017,9,,
+Nova Odessa,2017,7,,
+Vinhedo,2017,7,,
+Morungaba,2017,2,,
+Santo Antônio de Posse,2018,917,10.0,-6.0
+Campinas,2018,305,16.0,0.0
+Jaguariúna,2018,199,14.0,-2.0
+Artur Nogueira,2018,131,19.0,3.0
+Hortolândia,2018,90,,
+Valinhos,2018,88,,
+Indaiatuba,2018,68,,
+Sumaré,2018,61,,
+Morungaba,2018,58,,
+Holambra,2018,51,,
+Santa Bárbara d'Oeste,2018,39,,
+Pedreira,2018,38,,
+Americana,2018,25,,
+Paulínia,2018,22,,
+Cosmópolis,2018,21,,
+Itatiba,2018,17,,
+Nova Odessa,2018,11,,
+Vinhedo,2018,7,,
+Monte Mor,2018,5,,
+Engenheiro Coelho,2018,4,,
+Campinas,2019,26139,19.0,0.0
+Americana,2019,4836,19.0,0.0
+Santa Bárbara d'Oeste,2019,3860,19.0,0.0
+Sumaré,2019,2843,19.0,0.0
+Pedreira,2019,2694,13.0,-6.0
+Hortolândia,2019,1241,19.0,0.0
+Nova Odessa,2019,1176,18.0,-1.0
+Paulínia,2019,944,18.0,-1.0
+Valinhos,2019,418,19.0,0.0
+Indaiatuba,2019,376,19.0,0.0
+Monte Mor,2019,327,17.0,-2.0
+Jaguariúna,2019,320,20.0,1.0
+Engenheiro Coelho,2019,259,19.0,0.0
+Itatiba,2019,190,16.0,-3.0
+Artur Nogueira,2019,172,18.0,-1.0
+Morungaba,2019,145,18.0,-1.0
+Vinhedo,2019,125,17.0,-2.0
+Cosmópolis,2019,111,16.0,-3.0
+Santo Antônio de Posse,2019,54,,
+Holambra,2019,37,,
+Campinas,2020,4129,11.0,0.0
+Santa Bárbara d'Oeste,2020,1288,10.0,-1.0
+Hortolândia,2020,1037,14.0,3.0
+Sumaré,2020,703,9.0,-2.0
+Americana,2020,700,10.0,-1.0
+Nova Odessa,2020,379,11.0,0.0
+Indaiatuba,2020,287,17.0,6.0
+Monte Mor,2020,248,16.0,5.0
+Paulínia,2020,179,9.0,-2.0
+Engenheiro Coelho,2020,155,10.0,-1.0
+Pedreira,2020,152,11.0,0.0
+Artur Nogueira,2020,151,15.0,4.0
+Valinhos,2020,142,11.0,0.0
+Cosmópolis,2020,100,10.0,-1.0
+Jaguariúna,2020,72,,
+Itatiba,2020,33,,
+Holambra,2020,32,,
+Santo Antônio de Posse,2020,32,,
+Vinhedo,2020,30,,
+Morungaba,2020,11,,
+Campinas,2021,2361,14.0,0.0
+Santa Bárbara d'Oeste,2021,649,18.0,4.0
+Hortolândia,2021,560,16.0,2.0
+Nova Odessa,2021,423,16.0,2.0
+Americana,2021,377,15.0,1.0
+Sumaré,2021,340,14.0,0.0
+Monte Mor,2021,292,14.0,0.0
+Valinhos,2021,232,17.0,3.0
+Paulínia,2021,160,14.0,0.0
+Holambra,2021,99,,
+Indaiatuba,2021,97,,
+Artur Nogueira,2021,75,,
+Itatiba,2021,63,,
+Engenheiro Coelho,2021,38,,
+Pedreira,2021,32,,
+Cosmópolis,2021,29,,
+Vinhedo,2021,24,,
+Jaguariúna,2021,22,,
+Santo Antônio de Posse,2021,15,,
+Morungaba,2021,3,,
+Campinas,2022,10858,18.0,0.0
+Santa Bárbara d'Oeste,2022,5885,18.0,0.0
+Paulínia,2022,5260,15.0,-3.0
+Americana,2022,4520,18.0,0.0
+Indaiatuba,2022,1521,18.0,0.0
+Valinhos,2022,1126,18.0,0.0
+Hortolândia,2022,1070,16.0,-2.0
+Sumaré,2022,979,17.0,-1.0
+Cosmópolis,2022,542,18.0,0.0
+Jaguariúna,2022,442,18.0,0.0
+Nova Odessa,2022,416,18.0,0.0
+Artur Nogueira,2022,361,14.0,-4.0
+Morungaba,2022,361,15.0,-3.0
+Pedreira,2022,326,16.0,-2.0
+Itatiba,2022,274,16.0,-2.0
+Santo Antônio de Posse,2022,239,18.0,0.0
+Vinhedo,2022,219,19.0,1.0
+Holambra,2022,148,19.0,1.0
+Monte Mor,2022,69,,
+Engenheiro Coelho,2022,41,,
+Campinas,2023,10194,15.0,0.0
+Hortolândia,2023,1126,16.0,1.0
+Santa Bárbara d'Oeste,2023,1042,15.0,0.0
+Indaiatuba,2023,818,18.0,3.0
+Sumaré,2023,742,14.0,-1.0
+Americana,2023,727,15.0,0.0
+Paulínia,2023,712,14.0,-1.0
+Valinhos,2023,506,12.0,-3.0
+Nova Odessa,2023,458,14.0,-1.0
+Cosmópolis,2023,301,14.0,-1.0
+Monte Mor,2023,222,16.0,1.0
+Jaguariúna,2023,175,15.0,0.0
+Vinhedo,2023,136,13.0,-2.0
+Artur Nogueira,2023,100,15.0,0.0
+Itatiba,2023,80,,
+Pedreira,2023,57,,
+Santo Antônio de Posse,2023,48,,
+Engenheiro Coelho,2023,39,,
+Holambra,2023,34,,
+Morungaba,2023,4,,
+Campinas,2024,120005,15.0,0.0
+Jaguariúna,2024,8613,15.0,0.0
+Valinhos,2024,6672,12.0,-3.0
+Sumaré,2024,6574,20.0,5.0
+Indaiatuba,2024,6306,20.0,5.0
+Itatiba,2024,6225,15.0,0.0
+Santa Bárbara d'Oeste,2024,6176,17.0,2.0
+Hortolândia,2024,4929,19.0,4.0
+Vinhedo,2024,4788,20.0,5.0
+Americana,2024,4703,19.0,4.0
+Santo Antônio de Posse,2024,4321,14.0,-1.0
+Paulínia,2024,4319,15.0,0.0
+Nova Odessa,2024,4151,16.0,1.0
+Monte Mor,2024,3010,12.0,-3.0
+Pedreira,2024,2804,15.0,0.0
+Cosmópolis,2024,2296,18.0,3.0
+Artur Nogueira,2024,1657,16.0,1.0
+Holambra,2024,1439,16.0,1.0
+Engenheiro Coelho,2024,700,18.0,3.0
+Morungaba,2024,18,,
+Campinas,2025,46355,15.0,0.0
+Indaiatuba,2025,17722,10.0,-5.0
+Santa Bárbara d'Oeste,2025,10117,12.0,-3.0
+Americana,2025,9277,10.0,-5.0
+Jaguariúna,2025,7473,10.0,-5.0
+Hortolândia,2025,7016,12.0,-3.0
+Sumaré,2025,5778,12.0,-3.0
+Vinhedo,2025,4215,13.0,-2.0
+Paulínia,2025,3883,11.0,-4.0
+Artur Nogueira,2025,2539,17.0,2.0
+Santo Antônio de Posse,2025,2030,10.0,-5.0
+Valinhos,2025,1895,12.0,-3.0
+Monte Mor,2025,1479,13.0,-2.0
+Engenheiro Coelho,2025,1387,11.0,-4.0
+Cosmópolis,2025,1378,12.0,-3.0
+Pedreira,2025,1291,11.0,-4.0
+Nova Odessa,2025,966,12.0,-3.0
+Holambra,2025,798,11.0,-4.0
+Itatiba,2025,496,16.0,1.0
+Morungaba,2025,81,,
+Campinas,2026,7132,11.0,0.0
+Santa Bárbara d'Oeste,2026,617,40.0,-24.0
+Indaiatuba,2026,404,1.0,-10.0
+Paulínia,2026,380,19.0,8.0
+Hortolândia,2026,379,37.0,-27.0
+Americana,2026,305,42.0,-22.0
+Jaguariúna,2026,268,2.0,-9.0
+Nova Odessa,2026,195,14.0,3.0
+Sumaré,2026,181,8.0,-3.0
+Pedreira,2026,129,7.0,-4.0
+Monte Mor,2026,120,14.0,3.0
+Artur Nogueira,2026,117,10.0,-1.0
+Itatiba,2026,86,,
+Valinhos,2026,78,,
+Cosmópolis,2026,76,,
+Santo Antônio de Posse,2026,63,,
+Holambra,2026,35,,
+Vinhedo,2026,27,,
+Morungaba,2026,20,,
+Engenheiro Coelho,2026,19,,

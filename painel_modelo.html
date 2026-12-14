@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dengue em Campinas: quando sobe e quanto antes dá para ver | Luan Carvalho</title>
+<meta name="description" content="Painel com $casos casos prováveis de dengue em Campinas, temporadas $periodo: quando a dengue sobe, quantas temporadas viram epidemia e quanto antes dá para prever.">
+<meta name="theme-color" content="#ECEEE9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='16' width='6' height='12' fill='%2318202D'/%3E%3Crect x='13' y='9' width='6' height='19' fill='%23F2C230'/%3E%3Crect x='22' y='4' width='6' height='24' fill='%2318202D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+<style>
+/* Mesma família visual do portfólio (carvalhoo3.github.io): papel frio, tinta grafite,
+   cobalto para ação e marca-texto amarelo só no dado que importa.
+   Detalhe próprio deste painel: o calendário da dengue, uma linha por temporada. */
+:root {
+  --papel: #ECEEE9;
+  --papel-2: #E1E5DE;
+  --folha: #F7F8F5;
+  --tinta: #18202D;
+  --grafite: #475163;
+  --linha: rgba(24, 32, 45, 0.16);
+  --linha-forte: rgba(24, 32, 45, 0.32);
+  --cobalto: #2B45D8;
+  --cobalto-escuro: #1F34AE;
+  --marca-texto: #F2C230;
+  --abaixo: #7D8696;
+
+  --fonte: "Schibsted Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --texto: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --pequeno: 0.875rem;
+  --mini: 0.8125rem;
+  --titulo: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+  --display: clamp(2.25rem, 1.4rem + 3.6vw, 4.25rem);
+  --numero: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+
+  --margem: clamp(1rem, 0.5rem + 2.6vw, 3rem);
+  --largura: 78rem;
+  --espaco-secao: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+  --raio: 6px;
+
+  --saida: cubic-bezier(0.16, 1, 0.3, 1);
+  --rapido: 180ms;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 4.5rem; }
+body {
+  margin: 0; background: var(--papel); color: var(--tinta);
+  font-family: var(--fonte); font-size: var(--texto); line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+/* números tabulares só onde os valores se alinham (nesta fonte a pontuação também fica larga) */
+td.num { font-variant-numeric: tabular-nums; }
+::selection { background: var(--marca-texto); color: var(--tinta); }
+a { color: var(--cobalto); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--cobalto-escuro); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--cobalto); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { margin: 0; line-height: 1.08; font-weight: 750; letter-spacing: -0.025em; text-wrap: balance; }
+p { margin: 0 0 1em; max-width: 64ch; text-wrap: pretty; }
+.pular { position: absolute; left: 1rem; top: -4rem; z-index: 30; background: var(--tinta); color: var(--papel); padding: 0.75rem 1rem; text-decoration: none; }
+.pular:focus { top: 1rem; color: var(--papel); }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Cabeçalho */
+.cabecalho {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  padding: 0.4rem var(--margem);
+  background: color-mix(in srgb, var(--papel) 86%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--linha);
+}
+.marca { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 44px; color: var(--tinta); text-decoration: none; font-weight: 700; white-space: nowrap; }
+.marca:hover { color: var(--tinta); }
+.marca small { font-size: 1em; font-weight: 500; color: var(--grafite); }
+.cabecalho nav ul { display: flex; margin: 0; padding: 0; list-style: none; }
+.cabecalho nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.7rem; color: var(--tinta); text-decoration: none; font-size: var(--pequeno); font-weight: 550; }
+.cabecalho nav a:hover { color: var(--cobalto); text-decoration: underline; }
+.nav-secao { display: none; }
+@media (min-width: 52rem) { .nav-secao { display: list-item; } }
+@media (max-width: 24rem) { .marca small { display: none; } }
+
+.miolo { max-width: var(--largura); margin: 0 auto; padding: 0 var(--margem); }
+
+/* Topo */
+.topo { padding: clamp(2rem, 1.5rem + 3vw, 4rem) 0 0; }
+.sobrelinha { margin: 0 0 0.9rem; font-size: var(--pequeno); font-weight: 600; color: var(--grafite); }
+.topo h1 { font-size: var(--display); letter-spacing: -0.045em; line-height: 0.98; max-width: 20ch; margin-bottom: 1.1rem; }
+.lide { font-size: clamp(1.0625rem, 0.95rem + 0.6vw, 1.3125rem); line-height: 1.45; max-width: 52ch; }
+.grifo {
+  background: linear-gradient(transparent 58%, var(--marca-texto) 58%, var(--marca-texto) 92%, transparent 92%);
+  padding: 0 0.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
+/* Indicadores */
+.indicadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr)); margin: 2rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--linha); }
+.indicadores li { display: grid; gap: 0.3rem; align-content: start; padding: 1.25rem 1.25rem 1.25rem 0; border-bottom: 1px solid var(--linha); }
+.ind-rotulo { font-size: var(--pequeno); font-weight: 600; color: var(--grafite); }
+.ind-valor { font-size: var(--numero); font-weight: 750; letter-spacing: -0.04em; line-height: 1; }
+.ind-valor small { font-size: 0.5em; letter-spacing: 0; font-weight: 600; margin-left: 0.15em; }
+.ind-contexto { font-size: var(--mini); color: var(--grafite); line-height: 1.45; max-width: 28ch; }
+
+/* Seções: pergunta e resposta à esquerda, a prova à direita */
+.secao { display: grid; gap: 1.25rem 2.5rem; padding-top: var(--espaco-secao); }
+.secao-cabeca .num { display: block; font-size: var(--pequeno); font-weight: 700; color: var(--cobalto); margin-bottom: 0.5rem; }
+.secao-cabeca h2 { font-size: var(--titulo); margin-bottom: 0.9rem; }
+.resposta { font-size: 1.0625rem; line-height: 1.5; max-width: 38ch; }
+.secao-cabeca .apoio { font-size: var(--pequeno); color: var(--grafite); max-width: 40ch; }
+@media (min-width: 62rem) {
+  .secao { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .secao-cabeca { position: sticky; top: 5rem; align-self: start; }
+}
+
+.painel { background: var(--folha); border: 1px solid var(--linha); border-radius: var(--raio); padding: clamp(1rem, 0.75rem + 1vw, 1.5rem); min-width: 0; }
+.painel-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; margin-bottom: 1rem; }
+.painel-titulo { margin: 0 0 0.75rem; font-size: var(--pequeno); font-weight: 650; max-width: none; }
+.painel-titulo span { display: block; font-weight: 450; color: var(--grafite); }
+
+/* Controles */
+.alternar { display: inline-flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+.alternar legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.chip {
+  min-height: 44px; padding: 0 0.75rem; border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--tinta) 40%, transparent); background: transparent; color: var(--tinta);
+  font: inherit; font-size: var(--mini); font-weight: 600; cursor: pointer;
+  transition: background-color var(--rapido) var(--saida), color var(--rapido) var(--saida), transform var(--rapido) var(--saida), border-color var(--rapido);
+}
+.chip:hover { border-color: var(--tinta); }
+.chip:active { transform: scale(0.97); }
+.chip[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
+.opcao { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; font-size: var(--mini); color: var(--grafite); cursor: pointer; }
+.opcao input { width: 1.1rem; height: 1.1rem; accent-color: var(--cobalto); margin: 0; }
+.campo { display: grid; gap: 0.35rem; min-width: 0; }
+.campo label { font-size: var(--mini); font-weight: 650; color: var(--grafite); }
+select, input[type="search"] {
+  min-height: 44px; width: 100%; padding: 0 0.85rem;
+  font: inherit; font-size: 0.9375rem; color: var(--tinta);
+  background: var(--papel); border: 1.5px solid var(--linha-forte); border-radius: var(--raio);
+  transition: border-color var(--rapido);
+}
+select:hover, input[type="search"]:hover { border-color: var(--tinta); }
+
+/* Barras horizontais em HTML: crescem do zero e mudam de tamanho ao trocar a medida */
+.barras { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+.barra {
+  display: grid; grid-template-columns: minmax(0, 1fr) 4.5rem; gap: 0.15rem 0.75rem; align-items: center;
+  width: 100%; padding: 0.4rem 0.5rem; border: 0; border-radius: 4px; background: transparent;
+  font: inherit; color: inherit; text-align: left;
+  transition: background-color var(--rapido);
+}
+button.barra { cursor: pointer; }
+.barra:hover, .barra.ativa { background: var(--papel-2); }
+.barra.ativa .barra-nome { font-weight: 700; }
+.barra-nome { grid-column: 1 / -1; font-size: var(--mini); line-height: 1.3; }
+.barra-trilho { position: relative; height: 0.85rem; }
+.barra-cheia { position: absolute; inset: 0 auto 0 0; width: 100%; border-radius: 0 3px 3px 0; background: var(--cobalto); transform-origin: left; transition: transform 520ms var(--saida), background-color var(--rapido); }
+.barra-cheia.abaixo { background: var(--abaixo); }
+.barra-cheia.marcada { background: var(--marca-texto); box-shadow: inset 0 0 0 1.5px var(--tinta); }
+.barra-media { position: absolute; top: -0.3rem; bottom: -0.3rem; width: 0; border-left: 2px dashed var(--tinta); }
+.barra-valor { font-size: var(--pequeno); font-weight: 700; text-align: right; white-space: nowrap; }
+@media (min-width: 40rem) {
+  .barras.largas .barra { grid-template-columns: minmax(10rem, 16rem) minmax(0, 1fr) 4.5rem; }
+  .barras.largas .barra-nome { grid-column: auto; text-align: right; }
+}
+.legenda-media { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin: 1rem 0 0; font-size: var(--mini); color: var(--grafite); }
+.legenda-media span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.legenda-media i { display: inline-block; width: 0.9rem; height: 0.7rem; border-radius: 2px; }
+.legenda-media i.tracejado { width: 0; height: 1rem; border-left: 2px dashed var(--tinta); border-radius: 0; }
+
+/* Colunas verticais (dias de resposta, meses) */
+.colunas { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; align-items: end; height: 15rem; margin: 0; padding: 1.5rem 0 0; list-style: none; border-bottom: 1px solid var(--linha-forte); }
+.coluna { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; border-radius: 3px 3px 0 0; }
+.coluna:hover .coluna-cheia, .coluna:focus-visible .coluna-cheia { filter: brightness(1.2); }
+.coluna-cheia { width: 100%; height: 100%; background: var(--cobalto); border-radius: 3px 3px 0 0; transform-origin: bottom; transition: transform 520ms var(--saida); }
+.coluna-cheia.fora { background: var(--abaixo); }
+.coluna-valor { position: absolute; left: 50%; transform: translateX(-50%); font-size: 0.6875rem; font-weight: 700; white-space: nowrap; }
+.coluna-valor.esconde-celular { display: none; }
+@media (min-width: 40rem) { .coluna-valor.esconde-celular { display: block; } }
+.eixo { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; margin: 0.35rem 0 0; padding: 0; list-style: none; font-size: 0.6875rem; color: var(--grafite); text-align: center; line-height: 1.2; white-space: pre-line; }
+.eixo-titulo { margin: 0.5rem 0 0; font-size: var(--mini); color: var(--grafite); text-align: center; max-width: none; }
+
+/* Dica flutuante */
+.dica {
+  position: fixed; z-index: 40; left: 0; top: 0; pointer-events: none; max-width: min(18rem, calc(100vw - 2rem));
+  padding: 0.6rem 0.75rem; border-radius: var(--raio); background: var(--tinta); color: var(--papel);
+  font-size: var(--mini); line-height: 1.45; box-shadow: 0 8px 24px rgba(24, 32, 45, 0.22);
+  opacity: 0; transition: opacity 120ms;
+}
+.dica.visivel { opacity: 1; }
+.dica b { display: block; font-size: var(--pequeno); margin-bottom: 0.15rem; }
+
+/* Tabelas: cabeçalho fixo, números à direita, rolagem própria */
+.tabela-rolagem { overflow: auto; max-height: 34rem; border: 1px solid var(--linha); border-radius: 4px; background: var(--folha); }
+table { width: 100%; border-collapse: collapse; font-size: var(--mini); }
+thead th { position: sticky; top: 0; z-index: 1; background: var(--papel-2); text-align: left; font-weight: 650; color: var(--grafite); line-height: 1.25; padding: 0; border-bottom: 1px solid var(--linha-forte); }
+th button { display: flex; align-items: center; gap: 0.3rem; width: 100%; min-height: 44px; padding: 0.35rem 0.55rem; text-align: inherit; border: 0; background: transparent; font: inherit; color: inherit; cursor: pointer; }
+th button:hover, th[aria-sort] button { color: var(--tinta); }
+th .seta { display: inline-block; width: 0.8em; font-size: 0.8em; }
+th.num, td.num { text-align: right; }
+th.num button { justify-content: flex-end; }
+td { padding: 0.5rem 0.55rem; border-bottom: 1px solid var(--linha); vertical-align: middle; }
+tbody tr:hover { background: var(--papel); }
+td.nome { min-width: 9rem; }
+td.mini-barra { min-width: 6.5rem; font-weight: 650; }
+.trilho { position: relative; display: block; height: 0.5rem; margin-top: 0.3rem; background: var(--papel-2); border-radius: 2px; }
+.trilho > span { position: absolute; inset: 0 auto 0 0; border-radius: 2px; background: var(--cobalto); }
+.trilho > span.abaixo { background: var(--abaixo); }
+.trilho > i { position: absolute; top: -3px; bottom: -3px; border-left: 2px solid var(--tinta); }
+.vazio { padding: 1.5rem 0.75rem; text-align: center; color: var(--grafite); }
+.nota-tabela { margin: 0.75rem 0 0; font-size: 0.75rem; color: var(--grafite); max-width: none; }
+details.ver-tabela { margin-top: 1.25rem; border-top: 1px solid var(--linha); }
+details.ver-tabela summary { display: flex; align-items: center; min-height: 44px; font-size: var(--pequeno); font-weight: 600; color: var(--cobalto); cursor: pointer; }
+details.ver-tabela summary:hover { text-decoration: underline; }
+
+/* Como foi feito */
+.feito { display: grid; margin: 0; }
+.feito > div { display: grid; gap: 0.2rem 2rem; padding: 1rem 0; border-top: 1px solid var(--linha); }
+.feito > div:last-child { border-bottom: 1px solid var(--linha); }
+.feito dt { font-weight: 700; }
+.feito dd { margin: 0; color: var(--grafite); }
+@media (min-width: 40rem) { .feito > div { grid-template-columns: 9rem 1fr; } }
+.acoes { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.15rem;
+  border: 1.5px solid var(--tinta); border-radius: 999px; color: var(--tinta); background: transparent;
+  font-weight: 600; font-size: var(--pequeno); text-decoration: none;
+  transition: background-color var(--rapido) var(--saida), color var(--rapido) var(--saida), transform var(--rapido) var(--saida);
+}
+.botao:hover { background: var(--tinta); color: var(--papel); text-decoration: none; }
+.botao:active { transform: scale(0.97); }
+.botao-principal { background: var(--cobalto); border-color: var(--cobalto); color: #fff; }
+.botao-principal:hover { background: var(--cobalto-escuro); border-color: var(--cobalto-escuro); color: #fff; }
+
+.rodape { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; margin-top: var(--espaco-secao); padding: 1.5rem 0 2rem; border-top: 1px solid var(--linha); color: var(--grafite); font-size: var(--mini); }
+.rodape p { margin: 0; max-width: 70ch; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
+}
+@media print {
+  .cabecalho, .alternar, .comparar-controles, .acoes { display: none; }
+  .tabela-rolagem { max-height: none; overflow: visible; }
+}
+/* Assinatura deste painel: o calendário da dengue (uma linha por temporada, uma célula por semana) */
+.calendario { margin: 2.25rem 0 0; padding: clamp(1rem, 0.75rem + 1.2vw, 1.75rem); background: var(--folha); border: 1px solid var(--linha); border-radius: var(--raio); }
+.calendario h2 { font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem); letter-spacing: -0.02em; margin-bottom: 0.4rem; }
+.calendario .apoio { font-size: var(--pequeno); color: var(--grafite); margin-bottom: 1rem; }
+.cal-grade { --rot: 4.25rem; display: grid; gap: 2px; touch-action: pan-y; }
+.cal-linha { display: grid; grid-template-columns: var(--rot) minmax(0, 1fr); align-items: center; gap: 0.5rem; border-radius: 3px; }
+.cal-linha:focus-visible { outline-offset: 1px; }
+.cal-rot { font-size: 0.75rem; font-weight: 600; color: var(--grafite); white-space: nowrap; text-align: right; line-height: 1; }
+.cal-rot.epid { color: var(--tinta); font-weight: 750; }
+.cal-celulas { display: grid; grid-template-columns: repeat(53, minmax(0, 1fr)); gap: 1px; height: 1.35rem; }
+.cal-celulas i { display: block; border-radius: 1px; background: var(--papel-2); transition: background-color 420ms var(--saida); }
+.cal-celulas i.vazia { background: transparent; }
+.cal-celulas i.mira { box-shadow: 0 0 0 2px var(--marca-texto), 0 0 0 3px var(--tinta); position: relative; z-index: 1; }
+.cal-linha.atual .cal-rot::after { content: " *"; }
+.cal-meses, .cal-marcas { display: grid; grid-template-columns: var(--rot) minmax(0, 1fr); gap: 0.5rem; }
+.cal-meses > div, .cal-marcas > div { display: grid; grid-template-columns: repeat(53, minmax(0, 1fr)); gap: 1px; }
+.cal-meses span { font-size: 0.6875rem; color: var(--grafite); white-space: nowrap; overflow: visible; border-left: 1px solid var(--linha-forte); padding-left: 3px; line-height: 1.6; }
+.cal-marcas { margin-top: 0.4rem; }
+.cal-marcas span { font-size: 0.6875rem; font-weight: 650; line-height: 1.25; padding-top: 0.3rem; border-top: 3px solid var(--tinta); white-space: nowrap; }
+.cal-marcas span.pico { border-top-color: var(--marca-texto); }
+.cal-rodape { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--linha); }
+.escala { display: inline-flex; align-items: center; gap: 0.5rem; font-size: var(--mini); color: var(--grafite); }
+.escala-barra { width: 8rem; height: 0.65rem; border-radius: 2px; }
+.cal-nota { font-size: 0.75rem; color: var(--grafite); margin: 0.75rem 0 0; max-width: none; }
+@media (max-width: 30rem) { .cal-grade, .cal-meses, .cal-marcas { --rot: 3.1rem; } .cal-rot { font-size: 0.6875rem; } .cal-meses span { font-size: 0.625rem; padding-left: 1px; } }
+
+/* Gráficos em SVG (dispersão e linhas) */
+.svg-graf { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--fonte); }
+.svg-graf .grade line { stroke: var(--linha); }
+.svg-graf .eixo-txt { font-size: 11px; fill: var(--grafite); }
+.svg-graf .rot-ponto { font-size: 10.5px; fill: var(--tinta); font-weight: 600; paint-order: stroke; stroke: var(--folha); stroke-width: 3px; }
+.svg-graf .ponto { cursor: pointer; transition: r var(--rapido) var(--saida); }
+.svg-graf .ponto:hover, .svg-graf .ponto:focus-visible { r: 8; }
+.svg-graf .linha-tendencia { stroke: var(--tinta); stroke-width: 1.5; stroke-dasharray: 4 4; fill: none; }
+.svg-graf .serie { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.controles { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: end; margin-bottom: 1rem; }
+.controles .campo { min-width: min(100%, 14rem); }
+.destaque-num { font-size: var(--pequeno); color: var(--grafite); margin: 0.75rem 0 0; max-width: none; }
+.destaque-num strong { color: var(--tinta); }
+.bloco + .bloco { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--linha); }
+
+/* Recomendação: linha do tempo da temporada */
+.linha-tempo { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; counter-reset: fase; }
+.linha-tempo li { padding: 1rem 1.1rem; background: var(--folha); border: 1px solid var(--linha); border-radius: 4px; }
+.linha-tempo li.chave { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+.linha-tempo li.chave .quando { color: var(--marca-texto); }
+.quando { display: block; font-size: var(--mini); font-weight: 700; color: var(--cobalto); margin-bottom: 0.25rem; }
+.linha-tempo b { display: block; font-size: 1.0625rem; line-height: 1.3; margin-bottom: 0.3rem; }
+.linha-tempo p { font-size: var(--pequeno); margin: 0; }
+@media (min-width: 48rem) { .linha-tempo { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.quem { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0.75rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.quem li { padding: 1rem 1.1rem; border-top: 3px solid var(--tinta); background: var(--papel); }
+.quem b { display: block; margin-bottom: 0.3rem; }
+.quem p { font-size: var(--pequeno); color: var(--grafite); margin: 0; }
+
+/* Sem JavaScript: imagens e textos de reserva */
+.reserva { display: block; }
+.com-js .reserva { display: none; }
+img.reserva { width: 100%; height: auto; border-radius: 4px; outline: 1px solid rgba(0, 0, 0, 0.1); outline-offset: -1px; }
+img.reserva + img.reserva { margin-top: 1rem; }
+</style>
+<noscript><style>.so-com-js { display: none !important; }</style></noscript>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="cabecalho">
+  <a class="marca" href="https://carvalhoo3.github.io/" aria-label="Luan Carvalho, voltar ao portfólio">
+    <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="16" width="6" height="12" fill="currentColor"/><rect x="13" y="9" width="6" height="19" fill="#F2C230"/><rect x="22" y="4" width="6" height="24" fill="currentColor"/></svg>
+    <span>Luan Carvalho <small>· portfólio</small></span>
+  </a>
+  <nav aria-label="Seções do painel">
+    <ul>
+      <li class="nav-secao"><a href="#quando">Quando sobe</a></li>
+      <li class="nav-secao"><a href="#antes">Quanto antes</a></li>
+      <li class="nav-secao"><a href="#o-que-fazer">O que fazer</a></li>
+      <li><a href="https://github.com/CarvalhoO3/dengue-campinas">Código</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="conteudo" class="miolo">
+  <section class="topo" aria-labelledby="titulo">
+    <p class="sobrelinha">Análise de dados · SINAN, Ministério da Saúde · temporadas $periodo</p>
+    <h1 id="titulo">Quando a dengue sobe em Campinas, e quanto antes dá para ver</h1>
+    <p class="lide">Analisei $casos casos prováveis de dengue em $temporadas temporadas. O pico vem em abril, e os casos de janeiro e fevereiro já dão o tamanho da temporada com <span class="grifo">cerca de $semanas_antes_se8 semanas de antecedência</span>. O fim do ano anterior quase não diz nada.</p>
+
+    <div class="calendario" role="group" aria-labelledby="cal-titulo">
+      <h2 id="cal-titulo">O calendário da dengue em Campinas</h2>
+      <p class="apoio">Cada linha é uma temporada (de agosto a julho) e cada quadrado, uma semana. Quanto mais escuro, mais casos. <span class="so-com-js">Passe o dedo ou o mouse para ver a semana.</span></p>
+      <div class="painel-topo so-com-js">
+        <fieldset class="alternar" id="escala-cal">
+          <legend>Escala do calendário</legend>
+          <button type="button" class="chip" data-medida="casos" aria-pressed="true">Casos por semana</button>
+          <button type="button" class="chip" data-medida="pico" aria-pressed="false">Em relação ao pico de cada temporada</button>
+        </fieldset>
+      </div>
+      <div class="so-com-js" id="cal"></div>
+      <div class="cal-rodape so-com-js">
+        <span class="escala" id="cal-escala" aria-hidden="true"></span>
+        <a href="#tabela-temporadas" class="escala">Ver os números em tabela</a>
+      </div>
+      <p class="cal-nota so-com-js">* $temporada_atual em andamento, com dado preliminar até a semana $semana_atual de 2026.</p>
+      <img class="reserva" src="graficos/calendario_dengue.png" alt="Calendário de casos semanais de dengue em Campinas por temporada: os casos se concentram de março a maio, com picos em abril" width="1650" height="900">
+    </div>
+
+    <ul class="indicadores" aria-label="Indicadores do período">
+      <li><span class="ind-rotulo">Casos prováveis</span><span class="ind-valor">$casos_curto</span><span class="ind-contexto">Moradores de Campinas, $periodo. $obitos óbitos por dengue.</span></li>
+      <li><span class="ind-rotulo">Nas $n_epidemias epidemias</span><span class="ind-valor">$pct_casos_epidemias<small>%</small></span><span class="ind-contexto">dos casos ficaram em $n_epidemias das $temporadas temporadas, as de 20 mil casos ou mais.</span></li>
+      <li><span class="ind-rotulo">Semana típica do pico</span><span class="ind-valor">$pico_tipico</span><span class="ind-contexto">Mediana das temporadas, perto de $pico_tipico_data. Nas epidemias, entre a $pico_epid_min e a $pico_epid_max.</span></li>
+      <li><span class="ind-rotulo">Erro da previsão no fim de fevereiro</span><span class="ind-valor">$erro_se8<small>vezes</small></span><span class="ind-contexto">Sem olhar os casos, o erro típico seria de $erro_sem_dado vezes. Testado em temporadas que o modelo não viu.</span></li>
+    </ul>
+  </section>
+
+  <section class="secao" id="quando" aria-labelledby="s1">
+    <div class="secao-cabeca">
+      <span class="num">Pergunta 1</span>
+      <h2 id="s1">Em que época do ano a dengue sobe?</h2>
+      <p class="resposta">De março a maio. Nas epidemias, de <strong>$pct_mar_mai_epid_min% a $pct_mar_mai_epid_max%</strong> dos casos caíram entre as semanas 9 e 22, e o pico veio entre $pico_epid_min_data e $pico_epid_max_data.</p>
+      <p class="apoio so-com-js">Cada coluna é a parte média dos casos da temporada que cai naquela semana. Troque o grupo para comparar epidemias com temporadas menores.</p>
+    </div>
+    <div class="painel">
+      <div class="painel-topo so-com-js">
+        <fieldset class="alternar" id="grupo-perfil">
+          <legend>Grupo de temporadas</legend>
+          <button type="button" class="chip" data-medida="pct_medio" aria-pressed="true">Todas</button>
+          <button type="button" class="chip" data-medida="pct_medio_epidemias" aria-pressed="false">Epidemias</button>
+          <button type="button" class="chip" data-medida="pct_medio_menores" aria-pressed="false">Menores</button>
+        </fieldset>
+      </div>
+      <p class="painel-titulo so-com-js" id="perfil-titulo" aria-live="polite"></p>
+      <ul class="colunas so-com-js" id="graf-perfil" aria-describedby="perfil-titulo"></ul>
+      <ul class="eixo so-com-js" id="eixo-perfil" aria-hidden="true"></ul>
+      <div class="legenda-media so-com-js" id="perfil-legenda"></div>
+      <img class="reserva" src="graficos/temporadas.png" alt="Casos de dengue em Campinas por temporada, com as epidemias em destaque" loading="lazy" width="1650" height="900">
+    </div>
+  </section>
+
+  <section class="secao" id="temporadas" aria-labelledby="s2">
+    <div class="secao-cabeca">
+      <span class="num">Pergunta 2</span>
+      <h2 id="s2">Quantas temporadas viram epidemia?</h2>
+      <p class="resposta"><strong>$n_epidemias de $temporadas.</strong> A maior foi $maior_temporada, com $maior_casos casos e $maior_pico_semana numa só semana. Fora das epidemias, nenhuma temporada passou de $maior_menor casos.</p>
+      <p class="apoio so-com-js">Troque a medida para ver a maior semana e a concentração entre março e maio.</p>
+    </div>
+    <div class="painel">
+      <div class="painel-topo so-com-js">
+        <fieldset class="alternar" id="medida-temp">
+          <legend>Medida do gráfico de temporadas</legend>
+          <button type="button" class="chip" data-medida="casos" aria-pressed="true">Casos</button>
+          <button type="button" class="chip" data-medida="casos_semana_pico" aria-pressed="false">Maior semana</button>
+          <button type="button" class="chip" data-medida="pct_se9_22" aria-pressed="false">Entre março e maio</button>
+        </fieldset>
+      </div>
+      <p class="painel-titulo so-com-js" id="temp-titulo" aria-live="polite"></p>
+      <ul class="barras largas so-com-js" id="graf-temp" aria-describedby="temp-titulo"></ul>
+      <div class="legenda-media so-com-js" id="temp-legenda"></div>
+      <details class="ver-tabela" id="tabela-temporadas">
+        <summary>Ver a tabela das temporadas</summary>
+        <div class="tabela-rolagem">
+          <table id="tab-temp">
+            <caption class="so-leitor">Casos prováveis de dengue em Campinas por temporada</caption>
+            <thead><tr>
+              <th scope="col" data-campo="temporada" data-tipo="texto"><button type="button">Temporada <span class="seta" aria-hidden="true"></span></button></th>
+              <th scope="col" class="num" data-campo="casos"><button type="button">Casos <span class="seta" aria-hidden="true"></span></button></th>
+              <th scope="col" class="num" data-campo="casos_semana_pico"><button type="button">Maior semana <span class="seta" aria-hidden="true"></span></button></th>
+              <th scope="col" class="num" data-campo="semana_pico"><button type="button">Semana do pico <span class="seta" aria-hidden="true"></span></button></th>
+              <th scope="col" class="num" data-campo="pct_se9_22"><button type="button">Março a maio <span class="seta" aria-hidden="true"></span></button></th>
+              <th scope="col" class="num" data-campo="obitos_por_dengue"><button type="button">Óbitos <span class="seta" aria-hidden="true"></span></button></th>
+            </tr></thead>
+            <tbody>$linhas_temporadas</tbody>
+          </table>
+        </div>
+        <p class="nota-tabela">Temporada vai da semana 31 de um ano à semana 30 do seguinte (agosto a julho). Março a maio = semanas 9 a 22. Óbitos pelo agravo, conforme a ficha de notificação.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="secao" id="antes" aria-labelledby="s3">
+    <div class="secao-cabeca">
+      <span class="num">Pergunta 3</span>
+      <h2 id="s3">Quanto antes dá para ver o surto chegando?</h2>
+      <p class="resposta">No fim de fevereiro. Com os casos das semanas 1 a 8, uma regressão simples erra tipicamente <strong>$erro_se8 vezes</strong> para mais ou para menos, cerca de $semanas_antes_se8 semanas antes do pico típico. Com os casos de agosto a dezembro, erra $erro_agodez vezes, pior do que não olhar nada ($erro_sem_dado vezes).</p>
+      <p class="apoio">Cada temporada foi prevista por um modelo ajustado sem ela. São só $temporadas temporadas, então é uma régua aproximada, boa para separar "temporada pequena" de "epidemia".</p>
+    </div>
+    <div class="painel">
+      <div class="bloco">
+        <div class="painel-topo so-com-js">
+          <fieldset class="alternar" id="medida-prev">
+            <legend>Medida do teste da previsão</legend>
+            <button type="button" class="chip" data-medida="erro" aria-pressed="true">Erro típico</button>
+            <button type="button" class="chip" data-medida="dobro" aria-pressed="false">Acerta dentro do dobro</button>
+          </fieldset>
+        </div>
+        <p class="painel-titulo so-com-js" id="prev-titulo" aria-live="polite"></p>
+        <ul class="barras largas so-com-js" id="graf-prev" aria-describedby="prev-titulo"></ul>
+        <div class="legenda-media so-com-js" id="prev-legenda"></div>
+        <img class="reserva" src="graficos/antecedencia.png" alt="Erro típico da previsão do tamanho da temporada conforme a data do corte: cai bastante de janeiro ao fim de fevereiro" loading="lazy" width="1650" height="900">
+      </div>
+      <div class="bloco">
+        <div class="controles so-com-js">
+          <div class="campo">
+            <label for="sel-corte">Casos usados na previsão</label>
+            <select id="sel-corte"></select>
+          </div>
+        </div>
+        <p class="painel-titulo so-com-js" id="disp-titulo" aria-live="polite"></p>
+        <div class="so-com-js" id="graf-disp"></div>
+        <div class="legenda-media so-com-js" id="disp-legenda"></div>
+        <img class="reserva" src="graficos/sinal_precoce.png" alt="Dispersão em escala log: casos de agosto a dezembro contra o total da temporada (correlação fraca) e casos de janeiro a fevereiro contra o total (correlação forte)" loading="lazy" width="1650" height="720">
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="vizinhos" aria-labelledby="s4">
+    <div class="secao-cabeca">
+      <span class="num">Pergunta 4</span>
+      <h2 id="s4">Os municípios vizinhos avisam antes?</h2>
+      <p class="resposta">Pouco. Nas epidemias, os outros 19 municípios da Região Metropolitana, somados, fizeram o pico de <strong>$rmc_antes_min a $rmc_antes_max semanas antes</strong> de Campinas. Ajuda a confirmar a subida, mas dá pouca vantagem de tempo.</p>
+      <p class="apoio so-com-js">Escolha a temporada. As curvas estão divididas pelo próprio pico para caber na mesma escala.</p>
+    </div>
+    <div class="painel">
+      <div class="controles so-com-js">
+        <div class="campo">
+          <label for="sel-temp">Temporada</label>
+          <select id="sel-temp"></select>
+        </div>
+      </div>
+      <p class="painel-titulo so-com-js" id="viz-titulo" aria-live="polite"></p>
+      <div class="so-com-js" id="graf-viz"></div>
+      <div class="legenda-media so-com-js" id="viz-legenda"></div>
+      <details class="ver-tabela so-com-js">
+        <summary>Ver os municípios da região nesta temporada</summary>
+        <div class="tabela-rolagem">
+          <table id="tab-mun">
+            <caption class="so-leitor">Casos e semana do pico por município da Região Metropolitana de Campinas</caption>
+            <thead><tr>
+              <th scope="col" data-campo="municipio" data-tipo="texto"><button type="button">Município <span class="seta" aria-hidden="true"></span></button></th>
+              <th scope="col" class="num" data-campo="casos"><button type="button">Casos <span class="seta" aria-hidden="true"></span></button></th>
+              <th scope="col" class="num" data-campo="semana_pico"><button type="button">Semana do pico <span class="seta" aria-hidden="true"></span></button></th>
+              <th scope="col" class="num" data-campo="semanas_vs_campinas"><button type="button">Semanas vs. Campinas <span class="seta" aria-hidden="true"></span></button></th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="nota-tabela">Valor negativo = o município fez o pico antes de Campinas. Sem semana do pico quando o município teve menos de 100 casos na temporada.</p>
+      </details>
+      <img class="reserva" src="graficos/regiao.png" alt="Curvas semanais de Campinas e do resto da Região Metropolitana na temporada 2024/25, cada uma dividida pelo próprio pico" loading="lazy" width="1650" height="750">
+    </div>
+  </section>
+
+  <section class="secao" id="atual" aria-labelledby="s5">
+    <div class="secao-cabeca">
+      <span class="num">Pergunta 5</span>
+      <h2 id="s5">E a temporada $temporada_atual?</h2>
+      <p class="resposta">Começou alta: <strong>$casos_atual casos</strong> até a semana $semana_atual, mais do que qualquer temporada antes de 2023/24 no mesmo ponto. Isso sozinho não prevê epidemia: em 2018/19 eram $casos_2019_corte nesse ponto e ela fechou com $total_2019.</p>
+      <p class="apoio">Dado preliminar: casos recentes ainda entram no sistema nas semanas seguintes. A conta que vale é a do fim de fevereiro.</p>
+    </div>
+    <div class="painel">
+      <p class="painel-titulo so-com-js" id="atual-titulo"></p>
+      <ul class="colunas so-com-js" id="graf-atual" aria-describedby="atual-titulo"></ul>
+      <ul class="eixo so-com-js" id="eixo-atual" aria-hidden="true"></ul>
+      <div class="legenda-media so-com-js" id="atual-legenda"></div>
+      <img class="reserva" src="graficos/temporada_atual.png" alt="Casos de agosto até a semana $semana_atual em cada temporada, com a atual em destaque" loading="lazy" width="1650" height="750">
+    </div>
+  </section>
+
+  <section class="secao" id="o-que-fazer" aria-labelledby="s6">
+    <div class="secao-cabeca">
+      <span class="num">Recomendação</span>
+      <h2 id="s6">O que fazer com isso</h2>
+      <p class="resposta">Usar <strong>fevereiro como mês de decisão</strong>. A ação contra criadouros vale mais em janeiro e fevereiro, quando ainda dá tempo de mudar a curva; no fim de fevereiro, a conta com as semanas 1 a 8 diz se vem epidemia.</p>
+    </div>
+    <div>
+      <ol class="linha-tempo">
+        <li><span class="quando">Agosto a dezembro</span><b>Vigiar, sem tirar conclusão</b><p>Os casos desse período não dizem o tamanho da temporada.</p></li>
+        <li><span class="quando">Janeiro e fevereiro</span><b>Agir contra criadouros e comunicar</b><p>É quando a curva começa a se formar.</p></li>
+        <li class="chave"><span class="quando">Fim de fevereiro (semana 8)</span><b>Rodar a conta e decidir</b><p>Erro típico de $erro_se8 vezes, com cerca de $semanas_antes_se8 semanas até o pico típico.</p></li>
+        <li><span class="quando">Março a maio</span><b>Pico e atendimento</b><p>Pico típico na semana $pico_tipico, perto de $pico_tipico_data.</p></li>
+      </ol>
+      <ul class="quem" aria-label="Para quem contrata em Campinas">
+        <li><b>Saúde</b><p>Hospitais, clínicas e planos de saúde podem reforçar plantão, leitos de observação e estoque de soro e testes para abril.</p></li>
+        <li><b>Indústria</b><p>Planejar cobertura de faltas e turnos do fim de março ao começo de maio, com a decisão tomada em fevereiro.</p></li>
+        <li><b>Logística</b><p>Montar escala de reserva para motoristas e centros de distribuição no mesmo período, quando a conta apontar epidemia.</p></li>
+        <li><b>Energia e serviços</b><p>Equipes de campo trabalham ao ar livre: prever substituições e campanha interna contra criadouros em janeiro e fevereiro.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="secao" id="como-foi-feito" aria-labelledby="s7">
+    <div class="secao-cabeca">
+      <span class="num">Método</span>
+      <h2 id="s7">Como foi feito</h2>
+      <p class="apoio">Os números desta página saem dos arquivos em resultados/, gerados por consultas SQL que o analise.py roda.</p>
+    </div>
+    <div>
+      <dl class="feito">
+        <div><dt>Fonte</dt><dd>Notificações de dengue do SINAN, publicadas pelo Ministério da Saúde no <a href="https://dadosabertos.saude.gov.br/dataset/arboviroses-dengue">Portal de Dados Abertos da Saúde</a>, um arquivo por ano.</dd></div>
+        <div><dt>Licença</dt><dd>Creative Commons Atribuição (CC BY), conforme a <a href="https://dadosabertos.saude.gov.br/dataset/arboviroses-dengue">página do conjunto</a>. Por ser dado federal aberto, vale também o <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm">Decreto 8.777/2016</a>.</dd></div>
+        <div><dt>Período</dt><dd>Temporadas de agosto a julho, de $periodo, mais a $temporada_atual até a semana $semana_atual de 2026. Contados pelo município onde a pessoa mora e pela semana dos primeiros sintomas.</dd></div>
+        <div><dt>Caso provável</dt><dd>Toda notificação, menos as descartadas, como faz o Ministério da Saúde. Nenhum dado pessoal foi guardado: só município, semana, classificação, internação e evolução.</dd></div>
+        <div><dt>Previsão</dt><dd>Regressão linear entre o logaritmo dos casos até o corte e o logaritmo do total da temporada, testada deixando uma temporada de fora de cada vez. O erro é o fator entre previsto e real (2 = metade ou o dobro).</dd></div>
+        <div><dt>Cuidados</dt><dd>São só $temporadas temporadas. O SINAN não traz chuva nem temperatura. Os dados de 2026 são preliminares e os casos entram com atraso. Sem população, os números são contagens, não taxas. Esta página descreve o histórico e não traz orientação médica.</dd></div>
+      </dl>
+      <div class="acoes">
+        <a class="botao botao-principal" href="https://github.com/CarvalhoO3/dengue-campinas">Ver o código no GitHub</a>
+        <a class="botao" href="https://carvalhoo3.github.io/">Voltar ao portfólio</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="rodape">
+    <p>Fonte: SINAN, Ministério da Saúde, dados abertos, licença CC BY. Análise de dados históricos, sem orientação médica.</p>
+    <p>Luan Carvalho · SQL (SQLite) · Python (pandas, NumPy, matplotlib)</p>
+  </footer>
+</main>
+
+<div class="dica" id="dica" aria-hidden="true"></div>
+
+<script id="dados" type="application/json">$dados_json</script>
+<script>
+(function () {
+  "use strict";
+  document.documentElement.classList.add("com-js");
+  var D = JSON.parse(document.getElementById("dados").textContent);
+  var calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var SVGNS = "http://www.w3.org/2000/svg";
+
+  // ---------- formatação ----------
+  function num(v, casas) {
+    if (v === null || v === undefined) return "sem dado";
+    return v.toLocaleString("pt-BR", { minimumFractionDigits: casas || 0, maximumFractionDigits: casas || 0 });
+  }
+  function mil(v) { return v >= 1e3 ? num(v / 1e3, v >= 1e4 ? 0 : 1) + " mil" : num(v); }
+  var MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  function data(iso) { var p = iso.split("-"); return +p[2] + " " + MESES[+p[1] - 1] + " " + p[0]; }
+  function el(tag, cls, texto) { var e = document.createElement(tag); if (cls) e.className = cls; if (texto !== undefined) e.textContent = texto; return e; }
+  function sv(tag, atr) { var e = document.createElementNS(SVGNS, tag); for (var k in atr) e.setAttribute(k, atr[k]); return e; }
+  // coluna do calendário: semana 31 a 52 -> 0 a 21, semana 53 -> 22, semana 1 a 30 -> 23 a 52
+  function col(se) { return se >= 31 ? (se === 53 ? 22 : se - 31) : se + 22; }
+
+  // ---------- dica flutuante (mouse, toque e teclado) ----------
+  var dica = document.getElementById("dica");
+  function mostrarDica(alvo, linhas, x, y) {
+    dica.textContent = "";
+    linhas.forEach(function (l, i) { dica.appendChild(el(i === 0 ? "b" : "div", null, l)); });
+    if (x === undefined) { var r = alvo.getBoundingClientRect(); x = r.left + Math.min(r.width / 2, 160); y = r.top; }
+    dica.classList.add("visivel");
+    var w = dica.offsetWidth, h = dica.offsetHeight;
+    var left = Math.min(Math.max(8, x - w / 2), window.innerWidth - w - 8);
+    var top = y - h - 12; if (top < 60) top = y + 22;
+    dica.style.transform = "translate(" + Math.round(left) + "px," + Math.round(top) + "px)";
+  }
+  function esconderDica() { dica.classList.remove("visivel"); }
+  function ligarDica(alvo, linhas) {
+    var f = typeof linhas === "function" ? linhas : function () { return linhas; };
+    alvo.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") mostrarDica(alvo, f(), e.clientX, e.clientY); });
+    alvo.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") mostrarDica(alvo, f(), e.clientX, e.clientY); });
+    alvo.addEventListener("pointerleave", esconderDica);
+    alvo.addEventListener("focus", function () { if (alvo.matches(":focus-visible")) mostrarDica(alvo, f()); });
+    alvo.addEventListener("blur", esconderDica);
+  }
+  window.addEventListener("scroll", esconderDica, { passive: true });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") esconderDica(); });
+
+  function crescer(barras, eixo) {
+    if (calmo) return;
+    barras.forEach(function (b) { b.dataset.final = b.style.transform; b.style.transform = eixo === "y" ? "scaleY(0)" : "scaleX(0)"; });
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      barras.forEach(function (b, i) { b.style.transitionDelay = Math.min(i * 14, 360) + "ms"; b.style.transform = b.dataset.final; });
+      setTimeout(function () { barras.forEach(function (b) { b.style.transitionDelay = ""; }); }, 900);
+    }); });
+  }
+  function alternar(grupo, aoMudar) {
+    var botoes = grupo.querySelectorAll(".chip");
+    botoes.forEach(function (b) {
+      b.addEventListener("click", function () {
+        botoes.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        aoMudar(b.dataset.medida);
+      });
+    });
+  }
+  function legenda(alvo, partes) {
+    alvo.textContent = "";
+    partes.forEach(function (p) {
+      var s = el("span"); var i = el("i", p.classe || "");
+      if (p.cor) i.style.background = p.cor;
+      s.appendChild(i); s.appendChild(document.createTextNode(p.texto)); alvo.appendChild(s);
+    });
+  }
+
+  // ---------- barras horizontais (mudam de tamanho ao trocar a medida) ----------
+  function desenharBarras(lista, itens, max, media, chave) {
+    var primeira = lista.dataset.chave === undefined;
+    var antes = {};
+    if (!primeira) lista.querySelectorAll(".barra").forEach(function (b) { antes[b.dataset.nome] = b.querySelector(".barra-cheia").style.transform; });
+    lista.dataset.chave = chave;
+    lista.textContent = "";
+    var cheias = [], mudar = [];
+    itens.forEach(function (it) {
+      var li = el("li");
+      var linha = el("div", "barra"); linha.tabIndex = 0; linha.dataset.nome = it.nome;
+      linha.appendChild(el("span", "barra-nome", it.nome));
+      var trilho = el("span", "barra-trilho");
+      var cheia = el("span", "barra-cheia" + (it.abaixo ? " abaixo" : "") + (it.marcada ? " marcada" : ""));
+      var final = "scaleX(" + Math.max(it.valor / max, 0.004) + ")";
+      cheia.style.transform = final;
+      if (!primeira && antes[it.nome] && !calmo) { cheia.style.transform = antes[it.nome]; mudar.push([cheia, final]); }
+      trilho.appendChild(cheia);
+      if (media !== null) { var m = el("span", "barra-media"); m.style.left = (100 * media / max) + "%"; trilho.appendChild(m); }
+      linha.appendChild(trilho);
+      linha.appendChild(el("span", "barra-valor", it.rotulo));
+      linha.appendChild(el("span", "so-leitor", ". " + it.dica.slice(1).join(". ")));
+      ligarDica(linha, it.dica);
+      li.appendChild(linha); lista.appendChild(li); cheias.push(cheia);
+    });
+    if (primeira) crescer(cheias, "x");
+    else if (mudar.length) requestAnimationFrame(function () { requestAnimationFrame(function () { mudar.forEach(function (p) { p[0].style.transform = p[1]; }); }); });
+  }
+
+  // ---------- colunas verticais ----------
+  function desenharColunas(lista, eixo, itens, max) {
+    var primeira = lista.childElementCount === 0;
+    var antigas = lista.querySelectorAll(".coluna-cheia");
+    if (!primeira && antigas.length === itens.length) {
+      itens.forEach(function (it, i) {
+        antigas[i].style.transform = "scaleY(" + Math.max(it.valor / max, 0.004) + ")";
+        antigas[i].className = "coluna-cheia" + (it.fora ? " fora" : "");
+        antigas[i].style.background = it.cor || "";
+        var c = antigas[i].parentNode; c._linhas = it.dica;
+        c.querySelector(".so-leitor").textContent = it.dica.join(". ");
+      });
+      return;
+    }
+    lista.textContent = ""; eixo.textContent = "";
+    var cheias = [];
+    itens.forEach(function (it) {
+      var c = el("li", "coluna"); c.tabIndex = 0; c._linhas = it.dica;
+      var cheia = el("span", "coluna-cheia" + (it.fora ? " fora" : ""));
+      if (it.cor) cheia.style.background = it.cor;
+      cheia.style.transform = "scaleY(" + Math.max(it.valor / max, 0.004) + ")";
+      c.appendChild(cheia);
+      c.appendChild(el("span", "so-leitor", it.dica.join(". ")));
+      ligarDica(c, function () { return c._linhas; });
+      lista.appendChild(c); cheias.push(cheia);
+      eixo.appendChild(el("li", null, it.eixo || ""));
+    });
+    crescer(cheias, "y");
+  }
+
+  // ---------- tabelas ordenáveis ----------
+  function tabelaOrdenavel(tabela, estado, redesenhar) {
+    tabela.querySelectorAll("th[data-campo]").forEach(function (th) {
+      th.querySelector("button").addEventListener("click", function () {
+        var campo = th.dataset.campo;
+        if (estado.campo === campo) estado.asc = !estado.asc;
+        else { estado.campo = campo; estado.asc = th.dataset.tipo === "texto"; }
+        redesenhar();
+      });
+    });
+  }
+  function marcarOrdem(tabela, estado) {
+    tabela.querySelectorAll("th[data-campo]").forEach(function (th) {
+      var ativo = th.dataset.campo === estado.campo;
+      if (ativo) th.setAttribute("aria-sort", estado.asc ? "ascending" : "descending"); else th.removeAttribute("aria-sort");
+      th.querySelector(".seta").textContent = ativo ? (estado.asc ? "▲" : "▼") : "";
+    });
+  }
+  function ordenar(lista, estado) {
+    var c = estado.campo, s = estado.asc ? 1 : -1;
+    return lista.slice().sort(function (a, b) {
+      var x = a[c], y = b[c];
+      if (x === null) return 1; if (y === null) return -1;
+      return (typeof x === "string" ? x.localeCompare(y, "pt-BR") : x - y) * s;
+    });
+  }
+  function celula(tr, texto, classe) { tr.appendChild(el("td", classe, texto)); }
+
+  var TEMP = D.temporadas;
+  var porTemp = {}; TEMP.forEach(function (t) { porTemp[t.ano] = t; });
+
+  // ---------- 0. calendário da dengue ----------
+  // rampa sequencial de um tom só: papel -> cobalto -> azul-noite
+  var RAMPA = [[225, 229, 222], [151, 166, 236], [43, 69, 216], [16, 24, 92]];
+  function cor(t) {
+    if (t <= 0) return "rgb(225,229,222)";
+    t = Math.min(t, 1) * (RAMPA.length - 1);
+    var i = Math.min(Math.floor(t), RAMPA.length - 2), f = t - i, a = RAMPA[i], b = RAMPA[i + 1];
+    return "rgb(" + [0, 1, 2].map(function (k) { return Math.round(a[k] + (b[k] - a[k]) * f); }).join(",") + ")";
+  }
+  var cal = document.getElementById("cal");
+  var maxGeral = 0;
+  D.semanas.forEach(function (s) { s.semanas.forEach(function (w) { if (w[2] > maxGeral) maxGeral = w[2]; }); });
+  var linhasCal = [];
+  (function montarCalendario() {
+    // meses no topo, pela temporada completa mais recente com 53 semanas ou não
+    var ref = D.semanas[D.semanas.length - 2].semanas;
+    var meses = el("div", "cal-meses"); meses.setAttribute("aria-hidden", "true"); meses.appendChild(el("span"));
+    var mg = el("div"), ultimo = -1;
+    ref.forEach(function (w) {
+      var d = new Date(w[1] + "T12:00:00"); d.setDate(d.getDate() + 3);
+      var m = d.getMonth();
+      if (m !== ultimo) { var s = el("span", null, MESES[m]); s.style.gridColumn = (col(w[0]) + 1) + " / span 3"; mg.appendChild(s); ultimo = m; }
+    });
+    meses.appendChild(mg);
+    var grade = el("div", "cal-grade");
+    D.semanas.forEach(function (s) {
+      var info = porTemp[s.temporada];
+      var linha = el("div", "cal-linha" + (info ? "" : " atual")); linha.tabIndex = 0;
+      var total = 0, pico = 0, picoW = null, celulas = [];
+      var rot = el("span", "cal-rot" + (info && info.tipo === "epidemia" ? " epid" : ""), s.rotulo);
+      var cel = el("div", "cal-celulas");
+      var porCol = {};
+      s.semanas.forEach(function (w) { porCol[col(w[0])] = w; total += w[2]; if (w[2] > pico) { pico = w[2]; picoW = w; } });
+      for (var c = 0; c < 53; c++) { var i = el("i", porCol[c] ? "" : "vazia"); cel.appendChild(i); celulas.push(i); }
+      linha.appendChild(rot); linha.appendChild(cel);
+      var resumo = [s.rotulo + (info ? "" : " (em andamento, preliminar)"),
+        num(total) + " casos" + (info ? (info.tipo === "epidemia" ? ", epidemia" : "") : " até agora"),
+        "maior semana: " + num(pico) + " casos, semana " + picoW[0] + " (" + data(picoW[1]) + ")"];
+      linha.setAttribute("aria-label", resumo.join(". "));
+      var mirada = null;
+      function apontar(e) {
+        var r = cel.getBoundingClientRect();
+        var c = Math.floor((e.clientX - r.left) / (r.width / 53));
+        if (mirada) mirada.classList.remove("mira");
+        var w = porCol[c];
+        if (c < 0 || c > 52 || !w) { esconderDica(); return; }
+        mirada = celulas[c]; mirada.classList.add("mira");
+        mostrarDica(cel, [s.rotulo + " · semana " + w[0], "começa em " + data(w[1]), num(w[2]) + " casos em Campinas"], e.clientX, r.top);
+      }
+      function soltar() { if (mirada) mirada.classList.remove("mira"); mirada = null; esconderDica(); }
+      cel.addEventListener("pointermove", apontar);
+      cel.addEventListener("pointerdown", apontar);
+      cel.addEventListener("pointerleave", soltar);
+      linha.addEventListener("focus", function () { if (linha.matches(":focus-visible")) mostrarDica(linha, resumo); });
+      linha.addEventListener("blur", esconderDica);
+      linhasCal.push({ s: s, porCol: porCol, celulas: celulas, pico: pico });
+      grade.appendChild(linha);
+    });
+    var marcas = el("div", "cal-marcas"); marcas.setAttribute("aria-hidden", "true"); marcas.appendChild(el("span"));
+    var mk = el("div");
+    var janela = el("span", null, "sinal: semanas 1 a 8"); janela.style.gridColumn = (col(1) + 1) + " / span 8";
+    var pk = el("span", "pico", "pico típico"); pk.style.gridColumn = (col(D.pico_tipico) + 1) + " / span 8";
+    mk.appendChild(janela); mk.appendChild(pk); marcas.appendChild(mk);
+    cal.appendChild(meses); cal.appendChild(grade); cal.appendChild(marcas);
+  })();
+  var escala = document.getElementById("cal-escala");
+  function pintarCalendario(modo) {
+    linhasCal.forEach(function (l) {
+      l.celulas.forEach(function (i, c) {
+        var w = l.porCol[c]; if (!w) return;
+        var t = modo === "pico" ? w[2] / (l.pico || 1) : Math.log(1 + w[2]) / Math.log(1 + maxGeral);
+        i.style.background = cor(t);
+      });
+    });
+    escala.textContent = "";
+    var faixa = el("span", "escala-barra");
+    faixa.style.background = "linear-gradient(90deg," + [0, 0.33, 0.66, 1].map(cor).join(",") + ")";
+    escala.appendChild(el("span", null, modo === "pico" ? "0" : "0"));
+    escala.appendChild(faixa);
+    escala.appendChild(el("span", null, modo === "pico" ? "pico da temporada" : num(maxGeral) + " casos (escala log)"));
+  }
+  pintarCalendario("casos");
+  alternar(document.getElementById("escala-cal"), pintarCalendario);
+
+  // ---------- 1. perfil sazonal ----------
+  var perfil = D.perfil.slice().sort(function (a, b) { return col(a.semana) - col(b.semana); });
+  var NOMES_GRUPO = { pct_medio: "todas as temporadas", pct_medio_epidemias: "as epidemias", pct_medio_menores: "as temporadas menores" };
+  function desenharPerfil(campo) {
+    var max = Math.max.apply(null, perfil.map(function (p) { return p[campo] || 0; }));
+    var itens = perfil.map(function (p) {
+      var marco = p.semana >= 9 && p.semana <= 22;
+      return {
+        valor: p[campo] || 0, fora: !marco,
+        eixo: { 31: "ago", 49: "dez", 9: "mar", 22: "jun" }[p.semana] || "",
+        dica: ["Semana " + p.semana + " (começa perto de " + D.datas[p.semana] + ")",
+          num(p[campo], 2) + "% dos casos da temporada, em média",
+          p.temporadas_com_pico ? "foi o pico em " + p.temporadas_com_pico + " temporada" + (p.temporadas_com_pico > 1 ? "s" : "") : "nunca foi a semana do pico"]
+      };
+    });
+    document.getElementById("perfil-titulo").textContent = "Parte média dos casos da temporada em cada semana, em " + NOMES_GRUPO[campo];
+    desenharColunas(document.getElementById("graf-perfil"), document.getElementById("eixo-perfil"), itens, max);
+  }
+  legenda(document.getElementById("perfil-legenda"), [
+    { cor: "var(--cobalto)", texto: "semanas 9 a 22 (março a maio)" }, { cor: "var(--abaixo)", texto: "resto do ano" }]);
+  alternar(document.getElementById("grupo-perfil"), desenharPerfil);
+  desenharPerfil("pct_medio");
+
+  // ---------- 2. temporadas ----------
+  var MED_TEMP = {
+    casos: { titulo: "Casos prováveis por temporada", fmt: function (v) { return mil(v); } },
+    casos_semana_pico: { titulo: "Casos na semana de maior número", fmt: function (v) { return num(v); } },
+    pct_se9_22: { titulo: "Parte dos casos entre março e maio (semanas 9 a 22)", fmt: function (v) { return num(v, 1) + "%"; } }
+  };
+  function desenharTemp(campo) {
+    var m = MED_TEMP[campo];
+    var max = campo === "pct_se9_22" ? 100 : Math.max.apply(null, TEMP.map(function (t) { return t[campo]; }));
+    document.getElementById("temp-titulo").textContent = m.titulo;
+    desenharBarras(document.getElementById("graf-temp"), TEMP.map(function (t) {
+      return { nome: t.rotulo, valor: t[campo], rotulo: m.fmt(t[campo]), abaixo: t.tipo !== "epidemia",
+        dica: [t.rotulo + (t.tipo === "epidemia" ? " · epidemia" : ""), num(t.casos) + " casos",
+          "pico na semana " + t.semana_pico + " (" + data(t.inicio_semana_pico) + "), com " + num(t.casos_semana_pico),
+          num(t.pct_se9_22, 1) + "% entre março e maio"] };
+    }), max, null, campo);
+  }
+  legenda(document.getElementById("temp-legenda"), [
+    { cor: "var(--cobalto)", texto: "epidemia (20 mil casos ou mais)" }, { cor: "var(--abaixo)", texto: "temporada menor" }]);
+  alternar(document.getElementById("medida-temp"), desenharTemp);
+  desenharTemp("casos");
+
+  var tabTemp = document.getElementById("tab-temp"), ordTemp = { campo: "temporada", asc: true };
+  function desenharTabTemp() {
+    var corpo = tabTemp.tBodies[0]; corpo.textContent = "";
+    ordenar(TEMP, ordTemp).forEach(function (t) {
+      var tr = el("tr");
+      celula(tr, t.rotulo + (t.tipo === "epidemia" ? " (epidemia)" : ""), "nome"); celula(tr, num(t.casos), "num");
+      celula(tr, num(t.casos_semana_pico), "num"); celula(tr, String(t.semana_pico), "num");
+      celula(tr, num(t.pct_se9_22, 1) + "%", "num"); celula(tr, num(t.obitos_por_dengue), "num");
+      corpo.appendChild(tr);
+    });
+    marcarOrdem(tabTemp, ordTemp);
+  }
+  TEMP.forEach(function (t) { t.temporada = t.rotulo; });
+  tabelaOrdenavel(tabTemp, ordTemp, desenharTabTemp);
+  desenharTabTemp();
+
+  // ---------- 3. antecedência ----------
+  var PREV = D.previsao;
+  function desenharPrev(medida) {
+    var erro = medida === "erro";
+    var base = PREV[0].erro_mediano_sem_dado;
+    var max = erro ? Math.max.apply(null, PREV.map(function (p) { return p.erro_mediano_fator; })) * 1.05 : 100;
+    document.getElementById("prev-titulo").innerHTML = "";
+    var t = document.getElementById("prev-titulo");
+    t.appendChild(document.createTextNode(erro ? "Erro típico da previsão do tamanho da temporada (vezes)" : "Temporadas em que a previsão ficou dentro do dobro do real"));
+    t.appendChild(el("span", null, erro ? "Menor é melhor. O traço marca o erro de chutar a média das outras temporadas." : "Maior é melhor."));
+    desenharBarras(document.getElementById("graf-prev"), PREV.map(function (p) {
+      var v = erro ? p.erro_mediano_fator : p.pct_dentro_de_2x;
+      return { nome: p.corte === "ago a dez" ? "Agosto a dezembro" : "Janeiro até a semana " + p.semana_corte, valor: v,
+        rotulo: erro ? num(v, 1) + "×" : num(v, 0) + "%", abaixo: p.erro_mediano_fator > base, marcada: p.semana_corte === 8,
+        dica: [p.corte === "ago a dez" ? "Casos de agosto a dezembro" : "Casos de janeiro até a semana " + p.semana_corte,
+          "erro típico: " + num(p.erro_mediano_fator, 1) + " vezes", "dentro do dobro em " + num(p.pct_dentro_de_2x, 0) + "% das temporadas",
+          "correlação (em log): " + num(p.correlacao_log, 2),
+          p.semanas_antes_do_pico === null ? "antes de janeiro" : "cerca de " + p.semanas_antes_do_pico + " semanas antes do pico típico"] };
+    }), max, erro ? base : null, medida);
+    legenda(document.getElementById("prev-legenda"), (erro ? [
+      { cor: "var(--cobalto)", texto: "melhor que chutar a média" }, { cor: "var(--abaixo)", texto: "pior que chutar a média" },
+      { classe: "tracejado", texto: "chutar a média: " + num(base, 1) + "×" }] : [
+      { cor: "var(--cobalto)", texto: "melhor que chutar a média" }, { cor: "var(--abaixo)", texto: "pior que chutar a média" }])
+      .concat([{ cor: "var(--marca-texto)", texto: "fim de fevereiro (semana 8)" }]));
+  }
+  alternar(document.getElementById("medida-prev"), desenharPrev);
+  desenharPrev("erro");
+
+  // dispersão em escala log: casos até o corte x total da temporada
+  var selCorte = document.getElementById("sel-corte");
+  PREV.forEach(function (p) {
+    var o = el("option", null, p.corte === "ago a dez" ? "Agosto a dezembro" : "Janeiro até a semana " + p.semana_corte);
+    o.value = p.semana_corte; selCorte.appendChild(o);
+  });
+  selCorte.value = "8";
+  function desenharDisp() {
+    var k = selCorte.value, aj = D.ajustes[k], p = PREV.filter(function (x) { return String(x.semana_corte) === k; })[0];
+    var W = 640, H = 360, m = { e: 58, d: 16, t: 14, b: 44 };
+    var pts = TEMP.map(function (t) { return { t: t, x: aj.casos[t.ano] + 1, y: t.casos }; });
+    var lx = function (v) { return Math.log10(v); };
+    var x0 = Math.floor(lx(Math.min.apply(null, pts.map(function (q) { return q.x; })))), x1 = Math.ceil(lx(Math.max.apply(null, pts.map(function (q) { return q.x; }))));
+    var y0 = 2, y1 = Math.ceil(lx(Math.max.apply(null, pts.map(function (q) { return q.y; }))));
+    var X = function (v) { return m.e + (lx(v) - x0) / (x1 - x0) * (W - m.e - m.d); };
+    var Y = function (v) { return H - m.b - (lx(v) - y0) / (y1 - y0) * (H - m.t - m.b); };
+    var svg = sv("svg", { viewBox: "0 0 " + W + " " + H, class: "svg-graf", role: "img",
+      "aria-label": "Dispersão em escala logarítmica dos casos até o corte contra o total de cada temporada. Correlação " + num(p.correlacao_log, 2) + "." });
+    var g = sv("g", { class: "grade" });
+    for (var e = x0; e <= x1; e++) {
+      g.appendChild(sv("line", { x1: X(Math.pow(10, e)), x2: X(Math.pow(10, e)), y1: m.t, y2: H - m.b }));
+      var tx = sv("text", { x: X(Math.pow(10, e)), y: H - m.b + 18, "text-anchor": "middle", class: "eixo-txt" }); tx.textContent = mil(Math.pow(10, e)); svg.appendChild(tx);
+    }
+    for (var f = y0; f <= y1; f++) {
+      g.appendChild(sv("line", { x1: m.e, x2: W - m.d, y1: Y(Math.pow(10, f)), y2: Y(Math.pow(10, f)) }));
+      var ty = sv("text", { x: m.e - 8, y: Y(Math.pow(10, f)) + 4, "text-anchor": "end", class: "eixo-txt" }); ty.textContent = mil(Math.pow(10, f)); svg.appendChild(ty);
+    }
+    svg.insertBefore(g, svg.firstChild);
+    var tx2 = sv("text", { x: W - m.d, y: H - 6, "text-anchor": "end", class: "eixo-txt" }); tx2.textContent = "casos até o corte (escala log) →"; svg.appendChild(tx2);
+    var ty2 = sv("text", { x: 0, y: 10, class: "eixo-txt" }); ty2.textContent = "total da temporada ↑"; svg.appendChild(ty2);
+    // reta ajustada em log natural: ln(total) = a * ln(casos + 1) + b
+    var xa = Math.pow(10, x0), xb = Math.pow(10, x1);
+    var fy = function (v) { return Math.exp(aj.a * Math.log(v) + aj.b); };
+    svg.appendChild(sv("path", { class: "linha-tendencia", d: "M" + X(xa) + "," + Y(Math.max(fy(xa), 100)) + " L" + X(xb) + "," + Y(Math.min(fy(xb), Math.pow(10, y1))) }));
+    pts.forEach(function (q) {
+      var epid = q.t.tipo === "epidemia";
+      var c = sv("circle", { cx: X(q.x), cy: Y(q.y), r: 6, class: "ponto", fill: epid ? "var(--cobalto)" : "var(--abaixo)", stroke: "var(--folha)", "stroke-width": 2, tabindex: 0,
+        "aria-label": q.t.rotulo + ": " + num(q.x - 1) + " casos até o corte, " + num(q.y) + " na temporada" });
+      ligarDica(c, [q.t.rotulo + (epid ? " · epidemia" : ""), num(q.x - 1) + " casos até o corte", num(q.y) + " casos na temporada inteira"]);
+      svg.appendChild(c);
+      if (epid || q.t.ano === 2026) {
+        var r = sv("text", { x: X(q.x) + 9, y: Y(q.y) + 4, class: "rot-ponto" }); r.textContent = q.t.rotulo; svg.appendChild(r);
+      }
+    });
+    var alvo = document.getElementById("graf-disp"); alvo.textContent = ""; alvo.appendChild(svg);
+    var tit = document.getElementById("disp-titulo"); tit.textContent = "";
+    tit.appendChild(document.createTextNode(selCorte.options[selCorte.selectedIndex].text + " contra o total da temporada"));
+    tit.appendChild(el("span", null, "Correlação (em log) " + num(p.correlacao_log, 2) + ". Erro típico testado: " + num(p.erro_mediano_fator, 1) + " vezes."));
+  }
+  legenda(document.getElementById("disp-legenda"), [
+    { cor: "var(--cobalto)", texto: "epidemia" }, { cor: "var(--abaixo)", texto: "temporada menor" }, { classe: "tracejado", texto: "reta ajustada" }]);
+  selCorte.addEventListener("change", desenharDisp);
+  desenharDisp();
+
+  // ---------- 4. vizinhos ----------
+  var selTemp = document.getElementById("sel-temp");
+  TEMP.slice().reverse().forEach(function (t) { var o = el("option", null, t.rotulo + (t.tipo === "epidemia" ? " (epidemia)" : "")); o.value = t.ano; selTemp.appendChild(o); });
+  selTemp.value = String(D.temporada_padrao);
+  var tabMun = document.getElementById("tab-mun"), ordMun = { campo: "casos", asc: false };
+  function desenharViz() {
+    var ano = +selTemp.value, s = D.semanas.filter(function (x) { return x.temporada === ano; })[0];
+    var pk = D.picos.filter(function (x) { return x.temporada === ano; })[0], t = porTemp[ano];
+    var W = 640, H = 300, m = { e: 40, d: 16, t: 26, b: 36 };
+    var X = function (c) { return m.e + c / 52 * (W - m.e - m.d); };
+    var Y = function (v) { return H - m.b - v * (H - m.t - m.b); };
+    var svg = sv("svg", { viewBox: "0 0 " + W + " " + H, class: "svg-graf", role: "img",
+      "aria-label": "Curvas semanais de Campinas e do resto da região em " + t.rotulo + ", cada uma dividida pelo próprio pico." });
+    var g = sv("g", { class: "grade" });
+    [0, 0.5, 1].forEach(function (v) {
+      g.appendChild(sv("line", { x1: m.e, x2: W - m.d, y1: Y(v), y2: Y(v) }));
+      var ty = sv("text", { x: m.e - 6, y: Y(v) + 4, "text-anchor": "end", class: "eixo-txt" }); ty.textContent = v === 1 ? "pico" : num(v * 100) + "%"; svg.appendChild(ty);
+    });
+    svg.appendChild(g);
+    [[31, "ago"], [49, "dez"], [9, "mar"], [22, "jun"]].forEach(function (p) {
+      var tx = sv("text", { x: X(col(p[0])), y: H - 12, "text-anchor": "middle", class: "eixo-txt" }); tx.textContent = p[1]; svg.appendChild(tx);
+    });
+    var series = [{ i: 2, cor: "var(--tinta)", nome: "Campinas", pico: pk.pico_campinas }, { i: 3, cor: "var(--cobalto)", nome: "Resto da região", pico: pk.pico_rmc }];
+    series.forEach(function (sr) {
+      var max = Math.max.apply(null, s.semanas.map(function (w) { return w[sr.i]; })) || 1;
+      var d = s.semanas.map(function (w, j) { return (j ? "L" : "M") + X(col(w[0])).toFixed(1) + "," + Y(w[sr.i] / max).toFixed(1); }).join(" ");
+      var path = sv("path", { d: d, class: "serie", stroke: sr.cor });
+      if (!calmo) { path.style.strokeDasharray = 2000; path.style.strokeDashoffset = 2000; path.style.transition = "stroke-dashoffset 900ms cubic-bezier(0.16,1,0.3,1)"; requestAnimationFrame(function () { requestAnimationFrame(function () { path.style.strokeDashoffset = 0; }); }); }
+      svg.appendChild(path);
+      var cx = X(col(sr.pico));
+      svg.appendChild(sv("line", { x1: cx, x2: cx, y1: Y(1) - 4, y2: Y(0), stroke: sr.cor, "stroke-width": 1, "stroke-dasharray": "2 3" }));
+      var r = sv("text", { x: cx + (sr.i === 2 ? 4 : -4), y: sr.i === 2 ? m.t - 12 : m.t - 2, "text-anchor": sr.i === 2 ? "start" : "end", class: "rot-ponto" });
+      r.textContent = sr.nome + " · semana " + sr.pico; svg.appendChild(r);
+    });
+    var alvo = document.getElementById("graf-viz"); alvo.textContent = ""; alvo.appendChild(svg);
+    var dif = pk.rmc_menos_campinas;
+    var tit = document.getElementById("viz-titulo"); tit.textContent = "";
+    tit.appendChild(document.createTextNode(t.rotulo + ": " + (dif < 0 ? "a região fez o pico " + (-dif) + " semana" + (dif < -1 ? "s" : "") + " antes de Campinas" : dif > 0 ? "a região fez o pico " + dif + " semana" + (dif > 1 ? "s" : "") + " depois de Campinas" : "a região e Campinas fizeram o pico na mesma semana")));
+    tit.appendChild(el("span", null, "Campinas: " + num(pk.casos_campinas) + " casos. Outros 19 municípios: " + num(pk.casos_rmc) + "."));
+    desenharTabMun();
+  }
+  function desenharTabMun() {
+    var ano = +selTemp.value, corpo = tabMun.tBodies[0]; corpo.textContent = "";
+    ordenar(D.municipios.filter(function (x) { return x.temporada === ano; }), ordMun).forEach(function (x) {
+      var tr = el("tr");
+      celula(tr, x.municipio, "nome"); celula(tr, num(x.casos), "num");
+      celula(tr, x.semana_pico === null ? "sem pico" : String(x.semana_pico), "num");
+      celula(tr, x.semanas_vs_campinas === null ? "" : (x.semanas_vs_campinas > 0 ? "+" : "") + x.semanas_vs_campinas, "num");
+      corpo.appendChild(tr);
+    });
+    marcarOrdem(tabMun, ordMun);
+  }
+  legenda(document.getElementById("viz-legenda"), [{ cor: "var(--tinta)", texto: "Campinas" }, { cor: "var(--cobalto)", texto: "outros 19 municípios da região, somados" }]);
+  tabelaOrdenavel(tabMun, ordMun, desenharTabMun);
+  selTemp.addEventListener("change", desenharViz);
+  desenharViz();
+
+  // ---------- 5. temporada atual ----------
+  var ATUAL = D.atual, maxA = Math.max.apply(null, ATUAL.map(function (a) { return a.casos_ate_o_corte; }));
+  document.getElementById("atual-titulo").innerHTML = "";
+  var at = document.getElementById("atual-titulo");
+  at.appendChild(document.createTextNode("Casos de agosto até a semana " + D.semana_atual + ", em cada temporada"));
+  at.appendChild(el("span", null, "Toque numa coluna para ver como a temporada terminou."));
+  desenharColunas(document.getElementById("graf-atual"), document.getElementById("eixo-atual"), ATUAL.map(function (a) {
+    var t = porTemp[a.temporada], agora = !t;
+    return { valor: a.casos_ate_o_corte, fora: t && t.tipo !== "epidemia", cor: agora ? "var(--marca-texto)" : "",
+      eixo: a.rotulo.slice(2),
+      dica: [a.rotulo + (agora ? " (em andamento)" : ""), num(a.casos_ate_o_corte) + " casos até a semana " + a.ate_a_semana,
+        agora ? "dado preliminar" : "fechou com " + num(t.casos) + " casos" + (t.tipo === "epidemia" ? ", epidemia" : "")] };
+  }), maxA);
+  legenda(document.getElementById("atual-legenda"), [
+    { cor: "var(--cobalto)", texto: "virou epidemia" }, { cor: "var(--abaixo)", texto: "não virou" }, { cor: "var(--marca-texto)", texto: D.temporada_atual + ", em andamento" }]);
+})();
+</script>
+</body>
+</html>

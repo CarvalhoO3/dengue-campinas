@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dengue em Campinas: quando sobe e quanto antes dá para ver | Luan Carvalho</title>
+<meta name="description" content="Painel com 340.187 casos prováveis de dengue em Campinas, temporadas 2013/14 a 2025/26: quando a dengue sobe, quantas temporadas viram epidemia e quanto antes dá para prever.">
+<meta name="theme-color" content="#ECEEE9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='16' width='6' height='12' fill='%2318202D'/%3E%3Crect x='13' y='9' width='6' height='19' fill='%23F2C230'/%3E%3Crect x='22' y='4' width='6' height='24' fill='%2318202D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+<style>
+/* Mesma família visual do portfólio (carvalhoo3.github.io): papel frio, tinta grafite,
+   cobalto para ação e marca-texto amarelo só no dado que importa.
+   Detalhe próprio deste painel: o calendário da dengue, uma linha por temporada. */
+:root {
+  --papel: #ECEEE9;
+  --papel-2: #E1E5DE;
+  --folha: #F7F8F5;
+  --tinta: #18202D;
+  --grafite: #475163;
+  --linha: rgba(24, 32, 45, 0.16);
+  --linha-forte: rgba(24, 32, 45, 0.32);
+  --cobalto: #2B45D8;
+  --cobalto-escuro: #1F34AE;
+  --marca-texto: #F2C230;
+  --abaixo: #7D8696;
+
+  --fonte: "Schibsted Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --texto: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --pequeno: 0.875rem;
+  --mini: 0.8125rem;
+  --titulo: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+  --display: clamp(2.25rem, 1.4rem + 3.6vw, 4.25rem);
+  --numero: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+
+  --margem: clamp(1rem, 0.5rem + 2.6vw, 3rem);
+  --largura: 78rem;
+  --espaco-secao: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+  --raio: 6px;
+
+  --saida: cubic-bezier(0.16, 1, 0.3, 1);
+  --rapido: 180ms;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 4.5rem; }
+body {
+  margin: 0; background: var(--papel); color: var(--tinta);
+  font-family: var(--fonte); font-size: var(--texto); line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+/* números tabulares só onde os valores se alinham (nesta fonte a pontuação também fica larga) */
+td.num { font-variant-numeric: tabular-nums; }
+::selection { background: var(--marca-texto); color: var(--tinta); }
+a { color: var(--cobalto); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--cobalto-escuro); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--cobalto); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { margin: 0; line-height: 1.08; font-weight: 750; letter-spacing: -0.025em; text-wrap: balance; }
+p { margin: 0 0 1em; max-width: 64ch; text-wrap: pretty; }
+.pular { position: absolute; left: 1rem; top: -4rem; z-index: 30; background: var(--tinta); color: var(--papel); padding: 0.75rem 1rem; text-decoration: none; }
+.pular:focus { top: 1rem; color: var(--papel); }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Cabeçalho */
+.cabecalho {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  padding: 0.4rem var(--margem);
+  background: color-mix(in srgb, var(--papel) 86%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--linha);
+}
+.marca { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 44px; color: var(--tinta); text-decoration: none; font-weight: 700; white-space: nowrap; }
+.marca:hover { color: var(--tinta); }
+.marca small { font-size: 1em; font-weight: 500; color: var(--grafite); }
+.cabecalho nav ul { display: flex; margin: 0; padding: 0; list-style: none; }
+.cabecalho nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.7rem; color: var(--tinta); text-decoration: none; font-size: var(--pequeno); font-weight: 550; }
+.cabecalho nav a:hover { color: var(--cobalto); text-decoration: underline; }
+.nav-secao { display: none; }
+@media (min-width: 52rem) { .nav-secao { display: list-item; } }
+@media (max-width: 24rem) { .marca small { display: none; } }
+
+.miolo { max-width: var(--largura); margin: 0 auto; padding: 0 var(--margem); }
+
+/* Topo */
+.topo { padding: clamp(2rem, 1.5rem + 3vw, 4rem) 0 0; }
+.sobrelinha { margin: 0 0 0.9rem; font-size: var(--pequeno); font-weight: 600; color: var(--grafite); }
+.topo h1 { font-size: var(--display); letter-spacing: -0.045em; line-height: 0.98; max-width: 20ch; margin-bottom: 1.1rem; }
+.lide { font-size: clamp(1.0625rem, 0.95rem + 0.6vw, 1.3125rem); line-height: 1.45; max-width: 52ch; }
+.grifo {
+  background: linear-gradient(transparent 58%, var(--marca-texto) 58%, var(--marca-texto) 92%, transparent 92%);
+  padding: 0 0.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
+/* Indicadores */
+.indicadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr)); margin: 2rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--linha); }
+.indicadores li { display: grid; gap: 0.3rem; align-content: start; padding: 1.25rem 1.25rem 1.25rem 0; border-bottom: 1px solid var(--linha); }
+.ind-rotulo { font-size: var(--pequeno); font-weight: 600; color: var(--grafite); }
+.ind-valor { font-size: var(--numero); font-weight: 750; letter-spacing: -0.04em; line-height: 1; }
+.ind-valor small { font-size: 0.5em; letter-spacing: 0; font-weight: 600; margin-left: 0.15em; }
+.ind-contexto { font-size: var(--mini); color: var(--grafite); line-height: 1.45; max-width: 28ch; }
+
+/* Seções: pergunta e resposta à esquerda, a prova à direita */
+.secao { display: grid; gap: 1.25rem 2.5rem; padding-top: var(--espaco-secao); }
+.secao-cabeca .num { display: block; font-size: var(--pequeno); font-weight: 700; color: var(--cobalto); margin-bottom: 0.5rem; }
+.secao-cabeca h2 { font-size: var(--titulo); margin-bottom: 0.9rem; }
+.resposta { font-size: 1.0625rem; line-height: 1.5; max-width: 38ch; }
+.secao-cabeca .apoio { font-size: var(--pequeno); color: var(--grafite); max-width: 40ch; }
+@media (min-width: 62rem) {
+  .secao { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .secao-cabeca { position: sticky; top: 5rem; align-self: start; }
+}
+
+.painel { background: var(--folha); border: 1px solid var(--linha); border-radius: var(--raio); padding: clamp(1rem, 0.75rem + 1vw, 1.5rem); min-width: 0; }
+.painel-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; margin-bottom: 1rem; }
+.painel-titulo { margin: 0 0 0.75rem; font-size: var(--pequeno); font-weight: 650; max-width: none; }
+.painel-titulo span { display: block; font-weight: 450; color: var(--grafite); }
+
+/* Controles */
+.alternar { display: inline-flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+.alternar legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.chip {
+  min-height: 44px; padding: 0 0.75rem; border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--tinta) 40%, transparent); background: transparent; color: var(--tinta);
+  font: inherit; font-size: var(--mini); font-weight: 600; cursor: pointer;
+  transition: background-color var(--rapido) var(--saida), color var(--rapido) var(--saida), transform var(--rapido) var(--saida), border-color var(--rapido);
+}
+.chip:hover { border-color: var(--tinta); }
+.chip:active { transform: scale(0.97); }
+.chip[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
+.opcao { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; font-size: var(--mini); color: var(--grafite); cursor: pointer; }
+.opcao input { width: 1.1rem; height: 1.1rem; accent-color: var(--cobalto); margin: 0; }
+.campo { display: grid; gap: 0.35rem; min-width: 0; }
+.campo label { font-size: var(--mini); font-weight: 650; color: var(--grafite); }
+select, input[type="search"] {
+  min-height: 44px; width: 100%; padding: 0 0.85rem;
+  font: inherit; font-size: 0.9375rem; color: var(--tinta);
+  background: var(--papel); border: 1.5px solid var(--linha-forte); border-radius: var(--raio);
+  transition: border-color var(--rapido);
+}
+select:hover, input[type="search"]:hover { border-color: var(--tinta); }
+
+/* Barras horizontais em HTML: crescem do zero e mudam de tamanho ao trocar a medida */
+.barras { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+.barra {
+  display: grid; grid-template-columns: minmax(0, 1fr) 4.5rem; gap: 0.15rem 0.75rem; align-items: center;
+  width: 100%; padding: 0.4rem 0.5rem; border: 0; border-radius: 4px; background: transparent;
+  font: inherit; color: inherit; text-align: left;
+  transition: background-color var(--rapido);
+}
+button.barra { cursor: pointer; }
+.barra:hover, .barra.ativa { background: var(--papel-2); }
+.barra.ativa .barra-nome { font-weight: 700; }
+.barra-nome { grid-column: 1 / -1; font-size: var(--mini); line-height: 1.3; }
+.barra-trilho { position: relative; height: 0.85rem; }
+.barra-cheia { position: absolute; inset: 0 auto 0 0; width: 100%; border-radius: 0 3px 3px 0; background: var(--cobalto); transform-origin: left; transition: transform 520ms var(--saida), background-color var(--rapido); }
+.barra-cheia.abaixo { background: var(--abaixo); }
+.barra-cheia.marcada { background: var(--marca-texto); box-shadow: inset 0 0 0 1.5px var(--tinta); }
+.barra-media { position: absolute; top: -0.3rem; bottom: -0.3rem; width: 0; border-left: 2px dashed var(--tinta); }
+.barra-valor { font-size: var(--pequeno); font-weight: 700; text-align: right; white-space: nowrap; }
+@media (min-width: 40rem) {
+  .barras.largas .barra { grid-template-columns: minmax(10rem, 16rem) minmax(0, 1fr) 4.5rem; }
+  .barras.largas .barra-nome { grid-column: auto; text-align: right; }
+}
+.legenda-media { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin: 1rem 0 0; font-size: var(--mini); color: var(--grafite); }
+.legenda-media span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.legenda-media i { display: inline-block; width: 0.9rem; height: 0.7rem; border-radius: 2px; }
+.legenda-media i.tracejado { width: 0; height: 1rem; border-left: 2px dashed var(--tinta); border-radius: 0; }
+
+/* Colunas verticais (dias de resposta, meses) */
+.colunas { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; align-items: end; height: 15rem; margin: 0; padding: 1.5rem 0 0; list-style: none; border-bottom: 1px solid var(--linha-forte); }
+.coluna { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; border-radius: 3px 3px 0 0; }
+.coluna:hover .coluna-cheia, .coluna:focus-visible .coluna-cheia { filter: brightness(1.2); }
+.coluna-cheia { width: 100%; height: 100%; background: var(--cobalto); border-radius: 3px 3px 0 0; transform-origin: bottom; transition: transform 520ms var(--saida); }
+.coluna-cheia.fora { background: var(--abaixo); }
+.coluna-valor { position: absolute; left: 50%; transform: translateX(-50%); font-size: 0.6875rem; font-weight: 700; white-space: nowrap; }
+.coluna-valor.esconde-celular { display: none; }
+@media (min-width: 40rem) { .coluna-valor.esconde-celular { display: block; } }
+.eixo { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; margin: 0.35rem 0 0; padding: 0; list-style: none; font-size: 0.6875rem; color: var(--grafite); text-align: center; line-height: 1.2; white-space: pre-line; }
+.eixo-titulo { margin: 0.5rem 0 0; font-size: var(--mini); color: var(--grafite); text-align: center; max-width: none; }
+
+/* Dica flutuante */
+.dica {
+  position: fixed; z-index: 40; left: 0; top: 0; pointer-events: none; max-width: min(18rem, calc(100vw - 2rem));
+  padding: 0.6rem 0.75rem; border-radius: var(--raio); background: var(--tinta); color: var(--papel);
+  font-size: var(--mini); line-height: 1.45; box-shadow: 0 8px 24px rgba(24, 32, 45, 0.22);
+  opacity: 0; transition: opacity 120ms;
+}
+.dica.visivel { opacity: 1; }
+.dica b { display: block; font-size: var(--pequeno); margin-bottom: 0.15rem; }
+
+/* Tabelas: cabeçalho fixo, números à direita, rolagem própria */
+.tabela-rolagem { overflow: auto; max-height: 34rem; border: 1px solid var(--linha); border-radius: 4px; background: var(--folha); }
+table { width: 100%; border-collapse: collapse; font-size: var(--mini); }
+thead th { position: sticky; top: 0; z-index: 1; background: var(--papel-2); text-align: left; font-weight: 650; color: var(--grafite); line-height: 1.25; padding: 0; border-bottom: 1px solid var(--linha-forte); }
+th button { display: flex; align-items: center; gap: 0.3rem; width: 100%; min-height: 44px; padding: 0.35rem 0.55rem; text-align: inherit; border: 0; background: transparent; font: inherit; color: inherit; cursor: pointer; }
+th button:hover, th[aria-sort] button { color: var(--tinta); }
+th .seta { display: inline-block; width: 0.8em; font-size: 0.8em; }
+th.num, td.num { text-align: right; }
+th.num button { justify-content: flex-end; }
+td { padding: 0.5rem 0.55rem; border-bottom: 1px solid var(--linha); vertical-align: middle; }
+tbody tr:hover { background: var(--papel); }
+td.nome { min-width: 9rem; }
+td.mini-barra { min-width: 6.5rem; font-weight: 650; }
+.trilho { position: relative; display: block; height: 0.5rem; margin-top: 0.3rem; background: var(--papel-2); border-radius: 2px; }
+.trilho > span { position: absolute; inset: 0 auto 0 0; border-radius: 2px; background: var(--cobalto); }
+.trilho > span.abaixo { background: var(--abaixo); }
+.trilho > i { position: absolute; top: -3px; bottom: -3px; border-left: 2px solid var(--tinta); }
+.vazio { padding: 1.5rem 0.75rem; text-align: center; color: var(--grafite); }
+.nota-tabela { margin: 0.75rem 0 0; font-size: 0.75rem; color: var(--grafite); max-width: none; }
+details.ver-tabela { margin-top: 1.25rem; border-top: 1px solid var(--linha); }
+details.ver-tabela summary { display: flex; align-items: center; min-height: 44px; font-size: var(--pequeno); font-weight: 600; color: var(--cobalto); cursor: pointer; }
+details.ver-tabela summary:hover { text-decoration: underline; }
+
+/* Como foi feito */
+.feito { display: grid; margin: 0; }
+.feito > div { display: grid; gap: 0.2rem 2rem; padding: 1rem 0; border-top: 1px solid var(--linha); }
+.feito > div:last-child { border-bottom: 1px solid var(--linha); }
+.feito dt { font-weight: 700; }
+.feito dd { margin: 0; color: var(--grafite); }
+@media (min-width: 40rem) { .feito > div { grid-template-columns: 9rem 1fr; } }
+.acoes { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.15rem;
+  border: 1.5px solid var(--tinta); border-radius: 999px; color: var(--tinta); background: transparent;
+  font-weight: 600; font-size: var(--pequeno); text-decoration: none;
+  transition: background-color var(--rapido) var(--saida), color var(--rapido) var(--saida), transform var(--rapido) var(--saida);
+}
+.botao:hover { background: var(--tinta); color: var(--papel); text-decoration: none; }
+.botao:active { transform: scale(0.97); }
+.botao-principal { background: var(--cobalto); border-color: var(--cobalto); color: #fff; }
+.botao-principal:hover { background: var(--cobalto-escuro); border-color: var(--cobalto-escuro); color: #fff; }
+
+.rodape { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; margin-top: var(--espaco-secao); padding: 1.5rem 0 2rem; border-top: 1px solid var(--linha); color: var(--grafite); font-size: var(--mini); }
+.rodape p { margin: 0; max-width: 70ch; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
+}
+@media print {
+  .cabecalho, .alternar, .comparar-controles, .acoes { display: none; }
+  .tabela-rolagem { max-height: none; overflow: visible; }
+}
+/* Assinatura deste painel: o calendário da dengue (uma linha por temporada, uma célula por semana) */
+.calendario { margin: 2.25rem 0 0; padding: clamp(1rem, 0.75rem + 1.2vw, 1.75rem); background: var(--folha); border: 1px solid var(--linha); border-radius: var(--raio); }
+.calendario h2 { font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem); letter-spacing: -0.02em; margin-bottom: 0.4rem; }
+.calendario .apoio { font-size: var(--pequeno); color: var(--grafite); margin-bottom: 1rem; }
+.cal-grade { --rot: 4.25rem; display: grid; gap: 2px; touch-action: pan-y; }
+.cal-linha { display: grid; grid-template-columns: var(--rot) minmax(0, 1fr); align-items: center; gap: 0.5rem; border-radius: 3px; }
+.cal-linha:focus-visible { outline-offset: 1px; }
+.cal-rot { font-size: 0.75rem; font-weight: 600; color: var(--grafite); white-space: nowrap; text-align: right; line-height: 1; }
+.cal-rot.epid { color: var(--tinta); font-weight: 750; }
+.cal-celulas { display: grid; grid-template-columns: repeat(53, minmax(0, 1fr)); gap: 1px; height: 1.35rem; }
+.cal-celulas i { display: block; border-radius: 1px; background: var(--papel-2); transition: background-color 420ms var(--saida); }
+.cal-celulas i.vazia { background: transparent; }
+.cal-celulas i.mira { box-shadow: 0 0 0 2px var(--marca-texto), 0 0 0 3px var(--tinta); position: relative; z-index: 1; }
+.cal-linha.atual .cal-rot::after { content: " *"; }
+.cal-meses, .cal-marcas { display: grid; grid-template-columns: var(--rot) minmax(0, 1fr); gap: 0.5rem; }
+.cal-meses > div, .cal-marcas > div { display: grid; grid-template-columns: repeat(53, minmax(0, 1fr)); gap: 1px; }
+.cal-meses span { font-size: 0.6875rem; color: var(--grafite); white-space: nowrap; overflow: visible; border-left: 1px solid var(--linha-forte); padding-left: 3px; line-height: 1.6; }
+.cal-marcas { margin-top: 0.4rem; }
+.cal-marcas span { font-size: 0.6875rem; font-weight: 650; line-height: 1.25; padding-top: 0.3rem; border-top: 3px solid var(--tinta); white-space: nowrap; }
+.cal-marcas span.pico { border-top-color: var(--marca-texto); }
+.cal-rodape { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--linha); }
+.escala { display: inline-flex; align-items: center; gap: 0.5rem; font-size: var(--mini); color: var(--grafite); }
+.escala-barra { width: 8rem; height: 0.65rem; border-radius: 2px; }
+.cal-nota { font-size: 0.75rem; color: var(--grafite); margin: 0.75rem 0 0; max-width: none; }
+@media (max-width: 30rem) { .cal-grade, .cal-meses, .cal-marcas { --rot: 3.1rem; } .cal-rot { font-size: 0.6875rem; } .cal-meses span { font-size: 0.625rem; padding-left: 1px; } }
+
+/* Gráficos em SVG (dispersão e linhas) */
+.svg-graf { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--fonte); }
+.svg-graf .grade line { stroke: var(--linha); }
+.svg-graf .eixo-txt { font-size: 11px; fill: var(--grafite); }
+.svg-graf .rot-ponto { font-size: 10.5px; fill: var(--tinta); font-weight: 600; paint-order: stroke; stroke: var(--folha); stroke-width: 3px; }
+.svg-graf .ponto { cursor: pointer; transition: r var(--rapido) var(--saida); }
+.svg-graf .ponto:hover, .svg-graf .ponto:focus-visible { r: 8; }
+.svg-graf .linha-tendencia { stroke: var(--tinta); stroke-width: 1.5; stroke-dasharray: 4 4; fill: none; }
+.svg-graf .serie { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.controles { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: end; margin-bottom: 1rem; }
+.controles .campo { min-width: min(100%, 14rem); }
+.destaque-num { font-size: var(--pequeno); color: var(--grafite); margin: 0.75rem 0 0; max-width: none; }
+.destaque-num strong { color: var(--tinta); }
+.bloco + .bloco { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--linha); }
+
+/* Recomendação: linha do tempo da temporada */
+.linha-tempo { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; counter-reset: fase; }
+.linha-tempo li { padding: 1rem 1.1rem; background: var(--folha); border: 1px solid var(--linha); border-radius: 4px; }
+.linha-tempo li.chave { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+.linha-tempo li.chave .quando { color: var(--marca-texto); }
+.quando { display: block; font-size: var(--mini); font-weight: 700; color: var(--cobalto); margin-bottom: 0.25rem; }
+.linha-tempo b { display: block; font-size: 1.0625rem; line-height: 1.3; margin-bottom: 0.3rem; }
+.linha-tempo p { font-size: var(--pequeno); margin: 0; }
+@media (min-width: 48rem) { .linha-tempo { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.quem { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0.75rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.quem li { padding: 1rem 1.1rem; border-top: 3px solid var(--tinta); background: var(--papel); }
+.quem b { display: block; margin-bottom: 0.3rem; }
+.quem p { font-size: var(--pequeno); color: var(--grafite); margin: 0; }
+
+/* Sem JavaScript: imagens e textos de reserva */
+.reserva { display: block; }
+.com-js .reserva { display: none; }
+img.reserva { width: 100%; height: auto; border-radius: 4px; outline: 1px solid rgba(0, 0, 0, 0.1); outline-offset: -1px; }
+img.reserva + img.reserva { margin-top: 1rem; }
+</style>
+<noscript><style>.so-com-js { display: none !important; }</style></noscript>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="cabecalho">
+  <a class="marca" href="https://carvalhoo3.github.io/" aria-label="Luan Carvalho, voltar ao portfólio">
+    <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="16" width="6" height="12" fill="currentColor"/><rect x="13" y="9" width="6" height="19" fill="#F2C230"/><rect x="22" y="4" width="6" height="24" fill="currentColor"/></svg>
+    <span>Luan Carvalho <small>· portfólio</small></span>
+  </a>
+  <nav aria-label="Seções do painel">
+    <ul>
+      <li class="nav-secao"><a href="#quando">Quando sobe</a></li>
+      <li class="nav-secao"><a href="#antes">Quanto antes</a></li>
+      <li class="nav-secao"><a href="#o-que-fazer">O que fazer</a></li>
+      <li><a href="https://github.com/CarvalhoO3/dengue-campinas">Código</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="conteudo" class="miolo">
+  <section class="topo" aria-labelledby="titulo">
+    <p class="sobrelinha">Análise de dados · SINAN, Ministério da Saúde · temporadas 2013/14 a 2025/26</p>
+    <h1 id="titulo">Quando a dengue sobe em Campinas, e quanto antes dá para ver</h1>
+    <p class="lide">Analisei 340.187 casos prováveis de dengue em 13 temporadas. O pico vem em abril, e os casos de janeiro e fevereiro já dão o tamanho da temporada com <span class="grifo">cerca de 7 semanas de antecedência</span>. O fim do ano anterior quase não diz nada.</p>
+
+    <div class="calendario" role="group" aria-labelledby="cal-titulo">
+      <h2 id="cal-titulo">O calendário da dengue em Campinas</h2>
+      <p class="apoio">Cada linha é uma temporada (de agosto a julho) e cada quadrado, uma semana. Quanto mais escuro, mais casos. <span class="so-com-js">Passe o dedo ou o mouse para ver a semana.</span></p>
+      <div class="painel-topo so-com-js">
+        <fieldset class="alternar" id="escala-cal">
+          <legend>Escala do calendário</legend>
+          <button type="button" class="chip" data-medida="casos" aria-pressed="true">Casos por semana</button>
+          <button type="button" class="chip" data-medida="pico" aria-pressed="false">Em relação ao pico de cada temporada</button>
+        </fieldset>
+      </div>
+      <div class="so-com-js" id="cal"></div>
+      <div class="cal-rodape so-com-js">
+        <span class="escala" id="cal-escala" aria-hidden="true"></span>
+        <a href="#tabela-temporadas" class="escala">Ver os números em tabela</a>
+      </div>
+      <p class="cal-nota so-com-js">* 2026/27 em andamento, com dado preliminar até a semana 45 de 2026.</p>
+      <img class="reserva" src="graficos/calendario_dengue.png" alt="Calendário de casos semanais de dengue em Campinas por temporada: os casos se concentram de março a maio, com picos em abril" width="1650" height="900">
+    </div>
+
+    <ul class="indicadores" aria-label="Indicadores do período">
+      <li><span class="ind-rotulo">Casos prováveis</span><span class="ind-valor">340,2 mil</span><span class="ind-contexto">Moradores de Campinas, 2013/14 a 2025/26. 169 óbitos por dengue.</span></li>
+      <li><span class="ind-rotulo">Nas 5 epidemias</span><span class="ind-valor">88,5<small>%</small></span><span class="ind-contexto">dos casos ficaram em 5 das 13 temporadas, as de 20 mil casos ou mais.</span></li>
+      <li><span class="ind-rotulo">Semana típica do pico</span><span class="ind-valor">15</span><span class="ind-contexto">Mediana das temporadas, perto de 12 de abril. Nas epidemias, entre a 14 e a 19.</span></li>
+      <li><span class="ind-rotulo">Erro da previsão no fim de fevereiro</span><span class="ind-valor">1,9<small>vezes</small></span><span class="ind-contexto">Sem olhar os casos, o erro típico seria de 4,0 vezes. Testado em temporadas que o modelo não viu.</span></li>
+    </ul>
+  </section>
+
+  <section class="secao" id="quando" aria-labelledby="s1">
+    <div class="secao-cabeca">
+      <span class="num">Pergunta 1</span>
+      <h2 id="s1">Em que época do ano a dengue sobe?</h2>
+      <p class="resposta">De março a maio. Nas epidemias, de <strong>74,0% a 92,7%</strong> dos casos caíram entre as semanas 9 e 22, e o pico veio entre 5 de abril e 10 de maio.</p>
+      <p class="apoio so-com-js">Cada coluna é a parte média dos casos da temporada que cai naquela semana. Troque o grupo para comparar epidemias com temporadas menores.</p>
+    </div>
+    <div class="painel">
+      <div class="painel-topo so-com-js">
+        <fieldset class="alternar" id="grupo-perfil">
+          <legend>Grupo de temporadas</legend>
+          <button type="button" class="chip" data-medida="pct_medio" aria-pressed="true">Todas</button>
+          <button type="button" class="chip" data-medida="pct_medio_epidemias" aria-pressed="false">Epidemias</button>
+          <button type="button" class="chip" data-medida="pct_medio_menores" aria-pressed="false">Menores</button>
+        </fieldset>
+      </div>
+      <p class="painel-titulo so-com-js" id="perfil-titulo" aria-live="polite"></p>
+      <ul class="colunas so-com-js" id="graf-perfil" aria-describedby="perfil-titulo"></ul>
+      <ul class="eixo so-com-js" id="eixo-perfil" aria-hidden="true"></ul>
+      <div class="legenda-media so-com-js" id="perfil-legenda"></div>
+      <img class="reserva" src="graficos/temporadas.png" alt="Casos de dengue em Campinas por temporada, com as epidemias em destaque" loading="lazy" width="1650" height="900">
+    </div>
+  </section>
+
+  <section class="secao" id="temporadas" aria-labelledby="s2">
+    <div class="secao-cabeca">
+      <span class="num">Pergunta 2</span>
+      <h2 id="s2">Quantas temporadas viram epidemia?</h2>
+      <p class="resposta"><strong>5 de 13.</strong> A maior foi 2023/24, com 120.005 casos e 8.518 numa só semana. Fora das epidemias, nenhuma temporada passou de 10.858 casos.</p>
+      <p class="apoio so-com-js">Troque a medida para ver a maior semana e a concentração entre março e maio.</p>
+    </div>
+    <div class="painel">
+      <div class="painel-topo so-com-js">
+        <fieldset class="alternar" id="medida-temp">
+          <legend>Medida do gráfico de temporadas</legend>
+          <button type="button" class="chip" data-medida="casos" aria-pressed="true">Casos</button>
+          <button type="button" class="chip" data-medida="casos_semana_pico" aria-pressed="false">Maior semana</button>
+          <button type="button" class="chip" data-medida="pct_se9_22" aria-pressed="false">Entre março e maio</button>
+        </fieldset>
+      </div>
+      <p class="painel-titulo so-com-js" id="temp-titulo" aria-live="polite"></p>
+      <ul class="barras largas so-com-js" id="graf-temp" aria-describedby="temp-titulo"></ul>
+      <div class="legenda-media so-com-js" id="temp-legenda"></div>
+      <details class="ver-tabela" id="tabela-temporadas">
+        <summary>Ver a tabela das temporadas</summary>
+        <div class="tabela-rolagem">
+          <table id="tab-temp">
+            <caption class="so-leitor">Casos prováveis de dengue em Campinas por temporada</caption>
+            <thead><tr>
+              <th scope="col" data-campo="temporada" data-tipo="texto"><button type="button">Temporada <span class="seta" aria-hidden="true"></span></button></th>
+              <th scope="col" class="num" data-campo="casos"><button type="button">Casos <span class="seta" aria-hidden="true"></span></button></th>
+              <th scope="col" class="num" data-campo="casos_semana_pico"><button type="button">Maior semana <span class="seta" aria-hidden="true"></span></button></th>
+              <th scope="col" class="num" data-campo="semana_pico"><button type="button">Semana do pico <span class="seta" aria-hidden="true"></span></button></th>
+              <th scope="col" class="num" data-campo="pct_se9_22"><button type="button">Março a maio <span class="seta" aria-hidden="true"></span></button></th>
+              <th scope="col" class="num" data-campo="obitos_por_dengue"><button type="button">Óbitos <span class="seta" aria-hidden="true"></span></button></th>
+            </tr></thead>
+            <tbody><tr><td class="nome">2013/14 (epidemia)</td><td class="num">42.465</td><td class="num">5.700</td><td class="num">16</td><td class="num">92,7%</td><td class="num">10</td></tr><tr><td class="nome">2014/15 (epidemia)</td><td class="num">66.150</td><td class="num">6.517</td><td class="num">14</td><td class="num">85,4%</td><td class="num">22</td></tr><tr><td class="nome">2015/16</td><td class="num">3.808</td><td class="num">343</td><td class="num">13</td><td class="num">60,0%</td><td class="num">0</td></tr><tr><td class="nome">2016/17</td><td class="num">286</td><td class="num">16</td><td class="num">7</td><td class="num">17,5%</td><td class="num">0</td></tr><tr><td class="nome">2017/18</td><td class="num">305</td><td class="num">20</td><td class="num">16</td><td class="num">50,2%</td><td class="num">0</td></tr><tr><td class="nome">2018/19 (epidemia)</td><td class="num">26.139</td><td class="num">2.615</td><td class="num">19</td><td class="num">87,2%</td><td class="num">6</td></tr><tr><td class="nome">2019/20</td><td class="num">4.129</td><td class="num">267</td><td class="num">11</td><td class="num">66,6%</td><td class="num">1</td></tr><tr><td class="nome">2020/21</td><td class="num">2.361</td><td class="num">202</td><td class="num">14</td><td class="num">77,8%</td><td class="num">0</td></tr><tr><td class="nome">2021/22</td><td class="num">10.858</td><td class="num">1.218</td><td class="num">18</td><td class="num">86,6%</td><td class="num">5</td></tr><tr><td class="nome">2022/23</td><td class="num">10.194</td><td class="num">817</td><td class="num">15</td><td class="num">80,4%</td><td class="num">2</td></tr><tr><td class="nome">2023/24 (epidemia)</td><td class="num">120.005</td><td class="num">8.518</td><td class="num">15</td><td class="num">78,5%</td><td class="num">93</td></tr><tr><td class="nome">2024/25 (epidemia)</td><td class="num">46.355</td><td class="num">3.269</td><td class="num">15</td><td class="num">74,0%</td><td class="num">30</td></tr><tr><td class="nome">2025/26</td><td class="num">7.132</td><td class="num">213</td><td class="num">11</td><td class="num">29,9%</td><td class="num">0</td></tr></tbody>
+          </table>
+        </div>
+        <p class="nota-tabela">Temporada vai da semana 31 de um ano à semana 30 do seguinte (agosto a julho). Março a maio = semanas 9 a 22. Óbitos pelo agravo, conforme a ficha de notificação.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="secao" id="antes" aria-labelledby="s3">
+    <div class="secao-cabeca">
+      <span class="num">Pergunta 3</span>
+      <h2 id="s3">Quanto antes dá para ver o surto chegando?</h2>
+      <p class="resposta">No fim de fevereiro. Com os casos das semanas 1 a 8, uma regressão simples erra tipicamente <strong>1,9 vezes</strong> para mais ou para menos, cerca de 7 semanas antes do pico típico. Com os casos de agosto a dezembro, erra 7,9 vezes, pior do que não olhar nada (4,0 vezes).</p>
+      <p class="apoio">Cada temporada foi prevista por um modelo ajustado sem ela. São só 13 temporadas, então é uma régua aproximada, boa para separar "temporada pequena" de "epidemia".</p>
+    </div>
+    <div class="painel">
+      <div class="bloco">
+        <div class="painel-topo so-com-js">
+          <fieldset class="alternar" id="medida-prev">
+            <legend>Medida do teste da previsão</legend>
+            <button type="button" class="chip" data-medida="erro" aria-pressed="true">Erro típico</button>
+            <button type="button" class="chip" data-medida="dobro" aria-pressed="false">Acerta dentro do dobro</button>
+          </fieldset>
+        </div>
+        <p class="painel-titulo so-com-js" id="prev-titulo" aria-live="polite"></p>
+        <ul class="barras largas so-com-js" id="graf-prev" aria-describedby="prev-titulo"></ul>
+        <div class="legenda-media so-com-js" id="prev-legenda"></div>
+        <img class="reserva" src="graficos/antecedencia.png" alt="Erro típico da previsão do tamanho da temporada conforme a data do corte: cai bastante de janeiro ao fim de fevereiro" loading="lazy" width="1650" height="900">
+      </div>
+      <div class="bloco">
+        <div class="controles so-com-js">
+          <div class="campo">
+            <label for="sel-corte">Casos usados na previsão</label>
+            <select id="sel-corte"></select>
+          </div>
+        </div>
+        <p class="painel-titulo so-com-js" id="disp-titulo" aria-live="polite"></p>
+        <div class="so-com-js" id="graf-disp"></div>
+        <div class="legenda-media so-com-js" id="disp-legenda"></div>
+        <img class="reserva" src="graficos/sinal_precoce.png" alt="Dispersão em escala log: casos de agosto a dezembro contra o total da temporada (correlação fraca) e casos de janeiro a fevereiro contra o total (correlação forte)" loading="lazy" width="1650" height="720">
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="vizinhos" aria-labelledby="s4">
+    <div class="secao-cabeca">
+      <span class="num">Pergunta 4</span>
+      <h2 id="s4">Os municípios vizinhos avisam antes?</h2>
+      <p class="resposta">Pouco. Nas epidemias, os outros 19 municípios da Região Metropolitana, somados, fizeram o pico de <strong>0 a 4 semanas antes</strong> de Campinas. Ajuda a confirmar a subida, mas dá pouca vantagem de tempo.</p>
+      <p class="apoio so-com-js">Escolha a temporada. As curvas estão divididas pelo próprio pico para caber na mesma escala.</p>
+    </div>
+    <div class="painel">
+      <div class="controles so-com-js">
+        <div class="campo">
+          <label for="sel-temp">Temporada</label>
+          <select id="sel-temp"></select>
+        </div>
+      </div>
+      <p class="painel-titulo so-com-js" id="viz-titulo" aria-live="polite"></p>
+      <div class="so-com-js" id="graf-viz"></div>
+      <div class="legenda-media so-com-js" id="viz-legenda"></div>
+      <details class="ver-tabela so-com-js">
+        <summary>Ver os municípios da região nesta temporada</summary>
+        <div class="tabela-rolagem">
+          <table id="tab-mun">
+            <caption class="so-leitor">Casos e semana do pico por município da Região Metropolitana de Campinas</caption>
+            <thead><tr>
+              <th scope="col" data-campo="municipio" data-tipo="texto"><button type="button">Município <span class="seta" aria-hidden="true"></span></button></th>
+              <th scope="col" class="num" data-campo="casos"><button type="button">Casos <span class="seta" aria-hidden="true"></span></button></th>
+              <th scope="col" class="num" data-campo="semana_pico"><button type="button">Semana do pico <span class="seta" aria-hidden="true"></span></button></th>
+              <th scope="col" class="num" data-campo="semanas_vs_campinas"><button type="button">Semanas vs. Campinas <span class="seta" aria-hidden="true"></span></button></th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="nota-tabela">Valor negativo = o município fez o pico antes de Campinas. Sem semana do pico quando o município teve menos de 100 casos na temporada.</p>
+      </details>
+      <img class="reserva" src="graficos/regiao.png" alt="Curvas semanais de Campinas e do resto da Região Metropolitana na temporada 2024/25, cada uma dividida pelo próprio pico" loading="lazy" width="1650" height="750">
+    </div>
+  </section>
+
+  <section class="secao" id="atual" aria-labelledby="s5">
+    <div class="secao-cabeca">
+      <span class="num">Pergunta 5</span>
+      <h2 id="s5">E a temporada 2026/27?</h2>
+      <p class="resposta">Começou alta: <strong>1.240 casos</strong> até a semana 45, mais do que qualquer temporada antes de 2023/24 no mesmo ponto. Isso sozinho não prevê epidemia: em 2018/19 eram 46 nesse ponto e ela fechou com 26.139.</p>
+      <p class="apoio">Dado preliminar: casos recentes ainda entram no sistema nas semanas seguintes. A conta que vale é a do fim de fevereiro.</p>
+    </div>
+    <div class="painel">
+      <p class="painel-titulo so-com-js" id="atual-titulo"></p>
+      <ul class="colunas so-com-js" id="graf-atual" aria-describedby="atual-titulo"></ul>
+      <ul class="eixo so-com-js" id="eixo-atual" aria-hidden="true"></ul>
+      <div class="legenda-media so-com-js" id="atual-legenda"></div>
+      <img class="reserva" src="graficos/temporada_atual.png" alt="Casos de agosto até a semana 45 em cada temporada, com a atual em destaque" loading="lazy" width="1650" height="750">
+    </div>
+  </section>
+
+  <section class="secao" id="o-que-fazer" aria-labelledby="s6">
+    <div class="secao-cabeca">
+      <span class="num">Recomendação</span>
+      <h2 id="s6">O que fazer com isso</h2>
+      <p class="resposta">Usar <strong>fevereiro como mês de decisão</strong>. A ação contra criadouros vale mais em janeiro e fevereiro, quando ainda dá tempo de mudar a curva; no fim de fevereiro, a conta com as semanas 1 a 8 diz se vem epidemia.</p>
+    </div>
+    <div>
+      <ol class="linha-tempo">
+        <li><span class="quando">Agosto a dezembro</span><b>Vigiar, sem tirar conclusão</b><p>Os casos desse período não dizem o tamanho da temporada.</p></li>
+        <li><span class="quando">Janeiro e fevereiro</span><b>Agir contra criadouros e comunicar</b><p>É quando a curva começa a se formar.</p></li>
+        <li class="chave"><span class="quando">Fim de fevereiro (semana 8)</span><b>Rodar a conta e decidir</b><p>Erro típico de 1,9 vezes, com cerca de 7 semanas até o pico típico.</p></li>
+        <li><span class="quando">Março a maio</span><b>Pico e atendimento</b><p>Pico típico na semana 15, perto de 12 de abril.</p></li>
+      </ol>
+      <ul class="quem" aria-label="Para quem contrata em Campinas">
+        <li><b>Saúde</b><p>Hospitais, clínicas e planos de saúde podem reforçar plantão, leitos de observação e estoque de soro e testes para abril.</p></li>
+        <li><b>Indústria</b><p>Planejar cobertura de faltas e turnos do fim de março ao começo de maio, com a decisão tomada em fevereiro.</p></li>
+        <li><b>Logística</b><p>Montar escala de reserva para motoristas e centros de distribuição no mesmo período, quando a conta apontar epidemia.</p></li>
+        <li><b>Energia e serviços</b><p>Equipes de campo trabalham ao ar livre: prever substituições e campanha interna contra criadouros em janeiro e fevereiro.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="secao" id="como-foi-feito" aria-labelledby="s7">
+    <div class="secao-cabeca">
+      <span class="num">Método</span>
+      <h2 id="s7">Como foi feito</h2>
+      <p class="apoio">Os números desta página saem dos arquivos em resultados/, gerados por consultas SQL que o analise.py roda.</p>
+    </div>
+    <div>
+      <dl class="feito">
+        <div><dt>Fonte</dt><dd>Notificações de dengue do SINAN, publicadas pelo Ministério da Saúde no <a href="https://dadosabertos.saude.gov.br/dataset/arboviroses-dengue">Portal de Dados Abertos da Saúde</a>, um arquivo por ano.</dd></div>
+        <div><dt>Licença</dt><dd>Creative Commons Atribuição (CC BY), conforme a <a href="https://dadosabertos.saude.gov.br/dataset/arboviroses-dengue">página do conjunto</a>. Por ser dado federal aberto, vale também o <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm">Decreto 8.777/2016</a>.</dd></div>
+        <div><dt>Período</dt><dd>Temporadas de agosto a julho, de 2013/14 a 2025/26, mais a 2026/27 até a semana 45 de 2026. Contados pelo município onde a pessoa mora e pela semana dos primeiros sintomas.</dd></div>
+        <div><dt>Caso provável</dt><dd>Toda notificação, menos as descartadas, como faz o Ministério da Saúde. Nenhum dado pessoal foi guardado: só município, semana, classificação, internação e evolução.</dd></div>
+        <div><dt>Previsão</dt><dd>Regressão linear entre o logaritmo dos casos até o corte e o logaritmo do total da temporada, testada deixando uma temporada de fora de cada vez. O erro é o fator entre previsto e real (2 = metade ou o dobro).</dd></div>
+        <div><dt>Cuidados</dt><dd>São só 13 temporadas. O SINAN não traz chuva nem temperatura. Os dados de 2026 são preliminares e os casos entram com atraso. Sem população, os números são contagens, não taxas. Esta página descreve o histórico e não traz orientação médica.</dd></div>
+      </dl>
+      <div class="acoes">
+        <a class="botao botao-principal" href="https://github.com/CarvalhoO3/dengue-campinas">Ver o código no GitHub</a>
+        <a class="botao" href="https://carvalhoo3.github.io/">Voltar ao portfólio</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="rodape">
+    <p>Fonte: SINAN, Ministério da Saúde, dados abertos, licença CC BY. Análise de dados históricos, sem orientação médica.</p>
+    <p>Luan Carvalho · SQL (SQLite) · Python (pandas, NumPy, matplotlib)</p>
+  </footer>
+</main>
+
+<div class="dica" id="dica" aria-hidden="true"></div>
+
+<script id="dados" type="application/json">{"temporadas": [{"casos": 42465, "tipo": "epidemia", "casos_semana_pico": 5700, "semana_pico": 16, "inicio_semana_pico": "2014-04-13", "casos_ago_dez": 152, "casos_se1_4": 169, "casos_se5_8": 1304, "casos_se1_8": 1473, "pct_se9_22": 92.7, "obitos_por_dengue": 10, "ano": 2014, "rotulo": "2013/14"}, {"casos": 66150, "tipo": "epidemia", "casos_semana_pico": 6517, "semana_pico": 14, "inicio_semana_pico": "2015-04-05", "casos_ago_dez": 399, "casos_se1_4": 1430, "casos_se5_8": 6972, "casos_se1_8": 8402, "pct_se9_22": 85.4, "obitos_por_dengue": 22, "ano": 2015, "rotulo": "2014/15"}, {"casos": 3808, "tipo": "menor", "casos_semana_pico": 343, "semana_pico": 13, "inicio_semana_pico": "2016-03-27", "casos_ago_dez": 517, "casos_se1_4": 368, "casos_se5_8": 592, "casos_se1_8": 960, "pct_se9_22": 60.0, "obitos_por_dengue": 0, "ano": 2016, "rotulo": "2015/16"}, {"casos": 286, "tipo": "menor", "casos_semana_pico": 16, "semana_pico": 7, "inicio_semana_pico": "2017-02-12", "casos_ago_dez": 168, "casos_se1_4": 15, "casos_se5_8": 37, "casos_se1_8": 52, "pct_se9_22": 17.5, "obitos_por_dengue": 0, "ano": 2017, "rotulo": "2016/17"}, {"casos": 305, "tipo": "menor", "casos_semana_pico": 20, "semana_pico": 16, "inicio_semana_pico": "2018-04-15", "casos_ago_dez": 57, "casos_se1_4": 31, "casos_se5_8": 30, "casos_se1_8": 61, "pct_se9_22": 50.2, "obitos_por_dengue": 0, "ano": 2018, "rotulo": "2017/18"}, {"casos": 26139, "tipo": "epidemia", "casos_semana_pico": 2615, "semana_pico": 19, "inicio_semana_pico": "2019-05-05", "casos_ago_dez": 73, "casos_se1_4": 65, "casos_se5_8": 366, "casos_se1_8": 431, "pct_se9_22": 87.2, "obitos_por_dengue": 6, "ano": 2019, "rotulo": "2018/19"}, {"casos": 4129, "tipo": "menor", "casos_semana_pico": 267, "semana_pico": 11, "inicio_semana_pico": "2020-03-08", "casos_ago_dez": 269, "casos_se1_4": 192, "casos_se5_8": 515, "casos_se1_8": 707, "pct_se9_22": 66.6, "obitos_por_dengue": 1, "ano": 2020, "rotulo": "2019/20"}, {"casos": 2361, "tipo": "menor", "casos_semana_pico": 202, "semana_pico": 14, "inicio_semana_pico": "2021-04-04", "casos_ago_dez": 94, "casos_se1_4": 82, "casos_se5_8": 247, "casos_se1_8": 329, "pct_se9_22": 77.8, "obitos_por_dengue": 0, "ano": 2021, "rotulo": "2020/21"}, {"casos": 10858, "tipo": "menor", "casos_semana_pico": 1218, "semana_pico": 18, "inicio_semana_pico": "2022-05-01", "casos_ago_dez": 84, "casos_se1_4": 51, "casos_se5_8": 129, "casos_se1_8": 180, "pct_se9_22": 86.6, "obitos_por_dengue": 5, "ano": 2022, "rotulo": "2021/22"}, {"casos": 10194, "tipo": "menor", "casos_semana_pico": 817, "semana_pico": 15, "inicio_semana_pico": "2023-04-09", "casos_ago_dez": 492, "casos_se1_4": 133, "casos_se5_8": 518, "casos_se1_8": 651, "pct_se9_22": 80.4, "obitos_por_dengue": 2, "ano": 2023, "rotulo": "2022/23"}, {"casos": 120005, "tipo": "epidemia", "casos_semana_pico": 8518, "semana_pico": 15, "inicio_semana_pico": "2024-04-07", "casos_ago_dez": 1597, "casos_se1_4": 3207, "casos_se5_8": 10170, "casos_se1_8": 13377, "pct_se9_22": 78.5, "obitos_por_dengue": 93, "ano": 2024, "rotulo": "2023/24"}, {"casos": 46355, "tipo": "epidemia", "casos_semana_pico": 3269, "semana_pico": 15, "inicio_semana_pico": "2025-04-06", "casos_ago_dez": 3555, "casos_se1_4": 1462, "casos_se5_8": 3853, "casos_se1_8": 5315, "pct_se9_22": 74.0, "obitos_por_dengue": 30, "ano": 2025, "rotulo": "2024/25"}, {"casos": 7132, "tipo": "menor", "casos_semana_pico": 213, "semana_pico": 11, "inicio_semana_pico": "2026-03-15", "casos_ago_dez": 3376, "casos_se1_4": 499, "casos_se5_8": 659, "casos_se1_8": 1158, "pct_se9_22": 29.9, "obitos_por_dengue": 0, "ano": 2026, "rotulo": "2025/26"}], "semanas": [{"temporada": 2014, "rotulo": "2013/14", "semanas": [[31, "2013-07-28", 0, 16], [32, "2013-08-04", 7, 9], [33, "2013-08-11", 8, 10], [34, "2013-08-18", 4, 11], [35, "2013-08-25", 6, 7], [36, "2013-09-01", 7, 6], [37, "2013-09-08", 9, 10], [38, "2013-09-15", 9, 14], [39, "2013-09-22", 5, 9], [40, "2013-09-29", 9, 5], [41, "2013-10-06", 7, 4], [42, "2013-10-13", 13, 15], [43, "2013-10-20", 5, 18], [44, "2013-10-27", 3, 12], [45, "2013-11-03", 2, 9], [46, "2013-11-10", 3, 13], [47, "2013-11-17", 7, 25], [48, "2013-11-24", 12, 26], [49, "2013-12-01", 14, 18], [50, "2013-12-08", 4, 22], [51, "2013-12-15", 14, 25], [52, "2013-12-22", 4, 9], [1, "2013-12-29", 16, 43], [2, "2014-01-05", 47, 88], [3, "2014-01-12", 48, 101], [4, "2014-01-19", 58, 217], [5, "2014-01-26", 127, 255], [6, "2014-02-02", 214, 412], [7, "2014-02-09", 387, 843], [8, "2014-02-16", 576, 940], [9, "2014-02-23", 558, 857], [10, "2014-03-02", 844, 916], [11, "2014-03-09", 1234, 1093], [12, "2014-03-16", 1707, 1341], [13, "2014-03-23", 2795, 1724], [14, "2014-03-30", 3507, 1999], [15, "2014-04-06", 4463, 2231], [16, "2014-04-13", 5700, 2138], [17, "2014-04-20", 5442, 2009], [18, "2014-04-27", 4238, 1636], [19, "2014-05-04", 3394, 1238], [20, "2014-05-11", 2769, 1137], [21, "2014-05-18", 1708, 711], [22, "2014-05-25", 992, 491], [23, "2014-06-01", 588, 389], [24, "2014-06-08", 334, 245], [25, "2014-06-15", 228, 217], [26, "2014-06-22", 177, 142], [27, "2014-06-29", 68, 103], [28, "2014-07-06", 40, 79], [29, "2014-07-13", 38, 71], [30, "2014-07-20", 16, 51]]}, {"temporada": 2015, "rotulo": "2014/15", "semanas": [[31, "2014-07-27", 9, 49], [32, "2014-08-03", 6, 26], [33, "2014-08-10", 16, 17], [34, "2014-08-17", 13, 31], [35, "2014-08-24", 15, 28], [36, "2014-08-31", 10, 24], [37, "2014-09-07", 12, 25], [38, "2014-09-14", 7, 23], [39, "2014-09-21", 6, 27], [40, "2014-09-28", 12, 29], [41, "2014-10-05", 14, 26], [42, "2014-10-12", 12, 22], [43, "2014-10-19", 8, 31], [44, "2014-10-26", 14, 32], [45, "2014-11-02", 32, 30], [46, "2014-11-09", 28, 21], [47, "2014-11-16", 28, 36], [48, "2014-11-23", 24, 33], [49, "2014-11-30", 31, 39], [50, "2014-12-07", 37, 52], [51, "2014-12-14", 36, 56], [52, "2014-12-21", 16, 37], [53, "2014-12-28", 13, 36], [1, "2015-01-04", 166, 175], [2, "2015-01-11", 221, 195], [3, "2015-01-18", 410, 491], [4, "2015-01-25", 633, 837], [5, "2015-02-01", 1040, 1308], [6, "2015-02-08", 1089, 1459], [7, "2015-02-15", 1865, 1832], [8, "2015-02-22", 2978, 2226], [9, "2015-03-01", 4364, 3589], [10, "2015-03-08", 5506, 4323], [11, "2015-03-15", 6243, 4512], [12, "2015-03-22", 6321, 4628], [13, "2015-03-29", 5618, 3807], [14, "2015-04-05", 6517, 4432], [15, "2015-04-12", 5647, 3754], [16, "2015-04-19", 5137, 3296], [17, "2015-04-26", 4022, 3178], [18, "2015-05-03", 2979, 2378], [19, "2015-05-10", 1778, 1605], [20, "2015-05-17", 1131, 1072], [21, "2015-05-24", 735, 701], [22, "2015-05-31", 489, 474], [23, "2015-06-07", 357, 350], [24, "2015-06-14", 242, 211], [25, "2015-06-21", 138, 113], [26, "2015-06-28", 53, 76], [27, "2015-07-05", 28, 54], [28, "2015-07-12", 17, 49], [29, "2015-07-19", 18, 25], [30, "2015-07-26", 9, 25]]}, {"temporada": 2016, "rotulo": "2015/16", "semanas": [[31, "2015-08-02", 10, 16], [32, "2015-08-09", 9, 27], [33, "2015-08-16", 7, 21], [34, "2015-08-23", 4, 14], [35, "2015-08-30", 7, 15], [36, "2015-09-06", 11, 13], [37, "2015-09-13", 10, 20], [38, "2015-09-20", 16, 26], [39, "2015-09-27", 12, 22], [40, "2015-10-04", 19, 33], [41, "2015-10-11", 16, 39], [42, "2015-10-18", 15, 30], [43, "2015-10-25", 16, 36], [44, "2015-11-01", 18, 41], [45, "2015-11-08", 37, 53], [46, "2015-11-15", 18, 49], [47, "2015-11-22", 46, 50], [48, "2015-11-29", 30, 84], [49, "2015-12-06", 50, 101], [50, "2015-12-13", 43, 67], [51, "2015-12-20", 62, 77], [52, "2015-12-27", 61, 94], [1, "2016-01-03", 82, 117], [2, "2016-01-10", 80, 109], [3, "2016-01-17", 111, 128], [4, "2016-01-24", 95, 125], [5, "2016-01-31", 113, 146], [6, "2016-02-07", 150, 224], [7, "2016-02-14", 168, 270], [8, "2016-02-21", 161, 269], [9, "2016-02-28", 172, 323], [10, "2016-03-06", 258, 360], [11, "2016-03-13", 303, 421], [12, "2016-03-20", 322, 419], [13, "2016-03-27", 343, 442], [14, "2016-04-03", 258, 361], [15, "2016-04-10", 204, 283], [16, "2016-04-17", 117, 207], [17, "2016-04-24", 112, 203], [18, "2016-05-01", 68, 154], [19, "2016-05-08", 70, 84], [20, "2016-05-15", 30, 48], [21, "2016-05-22", 22, 34], [22, "2016-05-29", 7, 20], [23, "2016-06-05", 1, 12], [24, "2016-06-12", 11, 14], [25, "2016-06-19", 5, 14], [26, "2016-06-26", 5, 16], [27, "2016-07-03", 4, 8], [28, "2016-07-10", 7, 12], [29, "2016-07-17", 7, 15], [30, "2016-07-24", 5, 12]]}, {"temporada": 2017, "rotulo": "2016/17", "semanas": [[31, "2016-07-31", 6, 12], [32, "2016-08-07", 5, 11], [33, "2016-08-14", 5, 9], [34, "2016-08-21", 6, 8], [35, "2016-08-28", 4, 11], [36, "2016-09-04", 8, 10], [37, "2016-09-11", 11, 6], [38, "2016-09-18", 7, 11], [39, "2016-09-25", 8, 9], [40, "2016-10-02", 6, 4], [41, "2016-10-09", 8, 21], [42, "2016-10-16", 10, 21], [43, "2016-10-23", 7, 11], [44, "2016-10-30", 8, 27], [45, "2016-11-06", 6, 37], [46, "2016-11-13", 10, 29], [47, "2016-11-20", 10, 30], [48, "2016-11-27", 4, 23], [49, "2016-12-04", 13, 25], [50, "2016-12-11", 8, 16], [51, "2016-12-18", 12, 15], [52, "2016-12-25", 6, 22], [1, "2017-01-01", 5, 7], [2, "2017-01-08", 3, 10], [3, "2017-01-15", 4, 12], [4, "2017-01-22", 3, 11], [5, "2017-01-29", 4, 16], [6, "2017-02-05", 8, 22], [7, "2017-02-12", 16, 18], [8, "2017-02-19", 9, 17], [9, "2017-02-26", 2, 15], [10, "2017-03-05", 4, 19], [11, "2017-03-12", 9, 23], [12, "2017-03-19", 4, 24], [13, "2017-03-26", 6, 15], [14, "2017-04-02", 3, 22], [15, "2017-04-09", 4, 22], [16, "2017-04-16", 1, 25], [17, "2017-04-23", 4, 9], [18, "2017-04-30", 1, 10], [19, "2017-05-07", 3, 9], [20, "2017-05-14", 1, 7], [21, "2017-05-21", 2, 8], [22, "2017-05-28", 6, 9], [23, "2017-06-04", 1, 4], [24, "2017-06-11", 1, 6], [25, "2017-06-18", 3, 3], [26, "2017-06-25", 4, 10], [27, "2017-07-02", 1, 6], [28, "2017-07-09", 5, 6], [29, "2017-07-16", 0, 9], [30, "2017-07-23", 1, 4]]}, {"temporada": 2018, "rotulo": "2017/18", "semanas": [[31, "2017-07-30", 1, 8], [32, "2017-08-06", 0, 8], [33, "2017-08-13", 2, 5], [34, "2017-08-20", 3, 11], [35, "2017-08-27", 1, 12], [36, "2017-09-03", 5, 10], [37, "2017-09-10", 2, 18], [38, "2017-09-17", 3, 14], [39, "2017-09-24", 2, 12], [40, "2017-10-01", 4, 21], [41, "2017-10-08", 6, 18], [42, "2017-10-15", 3, 27], [43, "2017-10-22", 5, 18], [44, "2017-10-29", 2, 12], [45, "2017-11-05", 1, 18], [46, "2017-11-12", 5, 15], [47, "2017-11-19", 1, 16], [48, "2017-11-26", 3, 16], [49, "2017-12-03", 0, 10], [50, "2017-12-10", 2, 15], [51, "2017-12-17", 2, 11], [52, "2017-12-24", 4, 11], [1, "2017-12-31", 5, 16], [2, "2018-01-07", 8, 19], [3, "2018-01-14", 10, 20], [4, "2018-01-21", 8, 23], [5, "2018-01-28", 12, 53], [6, "2018-02-04", 6, 44], [7, "2018-02-11", 5, 71], [8, "2018-02-18", 7, 77], [9, "2018-02-25", 7, 106], [10, "2018-03-04", 5, 141], [11, "2018-03-11", 15, 125], [12, "2018-03-18", 7, 101], [13, "2018-03-25", 4, 76], [14, "2018-04-01", 11, 116], [15, "2018-04-08", 14, 92], [16, "2018-04-15", 20, 88], [17, "2018-04-22", 18, 74], [18, "2018-04-29", 17, 64], [19, "2018-05-06", 15, 63], [20, "2018-05-13", 9, 50], [21, "2018-05-20", 7, 25], [22, "2018-05-27", 4, 19], [23, "2018-06-03", 9, 12], [24, "2018-06-10", 9, 13], [25, "2018-06-17", 5, 15], [26, "2018-06-24", 4, 16], [27, "2018-07-01", 3, 10], [28, "2018-07-08", 2, 6], [29, "2018-07-15", 1, 6], [30, "2018-07-22", 1, 5]]}, {"temporada": 2019, "rotulo": "2018/19", "semanas": [[31, "2018-07-29", 4, 7], [32, "2018-08-05", 5, 5], [33, "2018-08-12", 4, 1], [34, "2018-08-19", 2, 6], [35, "2018-08-26", 1, 4], [36, "2018-09-02", 4, 4], [37, "2018-09-09", 1, 5], [38, "2018-09-16", 2, 3], [39, "2018-09-23", 5, 5], [40, "2018-09-30", 3, 6], [41, "2018-10-07", 2, 4], [42, "2018-10-14", 3, 7], [43, "2018-10-21", 3, 7], [44, "2018-10-28", 5, 3], [45, "2018-11-04", 2, 7], [46, "2018-11-11", 5, 6], [47, "2018-11-18", 2, 8], [48, "2018-11-25", 2, 3], [49, "2018-12-02", 3, 6], [50, "2018-12-09", 5, 14], [51, "2018-12-16", 3, 8], [52, "2018-12-23", 7, 4], [1, "2018-12-30", 11, 18], [2, "2019-01-06", 20, 13], [3, "2019-01-13", 7, 12], [4, "2019-01-20", 27, 39], [5, "2019-01-27", 26, 57], [6, "2019-02-03", 66, 86], [7, "2019-02-10", 108, 117], [8, "2019-02-17", 166, 157], [9, "2019-02-24", 221, 247], [10, "2019-03-03", 320, 300], [11, "2019-03-10", 565, 592], [12, "2019-03-17", 1034, 769], [13, "2019-03-24", 1535, 1055], [14, "2019-03-31", 1700, 1388], [15, "2019-04-07", 2086, 1561], [16, "2019-04-14", 2196, 1735], [17, "2019-04-21", 2607, 1742], [18, "2019-04-28", 2371, 1921], [19, "2019-05-05", 2615, 2120], [20, "2019-05-12", 2443, 1906], [21, "2019-05-19", 1830, 1251], [22, "2019-05-26", 1283, 831], [23, "2019-06-02", 854, 611], [24, "2019-06-09", 667, 493], [25, "2019-06-16", 466, 346], [26, "2019-06-23", 402, 294], [27, "2019-06-30", 197, 157], [28, "2019-07-07", 106, 76], [29, "2019-07-14", 82, 59], [30, "2019-07-21", 55, 52]]}, {"temporada": 2020, "rotulo": "2019/20", "semanas": [[31, "2019-07-28", 53, 40], [32, "2019-08-04", 27, 24], [33, "2019-08-11", 12, 21], [34, "2019-08-18", 12, 21], [35, "2019-08-25", 9, 22], [36, "2019-09-01", 12, 19], [37, "2019-09-08", 15, 21], [38, "2019-09-15", 11, 26], [39, "2019-09-22", 23, 15], [40, "2019-09-29", 15, 23], [41, "2019-10-06", 4, 24], [42, "2019-10-13", 7, 15], [43, "2019-10-20", 9, 22], [44, "2019-10-27", 3, 17], [45, "2019-11-03", 5, 24], [46, "2019-11-10", 4, 11], [47, "2019-11-17", 4, 26], [48, "2019-11-24", 7, 20], [49, "2019-12-01", 12, 26], [50, "2019-12-08", 10, 30], [51, "2019-12-15", 4, 26], [52, "2019-12-22", 11, 30], [1, "2019-12-29", 20, 57], [2, "2020-01-05", 49, 84], [3, "2020-01-12", 50, 82], [4, "2020-01-19", 73, 116], [5, "2020-01-26", 73, 110], [6, "2020-02-02", 123, 139], [7, "2020-02-09", 148, 211], [8, "2020-02-16", 171, 225], [9, "2020-02-23", 189, 266], [10, "2020-03-01", 256, 329], [11, "2020-03-08", 267, 326], [12, "2020-03-15", 220, 244], [13, "2020-03-22", 206, 264], [14, "2020-03-29", 194, 308], [15, "2020-04-05", 218, 311], [16, "2020-04-12", 223, 323], [17, "2020-04-19", 225, 269], [18, "2020-04-26", 176, 264], [19, "2020-05-03", 207, 247], [20, "2020-05-10", 151, 169], [21, "2020-05-17", 126, 113], [22, "2020-05-24", 91, 113], [23, "2020-05-31", 107, 110], [24, "2020-06-07", 111, 106], [25, "2020-06-14", 87, 106], [26, "2020-06-21", 46, 91], [27, "2020-06-28", 18, 74], [28, "2020-07-05", 13, 77], [29, "2020-07-12", 11, 57], [30, "2020-07-19", 11, 37]]}, {"temporada": 2021, "rotulo": "2020/21", "semanas": [[31, "2020-07-26", 8, 27], [32, "2020-08-02", 3, 26], [33, "2020-08-09", 6, 18], [34, "2020-08-16", 1, 11], [35, "2020-08-23", 2, 16], [36, "2020-08-30", 2, 21], [37, "2020-09-06", 4, 18], [38, "2020-09-13", 5, 21], [39, "2020-09-20", 6, 18], [40, "2020-09-27", 7, 13], [41, "2020-10-04", 3, 17], [42, "2020-10-11", 4, 17], [43, "2020-10-18", 1, 19], [44, "2020-10-25", 4, 13], [45, "2020-11-01", 3, 11], [46, "2020-11-08", 3, 13], [47, "2020-11-15", 2, 17], [48, "2020-11-22", 0, 19], [49, "2020-11-29", 4, 12], [50, "2020-12-06", 4, 22], [51, "2020-12-13", 12, 19], [52, "2020-12-20", 8, 11], [53, "2020-12-27", 2, 6], [1, "2021-01-03", 20, 21], [2, "2021-01-10", 11, 30], [3, "2021-01-17", 19, 28], [4, "2021-01-24", 32, 39], [5, "2021-01-31", 46, 36], [6, "2021-02-07", 48, 59], [7, "2021-02-14", 69, 82], [8, "2021-02-21", 84, 81], [9, "2021-02-28", 84, 79], [10, "2021-03-07", 100, 122], [11, "2021-03-14", 113, 135], [12, "2021-03-21", 165, 142], [13, "2021-03-28", 138, 192], [14, "2021-04-04", 202, 273], [15, "2021-04-11", 173, 305], [16, "2021-04-18", 187, 333], [17, "2021-04-25", 191, 270], [18, "2021-05-02", 172, 213], [19, "2021-05-09", 118, 175], [20, "2021-05-16", 95, 140], [21, "2021-05-23", 60, 94], [22, "2021-05-30", 39, 63], [23, "2021-06-06", 35, 59], [24, "2021-06-13", 18, 57], [25, "2021-06-20", 15, 42], [26, "2021-06-27", 10, 18], [27, "2021-07-04", 7, 16], [28, "2021-07-11", 8, 22], [29, "2021-07-18", 6, 13], [30, "2021-07-25", 2, 6]]}, {"temporada": 2022, "rotulo": "2021/22", "semanas": [[31, "2021-08-01", 8, 8], [32, "2021-08-08", 4, 13], [33, "2021-08-15", 3, 8], [34, "2021-08-22", 4, 5], [35, "2021-08-29", 5, 15], [36, "2021-09-05", 2, 5], [37, "2021-09-12", 4, 10], [38, "2021-09-19", 2, 14], [39, "2021-09-26", 1, 8], [40, "2021-10-03", 2, 8], [41, "2021-10-10", 4, 13], [42, "2021-10-17", 0, 12], [43, "2021-10-24", 4, 6], [44, "2021-10-31", 1, 12], [45, "2021-11-07", 5, 10], [46, "2021-11-14", 5, 14], [47, "2021-11-21", 4, 21], [48, "2021-11-28", 6, 23], [49, "2021-12-05", 4, 62], [50, "2021-12-12", 6, 54], [51, "2021-12-19", 8, 49], [52, "2021-12-26", 2, 25], [1, "2022-01-02", 11, 29], [2, "2022-01-09", 12, 40], [3, "2022-01-16", 10, 32], [4, "2022-01-23", 18, 49], [5, "2022-01-30", 20, 52], [6, "2022-02-06", 34, 92], [7, "2022-02-13", 38, 149], [8, "2022-02-20", 37, 195], [9, "2022-02-27", 98, 351], [10, "2022-03-06", 168, 531], [11, "2022-03-13", 230, 864], [12, "2022-03-20", 368, 1271], [13, "2022-03-27", 491, 1645], [14, "2022-04-03", 703, 1905], [15, "2022-04-10", 962, 2244], [16, "2022-04-17", 1204, 2433], [17, "2022-04-24", 1205, 2295], [18, "2022-05-01", 1218, 2752], [19, "2022-05-08", 1117, 2082], [20, "2022-05-15", 664, 1210], [21, "2022-05-22", 541, 802], [22, "2022-05-29", 432, 594], [23, "2022-06-05", 335, 456], [24, "2022-06-12", 217, 323], [25, "2022-06-19", 194, 272], [26, "2022-06-26", 130, 215], [27, "2022-07-03", 84, 185], [28, "2022-07-10", 89, 129], [29, "2022-07-17", 82, 114], [30, "2022-07-24", 62, 93]]}, {"temporada": 2023, "rotulo": "2022/23", "semanas": [[31, "2022-07-31", 62, 64], [32, "2022-08-07", 53, 55], [33, "2022-08-14", 45, 49], [34, "2022-08-21", 37, 40], [35, "2022-08-28", 24, 59], [36, "2022-09-04", 28, 40], [37, "2022-09-11", 27, 31], [38, "2022-09-18", 27, 37], [39, "2022-09-25", 12, 25], [40, "2022-10-02", 21, 29], [41, "2022-10-09", 17, 38], [42, "2022-10-16", 14, 36], [43, "2022-10-23", 16, 28], [44, "2022-10-30", 11, 24], [45, "2022-11-06", 10, 20], [46, "2022-11-13", 10, 22], [47, "2022-11-20", 11, 25], [48, "2022-11-27", 11, 35], [49, "2022-12-04", 12, 28], [50, "2022-12-11", 17, 21], [51, "2022-12-18", 21, 23], [52, "2022-12-25", 6, 15], [1, "2023-01-01", 27, 37], [2, "2023-01-08", 23, 36], [3, "2023-01-15", 36, 42], [4, "2023-01-22", 47, 63], [5, "2023-01-29", 70, 66], [6, "2023-02-05", 69, 64], [7, "2023-02-12", 145, 88], [8, "2023-02-19", 234, 123], [9, "2023-02-26", 355, 186], [10, "2023-03-05", 472, 221], [11, "2023-03-12", 661, 298], [12, "2023-03-19", 713, 477], [13, "2023-03-26", 665, 525], [14, "2023-04-02", 607, 567], [15, "2023-04-09", 817, 603], [16, "2023-04-16", 601, 553], [17, "2023-04-23", 672, 467], [18, "2023-04-30", 722, 494], [19, "2023-05-07", 663, 420], [20, "2023-05-14", 532, 399], [21, "2023-05-21", 428, 229], [22, "2023-05-28", 292, 154], [23, "2023-06-04", 227, 122], [24, "2023-06-11", 218, 104], [25, "2023-06-18", 168, 64], [26, "2023-06-25", 81, 49], [27, "2023-07-02", 38, 31], [28, "2023-07-09", 39, 40], [29, "2023-07-16", 42, 38], [30, "2023-07-23", 38, 23]]}, {"temporada": 2024, "rotulo": "2023/24", "semanas": [[31, "2023-07-30", 24, 19], [32, "2023-08-06", 33, 22], [33, "2023-08-13", 28, 30], [34, "2023-08-20", 27, 19], [35, "2023-08-27", 30, 26], [36, "2023-09-03", 20, 20], [37, "2023-09-10", 48, 23], [38, "2023-09-17", 30, 26], [39, "2023-09-24", 34, 23], [40, "2023-10-01", 35, 28], [41, "2023-10-08", 34, 40], [42, "2023-10-15", 50, 30], [43, "2023-10-22", 73, 27], [44, "2023-10-29", 83, 34], [45, "2023-11-05", 98, 30], [46, "2023-11-12", 104, 34], [47, "2023-11-19", 167, 27], [48, "2023-11-26", 120, 32], [49, "2023-12-03", 133, 39], [50, "2023-12-10", 163, 50], [51, "2023-12-17", 154, 56], [52, "2023-12-24", 109, 53], [1, "2023-12-31", 449, 192], [2, "2024-01-07", 646, 226], [3, "2024-01-14", 897, 387], [4, "2024-01-21", 1215, 508], [5, "2024-01-28", 1499, 688], [6, "2024-02-04", 1987, 1025], [7, "2024-02-11", 2834, 1437], [8, "2024-02-18", 3850, 2012], [9, "2024-02-25", 4350, 2602], [10, "2024-03-03", 5251, 3202], [11, "2024-03-10", 6330, 4092], [12, "2024-03-17", 7466, 4856], [13, "2024-03-24", 6594, 4655], [14, "2024-03-31", 8230, 5449], [15, "2024-04-07", 8518, 5798], [16, "2024-04-14", 7204, 5411], [17, "2024-04-21", 7504, 5570], [18, "2024-04-28", 7350, 5355], [19, "2024-05-05", 8265, 5585], [20, "2024-05-12", 7896, 5319], [21, "2024-05-19", 5676, 4215], [22, "2024-05-26", 3541, 2790], [23, "2024-06-02", 2738, 1890], [24, "2024-06-09", 2530, 1837], [25, "2024-06-16", 2111, 1428], [26, "2024-06-23", 1454, 939], [27, "2024-06-30", 904, 590], [28, "2024-07-07", 483, 390], [29, "2024-07-14", 348, 303], [30, "2024-07-21", 288, 262]]}, {"temporada": 2025, "rotulo": "2024/25", "semanas": [[31, "2024-07-28", 305, 231], [32, "2024-08-04", 266, 167], [33, "2024-08-11", 227, 121], [34, "2024-08-18", 191, 141], [35, "2024-08-25", 167, 119], [36, "2024-09-01", 176, 150], [37, "2024-09-08", 169, 97], [38, "2024-09-15", 199, 113], [39, "2024-09-22", 166, 100], [40, "2024-09-29", 159, 101], [41, "2024-10-06", 156, 78], [42, "2024-10-13", 127, 107], [43, "2024-10-20", 120, 68], [44, "2024-10-27", 122, 77], [45, "2024-11-03", 97, 74], [46, "2024-11-10", 110, 100], [47, "2024-11-17", 132, 150], [48, "2024-11-24", 128, 166], [49, "2024-12-01", 175, 165], [50, "2024-12-08", 164, 204], [51, "2024-12-15", 142, 180], [52, "2024-12-22", 57, 103], [1, "2024-12-29", 237, 457], [2, "2025-01-05", 327, 716], [3, "2025-01-12", 341, 874], [4, "2025-01-19", 557, 1352], [5, "2025-01-26", 653, 1940], [6, "2025-02-02", 761, 2246], [7, "2025-02-09", 1083, 3428], [8, "2025-02-16", 1356, 4620], [9, "2025-02-23", 1611, 5982], [10, "2025-03-02", 2020, 7508], [11, "2025-03-09", 2757, 7728], [12, "2025-03-16", 3257, 7705], [13, "2025-03-23", 3152, 6029], [14, "2025-03-30", 3262, 5218], [15, "2025-04-06", 3269, 4375], [16, "2025-04-13", 2653, 3348], [17, "2025-04-20", 2720, 3298], [18, "2025-04-27", 2310, 2531], [19, "2025-05-04", 2311, 2176], [20, "2025-05-11", 1880, 1746], [21, "2025-05-18", 1800, 1291], [22, "2025-05-25", 1311, 845], [23, "2025-06-01", 908, 606], [24, "2025-06-08", 659, 277], [25, "2025-06-15", 417, 175], [26, "2025-06-22", 371, 155], [27, "2025-06-29", 278, 127], [28, "2025-07-06", 215, 103], [29, "2025-07-13", 166, 77], [30, "2025-07-20", 158, 76]]}, {"temporada": 2026, "rotulo": "2025/26", "semanas": [[31, "2025-07-27", 97, 34], [32, "2025-08-03", 111, 47], [33, "2025-08-10", 117, 38], [34, "2025-08-17", 160, 45], [35, "2025-08-24", 174, 63], [36, "2025-08-31", 149, 64], [37, "2025-09-07", 168, 92], [38, "2025-09-14", 199, 72], [39, "2025-09-21", 177, 70], [40, "2025-09-28", 206, 83], [41, "2025-10-05", 151, 82], [42, "2025-10-12", 165, 79], [43, "2025-10-19", 156, 78], [44, "2025-10-26", 162, 89], [45, "2025-11-02", 158, 76], [46, "2025-11-09", 164, 76], [47, "2025-11-16", 155, 70], [48, "2025-11-23", 132, 83], [49, "2025-11-30", 141, 67], [50, "2025-12-07", 152, 63], [51, "2025-12-14", 107, 53], [52, "2025-12-21", 92, 47], [53, "2025-12-28", 83, 49], [1, "2026-01-04", 152, 81], [2, "2026-01-11", 141, 75], [3, "2026-01-18", 108, 76], [4, "2026-01-25", 98, 67], [5, "2026-02-01", 131, 94], [6, "2026-02-08", 142, 86], [7, "2026-02-15", 188, 97], [8, "2026-02-22", 198, 98], [9, "2026-03-01", 201, 107], [10, "2026-03-08", 156, 99], [11, "2026-03-15", 213, 87], [12, "2026-03-22", 192, 83], [13, "2026-03-29", 170, 88], [14, "2026-04-05", 164, 102], [15, "2026-04-12", 133, 100], [16, "2026-04-19", 146, 88], [17, "2026-04-26", 134, 84], [18, "2026-05-03", 166, 77], [19, "2026-05-10", 114, 67], [20, "2026-05-17", 128, 60], [21, "2026-05-24", 137, 28], [22, "2026-05-31", 81, 55], [23, "2026-06-07", 86, 42], [24, "2026-06-14", 60, 29], [25, "2026-06-21", 49, 29], [26, "2026-06-28", 68, 32], [27, "2026-07-05", 53, 13], [28, "2026-07-12", 43, 17], [29, "2026-07-19", 49, 8], [30, "2026-07-26", 55, 10]]}, {"temporada": 2027, "rotulo": "2026/27", "semanas": [[31, "2026-08-02", 57, 10], [32, "2026-08-09", 51, 16], [33, "2026-08-16", 60, 33], [34, "2026-08-23", 41, 18], [35, "2026-08-30", 45, 22], [36, "2026-09-06", 40, 18], [37, "2026-09-13", 43, 12], [38, "2026-09-20", 58, 30], [39, "2026-09-27", 68, 34], [40, "2026-10-04", 52, 45], [41, "2026-10-11", 50, 44], [42, "2026-10-18", 119, 47], [43, "2026-10-25", 154, 61], [44, "2026-11-01", 209, 65], [45, "2026-11-08", 193, 71], [46, "2026-11-15", 183, 73], [47, "2026-11-22", 97, 30]]}], "perfil": [{"semana": 31, "ordem": 1, "pct_medio": 0.54, "pct_medio_epidemias": 0.14, "pct_medio_menores": 0.79, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 32, "ordem": 2, "pct_medio": 0.42, "pct_medio_epidemias": 0.13, "pct_medio_menores": 0.61, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 33, "ordem": 3, "pct_medio": 0.45, "pct_medio_epidemias": 0.11, "pct_medio_menores": 0.66, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 34, "ordem": 4, "pct_medio": 0.51, "pct_medio_epidemias": 0.09, "pct_medio_menores": 0.77, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 35, "ordem": 5, "pct_medio": 0.41, "pct_medio_epidemias": 0.09, "pct_medio_menores": 0.62, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 36, "ordem": 6, "pct_medio": 0.61, "pct_medio_epidemias": 0.09, "pct_medio_menores": 0.94, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 37, "ordem": 7, "pct_medio": 0.65, "pct_medio_epidemias": 0.09, "pct_medio_menores": 0.99, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 38, "ordem": 8, "pct_medio": 0.61, "pct_medio_epidemias": 0.1, "pct_medio_menores": 0.93, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 39, "ordem": 9, "pct_medio": 0.59, "pct_medio_epidemias": 0.09, "pct_medio_menores": 0.9, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 40, "ordem": 10, "pct_medio": 0.62, "pct_medio_epidemias": 0.08, "pct_medio_menores": 0.96, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 41, "ordem": 11, "pct_medio": 0.63, "pct_medio_epidemias": 0.08, "pct_medio_menores": 0.97, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 42, "ordem": 12, "pct_medio": 0.62, "pct_medio_epidemias": 0.08, "pct_medio_menores": 0.96, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 43, "ordem": 13, "pct_medio": 0.58, "pct_medio_epidemias": 0.07, "pct_medio_menores": 0.89, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 44, "ordem": 14, "pct_medio": 0.53, "pct_medio_epidemias": 0.08, "pct_medio_menores": 0.82, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 45, "ordem": 15, "pct_medio": 0.49, "pct_medio_epidemias": 0.07, "pct_medio_menores": 0.75, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 46, "ordem": 16, "pct_medio": 0.67, "pct_medio_epidemias": 0.08, "pct_medio_menores": 1.03, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 47, "ordem": 17, "pct_medio": 0.62, "pct_medio_epidemias": 0.1, "pct_medio_menores": 0.94, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 48, "ordem": 18, "pct_medio": 0.45, "pct_medio_epidemias": 0.09, "pct_medio_menores": 0.67, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 49, "ordem": 19, "pct_medio": 0.69, "pct_medio_epidemias": 0.12, "pct_medio_menores": 1.06, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 50, "ordem": 20, "pct_medio": 0.61, "pct_medio_epidemias": 0.11, "pct_medio_menores": 0.92, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 51, "ordem": 21, "pct_medio": 0.72, "pct_medio_epidemias": 0.11, "pct_medio_menores": 1.11, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 52, "ordem": 22, "pct_medio": 0.56, "pct_medio_epidemias": 0.05, "pct_medio_menores": 0.87, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 1, "ordem": 23, "pct_medio": 0.81, "pct_medio_epidemias": 0.24, "pct_medio_menores": 1.17, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 53, "ordem": 23, "pct_medio": 0.42, "pct_medio_epidemias": 0.02, "pct_medio_menores": 0.62, "temporadas_com_pico": 0, "temporadas_com_a_semana": 3}, {"semana": 2, "ordem": 24, "pct_medio": 0.88, "pct_medio_epidemias": 0.35, "pct_medio_menores": 1.22, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 3, "ordem": 25, "pct_medio": 1.06, "pct_medio_epidemias": 0.45, "pct_medio_menores": 1.45, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 4, "ordem": 26, "pct_medio": 1.13, "pct_medio_epidemias": 0.68, "pct_medio_menores": 1.41, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 5, "ordem": 27, "pct_medio": 1.49, "pct_medio_epidemias": 0.93, "pct_medio_menores": 1.84, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 6, "ordem": 28, "pct_medio": 1.72, "pct_medio_epidemias": 1.14, "pct_medio_menores": 2.09, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 7, "ordem": 29, "pct_medio": 2.42, "pct_medio_epidemias": 1.77, "pct_medio_menores": 2.82, "temporadas_com_pico": 1, "temporadas_com_a_semana": 13}, {"semana": 8, "ordem": 30, "pct_medio": 2.72, "pct_medio_epidemias": 2.53, "pct_medio_menores": 2.85, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 9, "ordem": 31, "pct_medio": 2.98, "pct_medio_epidemias": 3.17, "pct_medio_menores": 2.86, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 10, "ordem": 32, "pct_medio": 3.76, "pct_medio_epidemias": 4.05, "pct_medio_menores": 3.58, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 11, "ordem": 33, "pct_medio": 4.97, "pct_medio_epidemias": 5.15, "pct_medio_menores": 4.86, "temporadas_com_pico": 2, "temporadas_com_a_semana": 13}, {"semana": 12, "ordem": 34, "pct_medio": 5.26, "pct_medio_epidemias": 6.16, "pct_medio_menores": 4.69, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 13, "ordem": 35, "pct_medio": 5.38, "pct_medio_epidemias": 6.65, "pct_medio_menores": 4.58, "temporadas_com_pico": 1, "temporadas_com_a_semana": 13}, {"semana": 14, "ordem": 36, "pct_medio": 5.99, "pct_medio_epidemias": 7.7, "pct_medio_menores": 4.93, "temporadas_com_pico": 2, "temporadas_com_a_semana": 13}, {"semana": 15, "ordem": 37, "pct_medio": 6.45, "pct_medio_epidemias": 8.24, "pct_medio_menores": 5.34, "temporadas_com_pico": 3, "temporadas_com_a_semana": 13}, {"semana": 16, "ordem": 38, "pct_medio": 6.43, "pct_medio_epidemias": 8.26, "pct_medio_menores": 5.29, "temporadas_com_pico": 2, "temporadas_com_a_semana": 13}, {"semana": 17, "ordem": 39, "pct_medio": 6.49, "pct_medio_epidemias": 8.2, "pct_medio_menores": 5.42, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 18, "ordem": 40, "pct_medio": 5.73, "pct_medio_epidemias": 6.93, "pct_medio_menores": 4.99, "temporadas_com_pico": 1, "temporadas_com_a_semana": 13}, {"semana": 19, "ordem": 41, "pct_medio": 5.29, "pct_medio_epidemias": 6.51, "pct_medio_menores": 4.53, "temporadas_com_pico": 1, "temporadas_com_a_semana": 13}, {"semana": 20, "ordem": 42, "pct_medio": 4.09, "pct_medio_epidemias": 5.64, "pct_medio_menores": 3.11, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 21, "ordem": 43, "pct_medio": 3.15, "pct_medio_epidemias": 4.15, "pct_medio_menores": 2.53, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 22, "ordem": 44, "pct_medio": 2.25, "pct_medio_epidemias": 2.75, "pct_medio_menores": 1.93, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 23, "ordem": 45, "pct_medio": 1.8, "pct_medio_epidemias": 1.89, "pct_medio_menores": 1.74, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 24, "ordem": 46, "pct_medio": 1.48, "pct_medio_epidemias": 1.45, "pct_medio_menores": 1.5, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 25, "ordem": 47, "pct_medio": 1.14, "pct_medio_epidemias": 1.04, "pct_medio_menores": 1.21, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 26, "ordem": 48, "pct_medio": 0.87, "pct_medio_epidemias": 0.81, "pct_medio_menores": 0.92, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 27, "ordem": 49, "pct_medio": 0.49, "pct_medio_epidemias": 0.46, "pct_medio_menores": 0.51, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 28, "ordem": 50, "pct_medio": 0.5, "pct_medio_epidemias": 0.28, "pct_medio_menores": 0.63, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 29, "ordem": 51, "pct_medio": 0.3, "pct_medio_epidemias": 0.22, "pct_medio_menores": 0.36, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}, {"semana": 30, "ordem": 52, "pct_medio": 0.29, "pct_medio_epidemias": 0.17, "pct_medio_menores": 0.36, "temporadas_com_pico": 0, "temporadas_com_a_semana": 13}], "datas": {"1": "4 de janeiro", "2": "11 de janeiro", "3": "18 de janeiro", "4": "25 de janeiro", "5": "1 de fevereiro", "6": "8 de fevereiro", "7": "15 de fevereiro", "8": "22 de fevereiro", "9": "1 de março", "10": "8 de março", "11": "15 de março", "12": "22 de março", "13": "29 de março", "14": "5 de abril", "15": "12 de abril", "16": "19 de abril", "17": "26 de abril", "18": "3 de maio", "19": "10 de maio", "20": "17 de maio", "21": "24 de maio", "22": "31 de maio", "23": "7 de junho", "24": "14 de junho", "25": "21 de junho", "26": "28 de junho", "27": "5 de julho", "28": "12 de julho", "29": "19 de julho", "30": "26 de julho", "31": "2 de agosto", "32": "9 de agosto", "33": "16 de agosto", "34": "23 de agosto", "35": "30 de agosto", "36": "6 de setembro", "37": "13 de setembro", "38": "20 de setembro", "39": "27 de setembro", "40": "4 de outubro", "41": "11 de outubro", "42": "18 de outubro", "43": "25 de outubro", "44": "1 de novembro", "45": "8 de novembro", "46": "15 de novembro", "47": "22 de novembro", "48": "29 de novembro", "49": "6 de dezembro", "50": "13 de dezembro", "51": "20 de dezembro", "52": "27 de dezembro", "53": "3 de janeiro"}, "pico_tipico": 15, "previsao": [{"corte": "ago a dez", "semana_corte": 0, "semanas_antes_do_pico": null, "correlacao_log": 0.45, "erro_mediano_fator": 7.91, "pct_dentro_de_2x": 30.8, "erro_mediano_sem_dado": 3.96}, {"corte": "jan até a semana 2", "semana_corte": 2, "semanas_antes_do_pico": 13.0, "correlacao_log": 0.75, "erro_mediano_fator": 4.92, "pct_dentro_de_2x": 30.8, "erro_mediano_sem_dado": 3.96}, {"corte": "jan até a semana 4", "semana_corte": 4, "semanas_antes_do_pico": 11.0, "correlacao_log": 0.77, "erro_mediano_fator": 3.08, "pct_dentro_de_2x": 38.5, "erro_mediano_sem_dado": 3.96}, {"corte": "jan até a semana 6", "semana_corte": 6, "semanas_antes_do_pico": 9.0, "correlacao_log": 0.82, "erro_mediano_fator": 2.37, "pct_dentro_de_2x": 38.5, "erro_mediano_sem_dado": 3.96}, {"corte": "jan até a semana 8", "semana_corte": 8, "semanas_antes_do_pico": 7.0, "correlacao_log": 0.88, "erro_mediano_fator": 1.95, "pct_dentro_de_2x": 53.8, "erro_mediano_sem_dado": 3.96}, {"corte": "jan até a semana 10", "semana_corte": 10, "semanas_antes_do_pico": 5.0, "correlacao_log": 0.92, "erro_mediano_fator": 1.87, "pct_dentro_de_2x": 61.5, "erro_mediano_sem_dado": 3.96}, {"corte": "jan até a semana 12", "semana_corte": 12, "semanas_antes_do_pico": 3.0, "correlacao_log": 0.96, "erro_mediano_fator": 1.53, "pct_dentro_de_2x": 69.2, "erro_mediano_sem_dado": 3.96}], "ajustes": {"0": {"a": 0.610403138285529, "b": 5.5037436822872055, "casos": {"2014": 152, "2015": 399, "2016": 517, "2017": 168, "2018": 57, "2019": 73, "2020": 269, "2021": 94, "2022": 84, "2023": 492, "2024": 1597, "2025": 3555, "2026": 3376}}, "2": {"a": 0.9563712846209932, "b": 4.816765844792237, "casos": {"2014": 63, "2015": 387, "2016": 162, "2017": 8, "2018": 13, "2019": 31, "2020": 69, "2021": 31, "2022": 23, "2023": 50, "2024": 1095, "2025": 564, "2026": 293}}, "4": {"a": 0.9187946935564467, "b": 4.170633907525158, "casos": {"2014": 169, "2015": 1430, "2016": 368, "2017": 15, "2018": 31, "2019": 65, "2020": 192, "2021": 82, "2022": 51, "2023": 133, "2024": 3207, "2025": 1462, "2026": 499}}, "6": {"a": 0.9571846709282384, "b": 3.292991608864133, "casos": {"2014": 510, "2015": 3559, "2016": 631, "2017": 27, "2018": 49, "2019": 157, "2020": 388, "2021": 176, "2022": 105, "2023": 272, "2024": 6693, "2025": 2876, "2026": 772}}, "8": {"a": 0.9766436866356918, "b": 2.5350128957104987, "casos": {"2014": 1473, "2015": 8402, "2016": 960, "2017": 52, "2018": 61, "2019": 431, "2020": 707, "2021": 329, "2022": 180, "2023": 651, "2024": 13377, "2025": 5315, "2026": 1158}}, "10": {"a": 0.9678762535146016, "b": 2.0800142552365224, "casos": {"2014": 2875, "2015": 18272, "2016": 1390, "2017": 58, "2018": 73, "2019": 972, "2020": 1152, "2021": 513, "2022": 446, "2023": 1478, "2024": 22978, "2025": 8946, "2026": 1515}}, "12": {"a": 0.9658362969005111, "b": 1.608618675569099, "casos": {"2014": 5816, "2015": 30836, "2016": 2015, "2017": 71, "2018": 95, "2019": 2571, "2020": 1639, "2021": 791, "2022": 1044, "2023": 2852, "2024": 36774, "2025": 14960, "2026": 1920}}}, "picos": [{"temporada": 2014, "casos_campinas": 42465, "casos_rmc": 24010, "casos_estado": 145942, "pico_campinas": 16, "pico_rmc": 15, "pico_estado": 16, "rmc_menos_campinas": -1, "estado_menos_campinas": 0}, {"temporada": 2015, "casos_campinas": 66150, "casos_rmc": 51905, "casos_estado": 609789, "pico_campinas": 14, "pico_rmc": 12, "pico_estado": 11, "rmc_menos_campinas": -2, "estado_menos_campinas": -3}, {"temporada": 2016, "casos_campinas": 3808, "casos_rmc": 5778, "casos_estado": 206961, "pico_campinas": 13, "pico_rmc": 13, "pico_estado": 7, "rmc_menos_campinas": 0, "estado_menos_campinas": -6}, {"temporada": 2017, "casos_campinas": 286, "casos_rmc": 746, "casos_estado": 8601, "pico_campinas": 7, "pico_rmc": 45, "pico_estado": 8, "rmc_menos_campinas": -14, "estado_menos_campinas": 1}, {"temporada": 2018, "casos_campinas": 305, "casos_rmc": 1852, "casos_estado": 12882, "pico_campinas": 16, "pico_rmc": 10, "pico_estado": 18, "rmc_menos_campinas": -6, "estado_menos_campinas": 2}, {"temporada": 2019, "casos_campinas": 26139, "casos_rmc": 20128, "casos_estado": 384706, "pico_campinas": 19, "pico_rmc": 19, "pico_estado": 19, "rmc_menos_campinas": 0, "estado_menos_campinas": 0}, {"temporada": 2020, "casos_campinas": 4129, "casos_rmc": 5731, "casos_estado": 208448, "pico_campinas": 11, "pico_rmc": 10, "pico_estado": 7, "rmc_menos_campinas": -1, "estado_menos_campinas": -4}, {"temporada": 2021, "casos_campinas": 2361, "casos_rmc": 3530, "casos_estado": 148476, "pico_campinas": 14, "pico_rmc": 16, "pico_estado": 14, "rmc_menos_campinas": 2, "estado_menos_campinas": 0}, {"temporada": 2022, "casos_campinas": 10858, "casos_rmc": 23799, "casos_estado": 308496, "pico_campinas": 18, "pico_rmc": 18, "pico_estado": 18, "rmc_menos_campinas": 0, "estado_menos_campinas": 0}, {"temporada": 2023, "casos_campinas": 10194, "casos_rmc": 7327, "casos_estado": 312513, "pico_campinas": 15, "pico_rmc": 15, "pico_estado": 15, "rmc_menos_campinas": 0, "estado_menos_campinas": 0}, {"temporada": 2024, "casos_campinas": 120005, "casos_rmc": 79701, "casos_estado": 1916397, "pico_campinas": 15, "pico_rmc": 15, "pico_estado": 19, "rmc_menos_campinas": 0, "estado_menos_campinas": 4}, {"temporada": 2025, "casos_campinas": 46355, "casos_rmc": 79821, "casos_estado": 818633, "pico_campinas": 15, "pico_rmc": 11, "pico_estado": 12, "rmc_menos_campinas": -4, "estado_menos_campinas": -3}, {"temporada": 2026, "casos_campinas": 7132, "casos_rmc": 3499, "casos_estado": 88881, "pico_campinas": 11, "pico_rmc": 9, "pico_estado": 14, "rmc_menos_campinas": -2, "estado_menos_campinas": 3}], "municipios": [{"municipio": "Campinas", "temporada": 2014, "casos": 42465, "semana_pico": 16, "semanas_vs_campinas": 0}, {"municipio": "Americana", "temporada": 2014, "casos": 9061, "semana_pico": 15, "semanas_vs_campinas": -1}, {"municipio": "Sumaré", "temporada": 2014, "casos": 4514, "semana_pico": 17, "semanas_vs_campinas": 1}, {"municipio": "Santa Bárbara d'Oeste", "temporada": 2014, "casos": 3302, "semana_pico": 15, "semanas_vs_campinas": -1}, {"municipio": "Hortolândia", "temporada": 2014, "casos": 2114, "semana_pico": 16, "semanas_vs_campinas": 0}, {"municipio": "Pedreira", "temporada": 2014, "casos": 1363, "semana_pico": 15, "semanas_vs_campinas": -1}, {"municipio": "Paulínia", "temporada": 2014, "casos": 1001, "semana_pico": 16, "semanas_vs_campinas": 0}, {"municipio": "Nova Odessa", "temporada": 2014, "casos": 600, "semana_pico": 16, "semanas_vs_campinas": 0}, {"municipio": "Santo Antônio de Posse", "temporada": 2014, "casos": 368, "semana_pico": 15, "semanas_vs_campinas": -1}, {"municipio": "Monte Mor", "temporada": 2014, "casos": 342, "semana_pico": 17, "semanas_vs_campinas": 1}, {"municipio": "Indaiatuba", "temporada": 2014, "casos": 290, "semana_pico": 17, "semanas_vs_campinas": 1}, {"municipio": "Valinhos", "temporada": 2014, "casos": 283, "semana_pico": 16, "semanas_vs_campinas": 0}, {"municipio": "Vinhedo", "temporada": 2014, "casos": 194, "semana_pico": 15, "semanas_vs_campinas": -1}, {"municipio": "Cosmópolis", "temporada": 2014, "casos": 161, "semana_pico": 22, "semanas_vs_campinas": 6}, {"municipio": "Jaguariúna", "temporada": 2014, "casos": 124, "semana_pico": 15, "semanas_vs_campinas": -1}, {"municipio": "Artur Nogueira", "temporada": 2014, "casos": 104, "semana_pico": 16, "semanas_vs_campinas": 0}, {"municipio": "Itatiba", "temporada": 2014, "casos": 93, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Holambra", "temporada": 2014, "casos": 76, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Engenheiro Coelho", "temporada": 2014, "casos": 17, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Morungaba", "temporada": 2014, "casos": 3, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Campinas", "temporada": 2015, "casos": 66150, "semana_pico": 14, "semanas_vs_campinas": 0}, {"municipio": "Sumaré", "temporada": 2015, "casos": 14604, "semana_pico": 10, "semanas_vs_campinas": -4}, {"municipio": "Americana", "temporada": 2015, "casos": 7531, "semana_pico": 12, "semanas_vs_campinas": -2}, {"municipio": "Hortolândia", "temporada": 2015, "casos": 5779, "semana_pico": 11, "semanas_vs_campinas": -3}, {"municipio": "Santa Bárbara d'Oeste", "temporada": 2015, "casos": 4708, "semana_pico": 12, "semanas_vs_campinas": -2}, {"municipio": "Paulínia", "temporada": 2015, "casos": 3550, "semana_pico": 14, "semanas_vs_campinas": 0}, {"municipio": "Santo Antônio de Posse", "temporada": 2015, "casos": 3160, "semana_pico": 14, "semanas_vs_campinas": 0}, {"municipio": "Nova Odessa", "temporada": 2015, "casos": 2871, "semana_pico": 12, "semanas_vs_campinas": -2}, {"municipio": "Indaiatuba", "temporada": 2015, "casos": 2278, "semana_pico": 17, "semanas_vs_campinas": 3}, {"municipio": "Jaguariúna", "temporada": 2015, "casos": 1562, "semana_pico": 10, "semanas_vs_campinas": -4}, {"municipio": "Valinhos", "temporada": 2015, "casos": 1134, "semana_pico": 10, "semanas_vs_campinas": -4}, {"municipio": "Monte Mor", "temporada": 2015, "casos": 1067, "semana_pico": 12, "semanas_vs_campinas": -2}, {"municipio": "Vinhedo", "temporada": 2015, "casos": 962, "semana_pico": 11, "semanas_vs_campinas": -3}, {"municipio": "Artur Nogueira", "temporada": 2015, "casos": 960, "semana_pico": 10, "semanas_vs_campinas": -4}, {"municipio": "Engenheiro Coelho", "temporada": 2015, "casos": 535, "semana_pico": 15, "semanas_vs_campinas": 1}, {"municipio": "Cosmópolis", "temporada": 2015, "casos": 499, "semana_pico": 18, "semanas_vs_campinas": 4}, {"municipio": "Pedreira", "temporada": 2015, "casos": 379, "semana_pico": 14, "semanas_vs_campinas": 0}, {"municipio": "Itatiba", "temporada": 2015, "casos": 236, "semana_pico": 12, "semanas_vs_campinas": -2}, {"municipio": "Holambra", "temporada": 2015, "casos": 87, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Morungaba", "temporada": 2015, "casos": 3, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Campinas", "temporada": 2016, "casos": 3808, "semana_pico": 13, "semanas_vs_campinas": 0}, {"municipio": "Hortolândia", "temporada": 2016, "casos": 1257, "semana_pico": 13, "semanas_vs_campinas": 0}, {"municipio": "Americana", "temporada": 2016, "casos": 1144, "semana_pico": 14, "semanas_vs_campinas": 1}, {"municipio": "Sumaré", "temporada": 2016, "casos": 637, "semana_pico": 9, "semanas_vs_campinas": -4}, {"municipio": "Indaiatuba", "temporada": 2016, "casos": 603, "semana_pico": 13, "semanas_vs_campinas": 0}, {"municipio": "Santa Bárbara d'Oeste", "temporada": 2016, "casos": 553, "semana_pico": 9, "semanas_vs_campinas": -4}, {"municipio": "Paulínia", "temporada": 2016, "casos": 332, "semana_pico": 11, "semanas_vs_campinas": -2}, {"municipio": "Santo Antônio de Posse", "temporada": 2016, "casos": 208, "semana_pico": 12, "semanas_vs_campinas": -1}, {"municipio": "Artur Nogueira", "temporada": 2016, "casos": 173, "semana_pico": 8, "semanas_vs_campinas": -5}, {"municipio": "Nova Odessa", "temporada": 2016, "casos": 156, "semana_pico": 11, "semanas_vs_campinas": -2}, {"municipio": "Valinhos", "temporada": 2016, "casos": 152, "semana_pico": 6, "semanas_vs_campinas": -7}, {"municipio": "Itatiba", "temporada": 2016, "casos": 141, "semana_pico": 16, "semanas_vs_campinas": 3}, {"municipio": "Cosmópolis", "temporada": 2016, "casos": 110, "semana_pico": 7, "semanas_vs_campinas": -6}, {"municipio": "Jaguariúna", "temporada": 2016, "casos": 90, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Monte Mor", "temporada": 2016, "casos": 55, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Pedreira", "temporada": 2016, "casos": 50, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Vinhedo", "temporada": 2016, "casos": 43, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Holambra", "temporada": 2016, "casos": 31, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Engenheiro Coelho", "temporada": 2016, "casos": 27, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Morungaba", "temporada": 2016, "casos": 16, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Campinas", "temporada": 2017, "casos": 286, "semana_pico": 7, "semanas_vs_campinas": 0}, {"municipio": "Hortolândia", "temporada": 2017, "casos": 265, "semana_pico": 45, "semanas_vs_campinas": -14}, {"municipio": "Indaiatuba", "temporada": 2017, "casos": 118, "semana_pico": 12, "semanas_vs_campinas": 5}, {"municipio": "Valinhos", "temporada": 2017, "casos": 87, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Santa Bárbara d'Oeste", "temporada": 2017, "casos": 44, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Sumaré", "temporada": 2017, "casos": 35, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Itatiba", "temporada": 2017, "casos": 29, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Jaguariúna", "temporada": 2017, "casos": 27, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Santo Antônio de Posse", "temporada": 2017, "casos": 23, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Cosmópolis", "temporada": 2017, "casos": 22, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Americana", "temporada": 2017, "casos": 18, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Paulínia", "temporada": 2017, "casos": 18, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Pedreira", "temporada": 2017, "casos": 13, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Artur Nogueira", "temporada": 2017, "casos": 12, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Monte Mor", "temporada": 2017, "casos": 10, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Holambra", "temporada": 2017, "casos": 9, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Nova Odessa", "temporada": 2017, "casos": 7, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Vinhedo", "temporada": 2017, "casos": 7, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Morungaba", "temporada": 2017, "casos": 2, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Santo Antônio de Posse", "temporada": 2018, "casos": 917, "semana_pico": 10, "semanas_vs_campinas": -6}, {"municipio": "Campinas", "temporada": 2018, "casos": 305, "semana_pico": 16, "semanas_vs_campinas": 0}, {"municipio": "Jaguariúna", "temporada": 2018, "casos": 199, "semana_pico": 14, "semanas_vs_campinas": -2}, {"municipio": "Artur Nogueira", "temporada": 2018, "casos": 131, "semana_pico": 19, "semanas_vs_campinas": 3}, {"municipio": "Hortolândia", "temporada": 2018, "casos": 90, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Valinhos", "temporada": 2018, "casos": 88, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Indaiatuba", "temporada": 2018, "casos": 68, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Sumaré", "temporada": 2018, "casos": 61, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Morungaba", "temporada": 2018, "casos": 58, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Holambra", "temporada": 2018, "casos": 51, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Santa Bárbara d'Oeste", "temporada": 2018, "casos": 39, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Pedreira", "temporada": 2018, "casos": 38, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Americana", "temporada": 2018, "casos": 25, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Paulínia", "temporada": 2018, "casos": 22, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Cosmópolis", "temporada": 2018, "casos": 21, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Itatiba", "temporada": 2018, "casos": 17, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Nova Odessa", "temporada": 2018, "casos": 11, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Vinhedo", "temporada": 2018, "casos": 7, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Monte Mor", "temporada": 2018, "casos": 5, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Engenheiro Coelho", "temporada": 2018, "casos": 4, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Campinas", "temporada": 2019, "casos": 26139, "semana_pico": 19, "semanas_vs_campinas": 0}, {"municipio": "Americana", "temporada": 2019, "casos": 4836, "semana_pico": 19, "semanas_vs_campinas": 0}, {"municipio": "Santa Bárbara d'Oeste", "temporada": 2019, "casos": 3860, "semana_pico": 19, "semanas_vs_campinas": 0}, {"municipio": "Sumaré", "temporada": 2019, "casos": 2843, "semana_pico": 19, "semanas_vs_campinas": 0}, {"municipio": "Pedreira", "temporada": 2019, "casos": 2694, "semana_pico": 13, "semanas_vs_campinas": -6}, {"municipio": "Hortolândia", "temporada": 2019, "casos": 1241, "semana_pico": 19, "semanas_vs_campinas": 0}, {"municipio": "Nova Odessa", "temporada": 2019, "casos": 1176, "semana_pico": 18, "semanas_vs_campinas": -1}, {"municipio": "Paulínia", "temporada": 2019, "casos": 944, "semana_pico": 18, "semanas_vs_campinas": -1}, {"municipio": "Valinhos", "temporada": 2019, "casos": 418, "semana_pico": 19, "semanas_vs_campinas": 0}, {"municipio": "Indaiatuba", "temporada": 2019, "casos": 376, "semana_pico": 19, "semanas_vs_campinas": 0}, {"municipio": "Monte Mor", "temporada": 2019, "casos": 327, "semana_pico": 17, "semanas_vs_campinas": -2}, {"municipio": "Jaguariúna", "temporada": 2019, "casos": 320, "semana_pico": 20, "semanas_vs_campinas": 1}, {"municipio": "Engenheiro Coelho", "temporada": 2019, "casos": 259, "semana_pico": 19, "semanas_vs_campinas": 0}, {"municipio": "Itatiba", "temporada": 2019, "casos": 190, "semana_pico": 16, "semanas_vs_campinas": -3}, {"municipio": "Artur Nogueira", "temporada": 2019, "casos": 172, "semana_pico": 18, "semanas_vs_campinas": -1}, {"municipio": "Morungaba", "temporada": 2019, "casos": 145, "semana_pico": 18, "semanas_vs_campinas": -1}, {"municipio": "Vinhedo", "temporada": 2019, "casos": 125, "semana_pico": 17, "semanas_vs_campinas": -2}, {"municipio": "Cosmópolis", "temporada": 2019, "casos": 111, "semana_pico": 16, "semanas_vs_campinas": -3}, {"municipio": "Santo Antônio de Posse", "temporada": 2019, "casos": 54, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Holambra", "temporada": 2019, "casos": 37, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Campinas", "temporada": 2020, "casos": 4129, "semana_pico": 11, "semanas_vs_campinas": 0}, {"municipio": "Santa Bárbara d'Oeste", "temporada": 2020, "casos": 1288, "semana_pico": 10, "semanas_vs_campinas": -1}, {"municipio": "Hortolândia", "temporada": 2020, "casos": 1037, "semana_pico": 14, "semanas_vs_campinas": 3}, {"municipio": "Sumaré", "temporada": 2020, "casos": 703, "semana_pico": 9, "semanas_vs_campinas": -2}, {"municipio": "Americana", "temporada": 2020, "casos": 700, "semana_pico": 10, "semanas_vs_campinas": -1}, {"municipio": "Nova Odessa", "temporada": 2020, "casos": 379, "semana_pico": 11, "semanas_vs_campinas": 0}, {"municipio": "Indaiatuba", "temporada": 2020, "casos": 287, "semana_pico": 17, "semanas_vs_campinas": 6}, {"municipio": "Monte Mor", "temporada": 2020, "casos": 248, "semana_pico": 16, "semanas_vs_campinas": 5}, {"municipio": "Paulínia", "temporada": 2020, "casos": 179, "semana_pico": 9, "semanas_vs_campinas": -2}, {"municipio": "Engenheiro Coelho", "temporada": 2020, "casos": 155, "semana_pico": 10, "semanas_vs_campinas": -1}, {"municipio": "Pedreira", "temporada": 2020, "casos": 152, "semana_pico": 11, "semanas_vs_campinas": 0}, {"municipio": "Artur Nogueira", "temporada": 2020, "casos": 151, "semana_pico": 15, "semanas_vs_campinas": 4}, {"municipio": "Valinhos", "temporada": 2020, "casos": 142, "semana_pico": 11, "semanas_vs_campinas": 0}, {"municipio": "Cosmópolis", "temporada": 2020, "casos": 100, "semana_pico": 10, "semanas_vs_campinas": -1}, {"municipio": "Jaguariúna", "temporada": 2020, "casos": 72, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Itatiba", "temporada": 2020, "casos": 33, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Holambra", "temporada": 2020, "casos": 32, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Santo Antônio de Posse", "temporada": 2020, "casos": 32, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Vinhedo", "temporada": 2020, "casos": 30, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Morungaba", "temporada": 2020, "casos": 11, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Campinas", "temporada": 2021, "casos": 2361, "semana_pico": 14, "semanas_vs_campinas": 0}, {"municipio": "Santa Bárbara d'Oeste", "temporada": 2021, "casos": 649, "semana_pico": 18, "semanas_vs_campinas": 4}, {"municipio": "Hortolândia", "temporada": 2021, "casos": 560, "semana_pico": 16, "semanas_vs_campinas": 2}, {"municipio": "Nova Odessa", "temporada": 2021, "casos": 423, "semana_pico": 16, "semanas_vs_campinas": 2}, {"municipio": "Americana", "temporada": 2021, "casos": 377, "semana_pico": 15, "semanas_vs_campinas": 1}, {"municipio": "Sumaré", "temporada": 2021, "casos": 340, "semana_pico": 14, "semanas_vs_campinas": 0}, {"municipio": "Monte Mor", "temporada": 2021, "casos": 292, "semana_pico": 14, "semanas_vs_campinas": 0}, {"municipio": "Valinhos", "temporada": 2021, "casos": 232, "semana_pico": 17, "semanas_vs_campinas": 3}, {"municipio": "Paulínia", "temporada": 2021, "casos": 160, "semana_pico": 14, "semanas_vs_campinas": 0}, {"municipio": "Holambra", "temporada": 2021, "casos": 99, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Indaiatuba", "temporada": 2021, "casos": 97, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Artur Nogueira", "temporada": 2021, "casos": 75, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Itatiba", "temporada": 2021, "casos": 63, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Engenheiro Coelho", "temporada": 2021, "casos": 38, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Pedreira", "temporada": 2021, "casos": 32, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Cosmópolis", "temporada": 2021, "casos": 29, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Vinhedo", "temporada": 2021, "casos": 24, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Jaguariúna", "temporada": 2021, "casos": 22, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Santo Antônio de Posse", "temporada": 2021, "casos": 15, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Morungaba", "temporada": 2021, "casos": 3, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Campinas", "temporada": 2022, "casos": 10858, "semana_pico": 18, "semanas_vs_campinas": 0}, {"municipio": "Santa Bárbara d'Oeste", "temporada": 2022, "casos": 5885, "semana_pico": 18, "semanas_vs_campinas": 0}, {"municipio": "Paulínia", "temporada": 2022, "casos": 5260, "semana_pico": 15, "semanas_vs_campinas": -3}, {"municipio": "Americana", "temporada": 2022, "casos": 4520, "semana_pico": 18, "semanas_vs_campinas": 0}, {"municipio": "Indaiatuba", "temporada": 2022, "casos": 1521, "semana_pico": 18, "semanas_vs_campinas": 0}, {"municipio": "Valinhos", "temporada": 2022, "casos": 1126, "semana_pico": 18, "semanas_vs_campinas": 0}, {"municipio": "Hortolândia", "temporada": 2022, "casos": 1070, "semana_pico": 16, "semanas_vs_campinas": -2}, {"municipio": "Sumaré", "temporada": 2022, "casos": 979, "semana_pico": 17, "semanas_vs_campinas": -1}, {"municipio": "Cosmópolis", "temporada": 2022, "casos": 542, "semana_pico": 18, "semanas_vs_campinas": 0}, {"municipio": "Jaguariúna", "temporada": 2022, "casos": 442, "semana_pico": 18, "semanas_vs_campinas": 0}, {"municipio": "Nova Odessa", "temporada": 2022, "casos": 416, "semana_pico": 18, "semanas_vs_campinas": 0}, {"municipio": "Artur Nogueira", "temporada": 2022, "casos": 361, "semana_pico": 14, "semanas_vs_campinas": -4}, {"municipio": "Morungaba", "temporada": 2022, "casos": 361, "semana_pico": 15, "semanas_vs_campinas": -3}, {"municipio": "Pedreira", "temporada": 2022, "casos": 326, "semana_pico": 16, "semanas_vs_campinas": -2}, {"municipio": "Itatiba", "temporada": 2022, "casos": 274, "semana_pico": 16, "semanas_vs_campinas": -2}, {"municipio": "Santo Antônio de Posse", "temporada": 2022, "casos": 239, "semana_pico": 18, "semanas_vs_campinas": 0}, {"municipio": "Vinhedo", "temporada": 2022, "casos": 219, "semana_pico": 19, "semanas_vs_campinas": 1}, {"municipio": "Holambra", "temporada": 2022, "casos": 148, "semana_pico": 19, "semanas_vs_campinas": 1}, {"municipio": "Monte Mor", "temporada": 2022, "casos": 69, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Engenheiro Coelho", "temporada": 2022, "casos": 41, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Campinas", "temporada": 2023, "casos": 10194, "semana_pico": 15, "semanas_vs_campinas": 0}, {"municipio": "Hortolândia", "temporada": 2023, "casos": 1126, "semana_pico": 16, "semanas_vs_campinas": 1}, {"municipio": "Santa Bárbara d'Oeste", "temporada": 2023, "casos": 1042, "semana_pico": 15, "semanas_vs_campinas": 0}, {"municipio": "Indaiatuba", "temporada": 2023, "casos": 818, "semana_pico": 18, "semanas_vs_campinas": 3}, {"municipio": "Sumaré", "temporada": 2023, "casos": 742, "semana_pico": 14, "semanas_vs_campinas": -1}, {"municipio": "Americana", "temporada": 2023, "casos": 727, "semana_pico": 15, "semanas_vs_campinas": 0}, {"municipio": "Paulínia", "temporada": 2023, "casos": 712, "semana_pico": 14, "semanas_vs_campinas": -1}, {"municipio": "Valinhos", "temporada": 2023, "casos": 506, "semana_pico": 12, "semanas_vs_campinas": -3}, {"municipio": "Nova Odessa", "temporada": 2023, "casos": 458, "semana_pico": 14, "semanas_vs_campinas": -1}, {"municipio": "Cosmópolis", "temporada": 2023, "casos": 301, "semana_pico": 14, "semanas_vs_campinas": -1}, {"municipio": "Monte Mor", "temporada": 2023, "casos": 222, "semana_pico": 16, "semanas_vs_campinas": 1}, {"municipio": "Jaguariúna", "temporada": 2023, "casos": 175, "semana_pico": 15, "semanas_vs_campinas": 0}, {"municipio": "Vinhedo", "temporada": 2023, "casos": 136, "semana_pico": 13, "semanas_vs_campinas": -2}, {"municipio": "Artur Nogueira", "temporada": 2023, "casos": 100, "semana_pico": 15, "semanas_vs_campinas": 0}, {"municipio": "Itatiba", "temporada": 2023, "casos": 80, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Pedreira", "temporada": 2023, "casos": 57, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Santo Antônio de Posse", "temporada": 2023, "casos": 48, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Engenheiro Coelho", "temporada": 2023, "casos": 39, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Holambra", "temporada": 2023, "casos": 34, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Morungaba", "temporada": 2023, "casos": 4, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Campinas", "temporada": 2024, "casos": 120005, "semana_pico": 15, "semanas_vs_campinas": 0}, {"municipio": "Jaguariúna", "temporada": 2024, "casos": 8613, "semana_pico": 15, "semanas_vs_campinas": 0}, {"municipio": "Valinhos", "temporada": 2024, "casos": 6672, "semana_pico": 12, "semanas_vs_campinas": -3}, {"municipio": "Sumaré", "temporada": 2024, "casos": 6574, "semana_pico": 20, "semanas_vs_campinas": 5}, {"municipio": "Indaiatuba", "temporada": 2024, "casos": 6306, "semana_pico": 20, "semanas_vs_campinas": 5}, {"municipio": "Itatiba", "temporada": 2024, "casos": 6225, "semana_pico": 15, "semanas_vs_campinas": 0}, {"municipio": "Santa Bárbara d'Oeste", "temporada": 2024, "casos": 6176, "semana_pico": 17, "semanas_vs_campinas": 2}, {"municipio": "Hortolândia", "temporada": 2024, "casos": 4929, "semana_pico": 19, "semanas_vs_campinas": 4}, {"municipio": "Vinhedo", "temporada": 2024, "casos": 4788, "semana_pico": 20, "semanas_vs_campinas": 5}, {"municipio": "Americana", "temporada": 2024, "casos": 4703, "semana_pico": 19, "semanas_vs_campinas": 4}, {"municipio": "Santo Antônio de Posse", "temporada": 2024, "casos": 4321, "semana_pico": 14, "semanas_vs_campinas": -1}, {"municipio": "Paulínia", "temporada": 2024, "casos": 4319, "semana_pico": 15, "semanas_vs_campinas": 0}, {"municipio": "Nova Odessa", "temporada": 2024, "casos": 4151, "semana_pico": 16, "semanas_vs_campinas": 1}, {"municipio": "Monte Mor", "temporada": 2024, "casos": 3010, "semana_pico": 12, "semanas_vs_campinas": -3}, {"municipio": "Pedreira", "temporada": 2024, "casos": 2804, "semana_pico": 15, "semanas_vs_campinas": 0}, {"municipio": "Cosmópolis", "temporada": 2024, "casos": 2296, "semana_pico": 18, "semanas_vs_campinas": 3}, {"municipio": "Artur Nogueira", "temporada": 2024, "casos": 1657, "semana_pico": 16, "semanas_vs_campinas": 1}, {"municipio": "Holambra", "temporada": 2024, "casos": 1439, "semana_pico": 16, "semanas_vs_campinas": 1}, {"municipio": "Engenheiro Coelho", "temporada": 2024, "casos": 700, "semana_pico": 18, "semanas_vs_campinas": 3}, {"municipio": "Morungaba", "temporada": 2024, "casos": 18, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Campinas", "temporada": 2025, "casos": 46355, "semana_pico": 15, "semanas_vs_campinas": 0}, {"municipio": "Indaiatuba", "temporada": 2025, "casos": 17722, "semana_pico": 10, "semanas_vs_campinas": -5}, {"municipio": "Santa Bárbara d'Oeste", "temporada": 2025, "casos": 10117, "semana_pico": 12, "semanas_vs_campinas": -3}, {"municipio": "Americana", "temporada": 2025, "casos": 9277, "semana_pico": 10, "semanas_vs_campinas": -5}, {"municipio": "Jaguariúna", "temporada": 2025, "casos": 7473, "semana_pico": 10, "semanas_vs_campinas": -5}, {"municipio": "Hortolândia", "temporada": 2025, "casos": 7016, "semana_pico": 12, "semanas_vs_campinas": -3}, {"municipio": "Sumaré", "temporada": 2025, "casos": 5778, "semana_pico": 12, "semanas_vs_campinas": -3}, {"municipio": "Vinhedo", "temporada": 2025, "casos": 4215, "semana_pico": 13, "semanas_vs_campinas": -2}, {"municipio": "Paulínia", "temporada": 2025, "casos": 3883, "semana_pico": 11, "semanas_vs_campinas": -4}, {"municipio": "Artur Nogueira", "temporada": 2025, "casos": 2539, "semana_pico": 17, "semanas_vs_campinas": 2}, {"municipio": "Santo Antônio de Posse", "temporada": 2025, "casos": 2030, "semana_pico": 10, "semanas_vs_campinas": -5}, {"municipio": "Valinhos", "temporada": 2025, "casos": 1895, "semana_pico": 12, "semanas_vs_campinas": -3}, {"municipio": "Monte Mor", "temporada": 2025, "casos": 1479, "semana_pico": 13, "semanas_vs_campinas": -2}, {"municipio": "Engenheiro Coelho", "temporada": 2025, "casos": 1387, "semana_pico": 11, "semanas_vs_campinas": -4}, {"municipio": "Cosmópolis", "temporada": 2025, "casos": 1378, "semana_pico": 12, "semanas_vs_campinas": -3}, {"municipio": "Pedreira", "temporada": 2025, "casos": 1291, "semana_pico": 11, "semanas_vs_campinas": -4}, {"municipio": "Nova Odessa", "temporada": 2025, "casos": 966, "semana_pico": 12, "semanas_vs_campinas": -3}, {"municipio": "Holambra", "temporada": 2025, "casos": 798, "semana_pico": 11, "semanas_vs_campinas": -4}, {"municipio": "Itatiba", "temporada": 2025, "casos": 496, "semana_pico": 16, "semanas_vs_campinas": 1}, {"municipio": "Morungaba", "temporada": 2025, "casos": 81, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Campinas", "temporada": 2026, "casos": 7132, "semana_pico": 11, "semanas_vs_campinas": 0}, {"municipio": "Santa Bárbara d'Oeste", "temporada": 2026, "casos": 617, "semana_pico": 40, "semanas_vs_campinas": -24}, {"municipio": "Indaiatuba", "temporada": 2026, "casos": 404, "semana_pico": 1, "semanas_vs_campinas": -10}, {"municipio": "Paulínia", "temporada": 2026, "casos": 380, "semana_pico": 19, "semanas_vs_campinas": 8}, {"municipio": "Hortolândia", "temporada": 2026, "casos": 379, "semana_pico": 37, "semanas_vs_campinas": -27}, {"municipio": "Americana", "temporada": 2026, "casos": 305, "semana_pico": 42, "semanas_vs_campinas": -22}, {"municipio": "Jaguariúna", "temporada": 2026, "casos": 268, "semana_pico": 2, "semanas_vs_campinas": -9}, {"municipio": "Nova Odessa", "temporada": 2026, "casos": 195, "semana_pico": 14, "semanas_vs_campinas": 3}, {"municipio": "Sumaré", "temporada": 2026, "casos": 181, "semana_pico": 8, "semanas_vs_campinas": -3}, {"municipio": "Pedreira", "temporada": 2026, "casos": 129, "semana_pico": 7, "semanas_vs_campinas": -4}, {"municipio": "Monte Mor", "temporada": 2026, "casos": 120, "semana_pico": 14, "semanas_vs_campinas": 3}, {"municipio": "Artur Nogueira", "temporada": 2026, "casos": 117, "semana_pico": 10, "semanas_vs_campinas": -1}, {"municipio": "Itatiba", "temporada": 2026, "casos": 86, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Valinhos", "temporada": 2026, "casos": 78, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Cosmópolis", "temporada": 2026, "casos": 76, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Santo Antônio de Posse", "temporada": 2026, "casos": 63, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Holambra", "temporada": 2026, "casos": 35, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Vinhedo", "temporada": 2026, "casos": 27, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Morungaba", "temporada": 2026, "casos": 20, "semana_pico": null, "semanas_vs_campinas": null}, {"municipio": "Engenheiro Coelho", "temporada": 2026, "casos": 19, "semana_pico": null, "semanas_vs_campinas": null}], "atual": [{"temporada": 2014, "casos_ate_o_corte": 94, "ate_a_semana": 45, "rotulo": "2013/14"}, {"temporada": 2015, "casos_ate_o_corte": 186, "ate_a_semana": 45, "rotulo": "2014/15"}, {"temporada": 2016, "casos_ate_o_corte": 207, "ate_a_semana": 45, "rotulo": "2015/16"}, {"temporada": 2017, "casos_ate_o_corte": 105, "ate_a_semana": 45, "rotulo": "2016/17"}, {"temporada": 2018, "casos_ate_o_corte": 40, "ate_a_semana": 45, "rotulo": "2017/18"}, {"temporada": 2019, "casos_ate_o_corte": 46, "ate_a_semana": 45, "rotulo": "2018/19"}, {"temporada": 2020, "casos_ate_o_corte": 217, "ate_a_semana": 45, "rotulo": "2019/20"}, {"temporada": 2021, "casos_ate_o_corte": 59, "ate_a_semana": 45, "rotulo": "2020/21"}, {"temporada": 2022, "casos_ate_o_corte": 49, "ate_a_semana": 45, "rotulo": "2021/22"}, {"temporada": 2023, "casos_ate_o_corte": 404, "ate_a_semana": 45, "rotulo": "2022/23"}, {"temporada": 2024, "casos_ate_o_corte": 647, "ate_a_semana": 45, "rotulo": "2023/24"}, {"temporada": 2025, "casos_ate_o_corte": 2647, "ate_a_semana": 45, "rotulo": "2024/25"}, {"temporada": 2026, "casos_ate_o_corte": 2350, "ate_a_semana": 45, "rotulo": "2025/26"}, {"temporada": 2027, "casos_ate_o_corte": 1240, "ate_a_semana": 45, "rotulo": "2026/27"}], "semana_atual": 45, "temporada_atual": "2026/27", "temporada_padrao": 2025}</script>
+<script>
+(function () {
+  "use strict";
+  document.documentElement.classList.add("com-js");
+  var D = JSON.parse(document.getElementById("dados").textContent);
+  var calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var SVGNS = "http://www.w3.org/2000/svg";
+
+  // ---------- formatação ----------
+  function num(v, casas) {
+    if (v === null || v === undefined) return "sem dado";
+    return v.toLocaleString("pt-BR", { minimumFractionDigits: casas || 0, maximumFractionDigits: casas || 0 });
+  }
+  function mil(v) { return v >= 1e3 ? num(v / 1e3, v >= 1e4 ? 0 : 1) + " mil" : num(v); }
+  var MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  function data(iso) { var p = iso.split("-"); return +p[2] + " " + MESES[+p[1] - 1] + " " + p[0]; }
+  function el(tag, cls, texto) { var e = document.createElement(tag); if (cls) e.className = cls; if (texto !== undefined) e.textContent = texto; return e; }
+  function sv(tag, atr) { var e = document.createElementNS(SVGNS, tag); for (var k in atr) e.setAttribute(k, atr[k]); return e; }
+  // coluna do calendário: semana 31 a 52 -> 0 a 21, semana 53 -> 22, semana 1 a 30 -> 23 a 52
+  function col(se) { return se >= 31 ? (se === 53 ? 22 : se - 31) : se + 22; }
+
+  // ---------- dica flutuante (mouse, toque e teclado) ----------
+  var dica = document.getElementById("dica");
+  function mostrarDica(alvo, linhas, x, y) {
+    dica.textContent = "";
+    linhas.forEach(function (l, i) { dica.appendChild(el(i === 0 ? "b" : "div", null, l)); });
+    if (x === undefined) { var r = alvo.getBoundingClientRect(); x = r.left + Math.min(r.width / 2, 160); y = r.top; }
+    dica.classList.add("visivel");
+    var w = dica.offsetWidth, h = dica.offsetHeight;
+    var left = Math.min(Math.max(8, x - w / 2), window.innerWidth - w - 8);
+    var top = y - h - 12; if (top < 60) top = y + 22;
+    dica.style.transform = "translate(" + Math.round(left) + "px," + Math.round(top) + "px)";
+  }
+  function esconderDica() { dica.classList.remove("visivel"); }
+  function ligarDica(alvo, linhas) {
+    var f = typeof linhas === "function" ? linhas : function () { return linhas; };
+    alvo.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") mostrarDica(alvo, f(), e.clientX, e.clientY); });
+    alvo.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") mostrarDica(alvo, f(), e.clientX, e.clientY); });
+    alvo.addEventListener("pointerleave", esconderDica);
+    alvo.addEventListener("focus", function () { if (alvo.matches(":focus-visible")) mostrarDica(alvo, f()); });
+    alvo.addEventListener("blur", esconderDica);
+  }
+  window.addEventListener("scroll", esconderDica, { passive: true });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") esconderDica(); });
+
+  function crescer(barras, eixo) {
+    if (calmo) return;
+    barras.forEach(function (b) { b.dataset.final = b.style.transform; b.style.transform = eixo === "y" ? "scaleY(0)" : "scaleX(0)"; });
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      barras.forEach(function (b, i) { b.style.transitionDelay = Math.min(i * 14, 360) + "ms"; b.style.transform = b.dataset.final; });
+      setTimeout(function () { barras.forEach(function (b) { b.style.transitionDelay = ""; }); }, 900);
+    }); });
+  }
+  function alternar(grupo, aoMudar) {
+    var botoes = grupo.querySelectorAll(".chip");
+    botoes.forEach(function (b) {
+      b.addEventListener("click", function () {
+        botoes.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        aoMudar(b.dataset.medida);
+      });
+    });
+  }
+  function legenda(alvo, partes) {
+    alvo.textContent = "";
+    partes.forEach(function (p) {
+      var s = el("span"); var i = el("i", p.classe || "");
+      if (p.cor) i.style.background = p.cor;
+      s.appendChild(i); s.appendChild(document.createTextNode(p.texto)); alvo.appendChild(s);
+    });
+  }
+
+  // ---------- barras horizontais (mudam de tamanho ao trocar a medida) ----------
+  function desenharBarras(lista, itens, max, media, chave) {
+    var primeira = lista.dataset.chave === undefined;
+    var antes = {};
+    if (!primeira) lista.querySelectorAll(".barra").forEach(function (b) { antes[b.dataset.nome] = b.querySelector(".barra-cheia").style.transform; });
+    lista.dataset.chave = chave;
+    lista.textContent = "";
+    var cheias = [], mudar = [];
+    itens.forEach(function (it) {
+      var li = el("li");
+      var linha = el("div", "barra"); linha.tabIndex = 0; linha.dataset.nome = it.nome;
+      linha.appendChild(el("span", "barra-nome", it.nome));
+      var trilho = el("span", "barra-trilho");
+      var cheia = el("span", "barra-cheia" + (it.abaixo ? " abaixo" : "") + (it.marcada ? " marcada" : ""));
+      var final = "scaleX(" + Math.max(it.valor / max, 0.004) + ")";
+      cheia.style.transform = final;
+      if (!primeira && antes[it.nome] && !calmo) { cheia.style.transform = antes[it.nome]; mudar.push([cheia, final]); }
+      trilho.appendChild(cheia);
+      if (media !== null) { var m = el("span", "barra-media"); m.style.left = (100 * media / max) + "%"; trilho.appendChild(m); }
+      linha.appendChild(trilho);
+      linha.appendChild(el("span", "barra-valor", it.rotulo));
+      linha.appendChild(el("span", "so-leitor", ". " + it.dica.slice(1).join(". ")));
+      ligarDica(linha, it.dica);
+      li.appendChild(linha); lista.appendChild(li); cheias.push(cheia);
+    });
+    if (primeira) crescer(cheias, "x");
+    else if (mudar.length) requestAnimationFrame(function () { requestAnimationFrame(function () { mudar.forEach(function (p) { p[0].style.transform = p[1]; }); }); });
+  }
+
+  // ---------- colunas verticais ----------
+  function desenharColunas(lista, eixo, itens, max) {
+    var primeira = lista.childElementCount === 0;
+    var antigas = lista.querySelectorAll(".coluna-cheia");
+    if (!primeira && antigas.length === itens.length) {
+      itens.forEach(function (it, i) {
+        antigas[i].style.transform = "scaleY(" + Math.max(it.valor / max, 0.004) + ")";
+        antigas[i].className = "coluna-cheia" + (it.fora ? " fora" : "");
+        antigas[i].style.background = it.cor || "";
+        var c = antigas[i].parentNode; c._linhas = it.dica;
+        c.querySelector(".so-leitor").textContent = it.dica.join(". ");
+      });
+      return;
+    }
+    lista.textContent = ""; eixo.textContent = "";
+    var cheias = [];
+    itens.forEach(function (it) {
+      var c = el("li", "coluna"); c.tabIndex = 0; c._linhas = it.dica;
+      var cheia = el("span", "coluna-cheia" + (it.fora ? " fora" : ""));
+      if (it.cor) cheia.style.background = it.cor;
+      cheia.style.transform = "scaleY(" + Math.max(it.valor / max, 0.004) + ")";
+      c.appendChild(cheia);
+      c.appendChild(el("span", "so-leitor", it.dica.join(". ")));
+      ligarDica(c, function () { return c._linhas; });
+      lista.appendChild(c); cheias.push(cheia);
+      eixo.appendChild(el("li", null, it.eixo || ""));
+    });
+    crescer(cheias, "y");
+  }
+
+  // ---------- tabelas ordenáveis ----------
+  function tabelaOrdenavel(tabela, estado, redesenhar) {
+    tabela.querySelectorAll("th[data-campo]").forEach(function (th) {
+      th.querySelector("button").addEventListener("click", function () {
+        var campo = th.dataset.campo;
+        if (estado.campo === campo) estado.asc = !estado.asc;
+        else { estado.campo = campo; estado.asc = th.dataset.tipo === "texto"; }
+        redesenhar();
+      });
+    });
+  }
+  function marcarOrdem(tabela, estado) {
+    tabela.querySelectorAll("th[data-campo]").forEach(function (th) {
+      var ativo = th.dataset.campo === estado.campo;
+      if (ativo) th.setAttribute("aria-sort", estado.asc ? "ascending" : "descending"); else th.removeAttribute("aria-sort");
+      th.querySelector(".seta").textContent = ativo ? (estado.asc ? "▲" : "▼") : "";
+    });
+  }
+  function ordenar(lista, estado) {
+    var c = estado.campo, s = estado.asc ? 1 : -1;
+    return lista.slice().sort(function (a, b) {
+      var x = a[c], y = b[c];
+      if (x === null) return 1; if (y === null) return -1;
+      return (typeof x === "string" ? x.localeCompare(y, "pt-BR") : x - y) * s;
+    });
+  }
+  function celula(tr, texto, classe) { tr.appendChild(el("td", classe, texto)); }
+
+  var TEMP = D.temporadas;
+  var porTemp = {}; TEMP.forEach(function (t) { porTemp[t.ano] = t; });
+
+  // ---------- 0. calendário da dengue ----------
+  // rampa sequencial de um tom só: papel -> cobalto -> azul-noite
+  var RAMPA = [[225, 229, 222], [151, 166, 236], [43, 69, 216], [16, 24, 92]];
+  function cor(t) {
+    if (t <= 0) return "rgb(225,229,222)";
+    t = Math.min(t, 1) * (RAMPA.length - 1);
+    var i = Math.min(Math.floor(t), RAMPA.length - 2), f = t - i, a = RAMPA[i], b = RAMPA[i + 1];
+    return "rgb(" + [0, 1, 2].map(function (k) { return Math.round(a[k] + (b[k] - a[k]) * f); }).join(",") + ")";
+  }
+  var cal = document.getElementById("cal");
+  var maxGeral = 0;
+  D.semanas.forEach(function (s) { s.semanas.forEach(function (w) { if (w[2] > maxGeral) maxGeral = w[2]; }); });
+  var linhasCal = [];
+  (function montarCalendario() {
+    // meses no topo, pela temporada completa mais recente com 53 semanas ou não
+    var ref = D.semanas[D.semanas.length - 2].semanas;
+    var meses = el("div", "cal-meses"); meses.setAttribute("aria-hidden", "true"); meses.appendChild(el("span"));
+    var mg = el("div"), ultimo = -1;
+    ref.forEach(function (w) {
+      var d = new Date(w[1] + "T12:00:00"); d.setDate(d.getDate() + 3);
+      var m = d.getMonth();
+      if (m !== ultimo) { var s = el("span", null, MESES[m]); s.style.gridColumn = (col(w[0]) + 1) + " / span 3"; mg.appendChild(s); ultimo = m; }
+    });
+    meses.appendChild(mg);
+    var grade = el("div", "cal-grade");
+    D.semanas.forEach(function (s) {
+      var info = porTemp[s.temporada];
+      var linha = el("div", "cal-linha" + (info ? "" : " atual")); linha.tabIndex = 0;
+      var total = 0, pico = 0, picoW = null, celulas = [];
+      var rot = el("span", "cal-rot" + (info && info.tipo === "epidemia" ? " epid" : ""), s.rotulo);
+      var cel = el("div", "cal-celulas");
+      var porCol = {};
+      s.semanas.forEach(function (w) { porCol[col(w[0])] = w; total += w[2]; if (w[2] > pico) { pico = w[2]; picoW = w; } });
+      for (var c = 0; c < 53; c++) { var i = el("i", porCol[c] ? "" : "vazia"); cel.appendChild(i); celulas.push(i); }
+      linha.appendChild(rot); linha.appendChild(cel);
+      var resumo = [s.rotulo + (info ? "" : " (em andamento, preliminar)"),
+        num(total) + " casos" + (info ? (info.tipo === "epidemia" ? ", epidemia" : "") : " até agora"),
+        "maior semana: " + num(pico) + " casos, semana " + picoW[0] + " (" + data(picoW[1]) + ")"];
+      linha.setAttribute("aria-label", resumo.join(". "));
+      var mirada = null;
+      function apontar(e) {
+        var r = cel.getBoundingClientRect();
+        var c = Math.floor((e.clientX - r.left) / (r.width / 53));
+        if (mirada) mirada.classList.remove("mira");
+        var w = porCol[c];
+        if (c < 0 || c > 52 || !w) { esconderDica(); return; }
+        mirada = celulas[c]; mirada.classList.add("mira");
+        mostrarDica(cel, [s.rotulo + " · semana " + w[0], "começa em " + data(w[1]), num(w[2]) + " casos em Campinas"], e.clientX, r.top);
+      }
+      function soltar() { if (mirada) mirada.classList.remove("mira"); mirada = null; esconderDica(); }
+      cel.addEventListener("pointermove", apontar);
+      cel.addEventListener("pointerdown", apontar);
+      cel.addEventListener("pointerleave", soltar);
+      linha.addEventListener("focus", function () { if (linha.matches(":focus-visible")) mostrarDica(linha, resumo); });
+      linha.addEventListener("blur", esconderDica);
+      linhasCal.push({ s: s, porCol: porCol, celulas: celulas, pico: pico });
+      grade.appendChild(linha);
+    });
+    var marcas = el("div", "cal-marcas"); marcas.setAttribute("aria-hidden", "true"); marcas.appendChild(el("span"));
+    var mk = el("div");
+    var janela = el("span", null, "sinal: semanas 1 a 8"); janela.style.gridColumn = (col(1) + 1) + " / span 8";
+    var pk = el("span", "pico", "pico típico"); pk.style.gridColumn = (col(D.pico_tipico) + 1) + " / span 8";
+    mk.appendChild(janela); mk.appendChild(pk); marcas.appendChild(mk);
+    cal.appendChild(meses); cal.appendChild(grade); cal.appendChild(marcas);
+  })();
+  var escala = document.getElementById("cal-escala");
+  function pintarCalendario(modo) {
+    linhasCal.forEach(function (l) {
+      l.celulas.forEach(function (i, c) {
+        var w = l.porCol[c]; if (!w) return;
+        var t = modo === "pico" ? w[2] / (l.pico || 1) : Math.log(1 + w[2]) / Math.log(1 + maxGeral);
+        i.style.background = cor(t);
+      });
+    });
+    escala.textContent = "";
+    var faixa = el("span", "escala-barra");
+    faixa.style.background = "linear-gradient(90deg," + [0, 0.33, 0.66, 1].map(cor).join(",") + ")";
+    escala.appendChild(el("span", null, modo === "pico" ? "0" : "0"));
+    escala.appendChild(faixa);
+    escala.appendChild(el("span", null, modo === "pico" ? "pico da temporada" : num(maxGeral) + " casos (escala log)"));
+  }
+  pintarCalendario("casos");
+  alternar(document.getElementById("escala-cal"), pintarCalendario);
+
+  // ---------- 1. perfil sazonal ----------
+  var perfil = D.perfil.slice().sort(function (a, b) { return col(a.semana) - col(b.semana); });
+  var NOMES_GRUPO = { pct_medio: "todas as temporadas", pct_medio_epidemias: "as epidemias", pct_medio_menores: "as temporadas menores" };
+  function desenharPerfil(campo) {
+    var max = Math.max.apply(null, perfil.map(function (p) { return p[campo] || 0; }));
+    var itens = perfil.map(function (p) {
+      var marco = p.semana >= 9 && p.semana <= 22;
+      return {
+        valor: p[campo] || 0, fora: !marco,
+        eixo: { 31: "ago", 49: "dez", 9: "mar", 22: "jun" }[p.semana] || "",
+        dica: ["Semana " + p.semana + " (começa perto de " + D.datas[p.semana] + ")",
+          num(p[campo], 2) + "% dos casos da temporada, em média",
+          p.temporadas_com_pico ? "foi o pico em " + p.temporadas_com_pico + " temporada" + (p.temporadas_com_pico > 1 ? "s" : "") : "nunca foi a semana do pico"]
+      };
+    });
+    document.getElementById("perfil-titulo").textContent = "Parte média dos casos da temporada em cada semana, em " + NOMES_GRUPO[campo];
+    desenharColunas(document.getElementById("graf-perfil"), document.getElementById("eixo-perfil"), itens, max);
+  }
+  legenda(document.getElementById("perfil-legenda"), [
+    { cor: "var(--cobalto)", texto: "semanas 9 a 22 (março a maio)" }, { cor: "var(--abaixo)", texto: "resto do ano" }]);
+  alternar(document.getElementById("grupo-perfil"), desenharPerfil);
+  desenharPerfil("pct_medio");
+
+  // ---------- 2. temporadas ----------
+  var MED_TEMP = {
+    casos: { titulo: "Casos prováveis por temporada", fmt: function (v) { return mil(v); } },
+    casos_semana_pico: { titulo: "Casos na semana de maior número", fmt: function (v) { return num(v); } },
+    pct_se9_22: { titulo: "Parte dos casos entre março e maio (semanas 9 a 22)", fmt: function (v) { return num(v, 1) + "%"; } }
+  };
+  function desenharTemp(campo) {
+    var m = MED_TEMP[campo];
+    var max = campo === "pct_se9_22" ? 100 : Math.max.apply(null, TEMP.map(function (t) { return t[campo]; }));
+    document.getElementById("temp-titulo").textContent = m.titulo;
+    desenharBarras(document.getElementById("graf-temp"), TEMP.map(function (t) {
+      return { nome: t.rotulo, valor: t[campo], rotulo: m.fmt(t[campo]), abaixo: t.tipo !== "epidemia",
+        dica: [t.rotulo + (t.tipo === "epidemia" ? " · epidemia" : ""), num(t.casos) + " casos",
+          "pico na semana " + t.semana_pico + " (" + data(t.inicio_semana_pico) + "), com " + num(t.casos_semana_pico),
+          num(t.pct_se9_22, 1) + "% entre março e maio"] };
+    }), max, null, campo);
+  }
+  legenda(document.getElementById("temp-legenda"), [
+    { cor: "var(--cobalto)", texto: "epidemia (20 mil casos ou mais)" }, { cor: "var(--abaixo)", texto: "temporada menor" }]);
+  alternar(document.getElementById("medida-temp"), desenharTemp);
+  desenharTemp("casos");
+
+  var tabTemp = document.getElementById("tab-temp"), ordTemp = { campo: "temporada", asc: true };
+  function desenharTabTemp() {
+    var corpo = tabTemp.tBodies[0]; corpo.textContent = "";
+    ordenar(TEMP, ordTemp).forEach(function (t) {
+      var tr = el("tr");
+      celula(tr, t.rotulo + (t.tipo === "epidemia" ? " (epidemia)" : ""), "nome"); celula(tr, num(t.casos), "num");
+      celula(tr, num(t.casos_semana_pico), "num"); celula(tr, String(t.semana_pico), "num");
+      celula(tr, num(t.pct_se9_22, 1) + "%", "num"); celula(tr, num(t.obitos_por_dengue), "num");
+      corpo.appendChild(tr);
+    });
+    marcarOrdem(tabTemp, ordTemp);
+  }
+  TEMP.forEach(function (t) { t.temporada = t.rotulo; });
+  tabelaOrdenavel(tabTemp, ordTemp, desenharTabTemp);
+  desenharTabTemp();
+
+  // ---------- 3. antecedência ----------
+  var PREV = D.previsao;
+  function desenharPrev(medida) {
+    var erro = medida === "erro";
+    var base = PREV[0].erro_mediano_sem_dado;
+    var max = erro ? Math.max.apply(null, PREV.map(function (p) { return p.erro_mediano_fator; })) * 1.05 : 100;
+    document.getElementById("prev-titulo").innerHTML = "";
+    var t = document.getElementById("prev-titulo");
+    t.appendChild(document.createTextNode(erro ? "Erro típico da previsão do tamanho da temporada (vezes)" : "Temporadas em que a previsão ficou dentro do dobro do real"));
+    t.appendChild(el("span", null, erro ? "Menor é melhor. O traço marca o erro de chutar a média das outras temporadas." : "Maior é melhor."));
+    desenharBarras(document.getElementById("graf-prev"), PREV.map(function (p) {
+      var v = erro ? p.erro_mediano_fator : p.pct_dentro_de_2x;
+      return { nome: p.corte === "ago a dez" ? "Agosto a dezembro" : "Janeiro até a semana " + p.semana_corte, valor: v,
+        rotulo: erro ? num(v, 1) + "×" : num(v, 0) + "%", abaixo: p.erro_mediano_fator > base, marcada: p.semana_corte === 8,
+        dica: [p.corte === "ago a dez" ? "Casos de agosto a dezembro" : "Casos de janeiro até a semana " + p.semana_corte,
+          "erro típico: " + num(p.erro_mediano_fator, 1) + " vezes", "dentro do dobro em " + num(p.pct_dentro_de_2x, 0) + "% das temporadas",
+          "correlação (em log): " + num(p.correlacao_log, 2),
+          p.semanas_antes_do_pico === null ? "antes de janeiro" : "cerca de " + p.semanas_antes_do_pico + " semanas antes do pico típico"] };
+    }), max, erro ? base : null, medida);
+    legenda(document.getElementById("prev-legenda"), (erro ? [
+      { cor: "var(--cobalto)", texto: "melhor que chutar a média" }, { cor: "var(--abaixo)", texto: "pior que chutar a média" },
+      { classe: "tracejado", texto: "chutar a média: " + num(base, 1) + "×" }] : [
+      { cor: "var(--cobalto)", texto: "melhor que chutar a média" }, { cor: "var(--abaixo)", texto: "pior que chutar a média" }])
+      .concat([{ cor: "var(--marca-texto)", texto: "fim de fevereiro (semana 8)" }]));
+  }
+  alternar(document.getElementById("medida-prev"), desenharPrev);
+  desenharPrev("erro");
+
+  // dispersão em escala log: casos até o corte x total da temporada
+  var selCorte = document.getElementById("sel-corte");
+  PREV.forEach(function (p) {
+    var o = el("option", null, p.corte === "ago a dez" ? "Agosto a dezembro" : "Janeiro até a semana " + p.semana_corte);
+    o.value = p.semana_corte; selCorte.appendChild(o);
+  });
+  selCorte.value = "8";
+  function desenharDisp() {
+    var k = selCorte.value, aj = D.ajustes[k], p = PREV.filter(function (x) { return String(x.semana_corte) === k; })[0];
+    var W = 640, H = 360, m = { e: 58, d: 16, t: 14, b: 44 };
+    var pts = TEMP.map(function (t) { return { t: t, x: aj.casos[t.ano] + 1, y: t.casos }; });
+    var lx = function (v) { return Math.log10(v); };
+    var x0 = Math.floor(lx(Math.min.apply(null, pts.map(function (q) { return q.x; })))), x1 = Math.ceil(lx(Math.max.apply(null, pts.map(function (q) { return q.x; }))));
+    var y0 = 2, y1 = Math.ceil(lx(Math.max.apply(null, pts.map(function (q) { return q.y; }))));
+    var X = function (v) { return m.e + (lx(v) - x0) / (x1 - x0) * (W - m.e - m.d); };
+    var Y = function (v) { return H - m.b - (lx(v) - y0) / (y1 - y0) * (H - m.t - m.b); };
+    var svg = sv("svg", { viewBox: "0 0 " + W + " " + H, class: "svg-graf", role: "img",
+      "aria-label": "Dispersão em escala logarítmica dos casos até o corte contra o total de cada temporada. Correlação " + num(p.correlacao_log, 2) + "." });
+    var g = sv("g", { class: "grade" });
+    for (var e = x0; e <= x1; e++) {
+      g.appendChild(sv("line", { x1: X(Math.pow(10, e)), x2: X(Math.pow(10, e)), y1: m.t, y2: H - m.b }));
+      var tx = sv("text", { x: X(Math.pow(10, e)), y: H - m.b + 18, "text-anchor": "middle", class: "eixo-txt" }); tx.textContent = mil(Math.pow(10, e)); svg.appendChild(tx);
+    }
+    for (var f = y0; f <= y1; f++) {
+      g.appendChild(sv("line", { x1: m.e, x2: W - m.d, y1: Y(Math.pow(10, f)), y2: Y(Math.pow(10, f)) }));
+      var ty = sv("text", { x: m.e - 8, y: Y(Math.pow(10, f)) + 4, "text-anchor": "end", class: "eixo-txt" }); ty.textContent = mil(Math.pow(10, f)); svg.appendChild(ty);
+    }
+    svg.insertBefore(g, svg.firstChild);
+    var tx2 = sv("text", { x: W - m.d, y: H - 6, "text-anchor": "end", class: "eixo-txt" }); tx2.textContent = "casos até o corte (escala log) →"; svg.appendChild(tx2);
+    var ty2 = sv("text", { x: 0, y: 10, class: "eixo-txt" }); ty2.textContent = "total da temporada ↑"; svg.appendChild(ty2);
+    // reta ajustada em log natural: ln(total) = a * ln(casos + 1) + b
+    var xa = Math.pow(10, x0), xb = Math.pow(10, x1);
+    var fy = function (v) { return Math.exp(aj.a * Math.log(v) + aj.b); };
+    svg.appendChild(sv("path", { class: "linha-tendencia", d: "M" + X(xa) + "," + Y(Math.max(fy(xa), 100)) + " L" + X(xb) + "," + Y(Math.min(fy(xb), Math.pow(10, y1))) }));
+    pts.forEach(function (q) {
+      var epid = q.t.tipo === "epidemia";
+      var c = sv("circle", { cx: X(q.x), cy: Y(q.y), r: 6, class: "ponto", fill: epid ? "var(--cobalto)" : "var(--abaixo)", stroke: "var(--folha)", "stroke-width": 2, tabindex: 0,
+        "aria-label": q.t.rotulo + ": " + num(q.x - 1) + " casos até o corte, " + num(q.y) + " na temporada" });
+      ligarDica(c, [q.t.rotulo + (epid ? " · epidemia" : ""), num(q.x - 1) + " casos até o corte", num(q.y) + " casos na temporada inteira"]);
+      svg.appendChild(c);
+      if (epid || q.t.ano === 2026) {
+        var r = sv("text", { x: X(q.x) + 9, y: Y(q.y) + 4, class: "rot-ponto" }); r.textContent = q.t.rotulo; svg.appendChild(r);
+      }
+    });
+    var alvo = document.getElementById("graf-disp"); alvo.textContent = ""; alvo.appendChild(svg);
+    var tit = document.getElementById("disp-titulo"); tit.textContent = "";
+    tit.appendChild(document.createTextNode(selCorte.options[selCorte.selectedIndex].text + " contra o total da temporada"));
+    tit.appendChild(el("span", null, "Correlação (em log) " + num(p.correlacao_log, 2) + ". Erro típico testado: " + num(p.erro_mediano_fator, 1) + " vezes."));
+  }
+  legenda(document.getElementById("disp-legenda"), [
+    { cor: "var(--cobalto)", texto: "epidemia" }, { cor: "var(--abaixo)", texto: "temporada menor" }, { classe: "tracejado", texto: "reta ajustada" }]);
+  selCorte.addEventListener("change", desenharDisp);
+  desenharDisp();
+
+  // ---------- 4. vizinhos ----------
+  var selTemp = document.getElementById("sel-temp");
+  TEMP.slice().reverse().forEach(function (t) { var o = el("option", null, t.rotulo + (t.tipo === "epidemia" ? " (epidemia)" : "")); o.value = t.ano; selTemp.appendChild(o); });
+  selTemp.value = String(D.temporada_padrao);
+  var tabMun = document.getElementById("tab-mun"), ordMun = { campo: "casos", asc: false };
+  function desenharViz() {
+    var ano = +selTemp.value, s = D.semanas.filter(function (x) { return x.temporada === ano; })[0];
+    var pk = D.picos.filter(function (x) { return x.temporada === ano; })[0], t = porTemp[ano];
+    var W = 640, H = 300, m = { e: 40, d: 16, t: 26, b: 36 };
+    var X = function (c) { return m.e + c / 52 * (W - m.e - m.d); };
+    var Y = function (v) { return H - m.b - v * (H - m.t - m.b); };
+    var svg = sv("svg", { viewBox: "0 0 " + W + " " + H, class: "svg-graf", role: "img",
+      "aria-label": "Curvas semanais de Campinas e do resto da região em " + t.rotulo + ", cada uma dividida pelo próprio pico." });
+    var g = sv("g", { class: "grade" });
+    [0, 0.5, 1].forEach(function (v) {
+      g.appendChild(sv("line", { x1: m.e, x2: W - m.d, y1: Y(v), y2: Y(v) }));
+      var ty = sv("text", { x: m.e - 6, y: Y(v) + 4, "text-anchor": "end", class: "eixo-txt" }); ty.textContent = v === 1 ? "pico" : num(v * 100) + "%"; svg.appendChild(ty);
+    });
+    svg.appendChild(g);
+    [[31, "ago"], [49, "dez"], [9, "mar"], [22, "jun"]].forEach(function (p) {
+      var tx = sv("text", { x: X(col(p[0])), y: H - 12, "text-anchor": "middle", class: "eixo-txt" }); tx.textContent = p[1]; svg.appendChild(tx);
+    });
+    var series = [{ i: 2, cor: "var(--tinta)", nome: "Campinas", pico: pk.pico_campinas }, { i: 3, cor: "var(--cobalto)", nome: "Resto da região", pico: pk.pico_rmc }];
+    series.forEach(function (sr) {
+      var max = Math.max.apply(null, s.semanas.map(function (w) { return w[sr.i]; })) || 1;
+      var d = s.semanas.map(function (w, j) { return (j ? "L" : "M") + X(col(w[0])).toFixed(1) + "," + Y(w[sr.i] / max).toFixed(1); }).join(" ");
+      var path = sv("path", { d: d, class: "serie", stroke: sr.cor });
+      if (!calmo) { path.style.strokeDasharray = 2000; path.style.strokeDashoffset = 2000; path.style.transition = "stroke-dashoffset 900ms cubic-bezier(0.16,1,0.3,1)"; requestAnimationFrame(function () { requestAnimationFrame(function () { path.style.strokeDashoffset = 0; }); }); }
+      svg.appendChild(path);
+      var cx = X(col(sr.pico));
+      svg.appendChild(sv("line", { x1: cx, x2: cx, y1: Y(1) - 4, y2: Y(0), stroke: sr.cor, "stroke-width": 1, "stroke-dasharray": "2 3" }));
+      var r = sv("text", { x: cx + (sr.i === 2 ? 4 : -4), y: sr.i === 2 ? m.t - 12 : m.t - 2, "text-anchor": sr.i === 2 ? "start" : "end", class: "rot-ponto" });
+      r.textContent = sr.nome + " · semana " + sr.pico; svg.appendChild(r);
+    });
+    var alvo = document.getElementById("graf-viz"); alvo.textContent = ""; alvo.appendChild(svg);
+    var dif = pk.rmc_menos_campinas;
+    var tit = document.getElementById("viz-titulo"); tit.textContent = "";
+    tit.appendChild(document.createTextNode(t.rotulo + ": " + (dif < 0 ? "a região fez o pico " + (-dif) + " semana" + (dif < -1 ? "s" : "") + " antes de Campinas" : dif > 0 ? "a região fez o pico " + dif + " semana" + (dif > 1 ? "s" : "") + " depois de Campinas" : "a região e Campinas fizeram o pico na mesma semana")));
+    tit.appendChild(el("span", null, "Campinas: " + num(pk.casos_campinas) + " casos. Outros 19 municípios: " + num(pk.casos_rmc) + "."));
+    desenharTabMun();
+  }
+  function desenharTabMun() {
+    var ano = +selTemp.value, corpo = tabMun.tBodies[0]; corpo.textContent = "";
+    ordenar(D.municipios.filter(function (x) { return x.temporada === ano; }), ordMun).forEach(function (x) {
+      var tr = el("tr");
+      celula(tr, x.municipio, "nome"); celula(tr, num(x.casos), "num");
+      celula(tr, x.semana_pico === null ? "sem pico" : String(x.semana_pico), "num");
+      celula(tr, x.semanas_vs_campinas === null ? "" : (x.semanas_vs_campinas > 0 ? "+" : "") + x.semanas_vs_campinas, "num");
+      corpo.appendChild(tr);
+    });
+    marcarOrdem(tabMun, ordMun);
+  }
+  legenda(document.getElementById("viz-legenda"), [{ cor: "var(--tinta)", texto: "Campinas" }, { cor: "var(--cobalto)", texto: "outros 19 municípios da região, somados" }]);
+  tabelaOrdenavel(tabMun, ordMun, desenharTabMun);
+  selTemp.addEventListener("change", desenharViz);
+  desenharViz();
+
+  // ---------- 5. temporada atual ----------
+  var ATUAL = D.atual, maxA = Math.max.apply(null, ATUAL.map(function (a) { return a.casos_ate_o_corte; }));
+  document.getElementById("atual-titulo").innerHTML = "";
+  var at = document.getElementById("atual-titulo");
+  at.appendChild(document.createTextNode("Casos de agosto até a semana " + D.semana_atual + ", em cada temporada"));
+  at.appendChild(el("span", null, "Toque numa coluna para ver como a temporada terminou."));
+  desenharColunas(document.getElementById("graf-atual"), document.getElementById("eixo-atual"), ATUAL.map(function (a) {
+    var t = porTemp[a.temporada], agora = !t;
+    return { valor: a.casos_ate_o_corte, fora: t && t.tipo !== "epidemia", cor: agora ? "var(--marca-texto)" : "",
+      eixo: a.rotulo.slice(2),
+      dica: [a.rotulo + (agora ? " (em andamento)" : ""), num(a.casos_ate_o_corte) + " casos até a semana " + a.ate_a_semana,
+        agora ? "dado preliminar" : "fechou com " + num(t.casos) + " casos" + (t.tipo === "epidemia" ? ", epidemia" : "")] };
+  }), maxA);
+  legenda(document.getElementById("atual-legenda"), [
+    { cor: "var(--cobalto)", texto: "virou epidemia" }, { cor: "var(--abaixo)", texto: "não virou" }, { cor: "var(--marca-texto)", texto: D.temporada_atual + ", em andamento" }]);
+})();
+</script>
+</body>
+</html>

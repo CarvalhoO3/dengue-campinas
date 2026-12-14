@@ -331,7 +331,7 @@ img.reserva + img.reserva { margin-top: 1rem; }
   <section class="topo" aria-labelledby="titulo">
     <p class="sobrelinha">Caderno de investigação: dá para ver a epidemia chegando? Notificações do SINAN, temporadas $periodo</p>
     <h1 id="titulo">Quando a dengue sobe em Campinas, e quanto antes dá para ver</h1>
-    <p class="lide">Analisei $casos casos prováveis de dengue em $temporadas temporadas. O pico vem em abril, e os casos de janeiro e fevereiro já dão o tamanho da temporada com <span class="grifo">cerca de $semanas_antes_se8 semanas de antecedência</span>. O fim do ano anterior quase não diz nada.</p>
+    <p class="lide">Analisei $casos casos prováveis de dengue em $temporadas temporadas. O pico vem em abril. Com os casos de janeiro e fevereiro, uma conta simples estima o tamanho da temporada <span class="grifo">cerca de $semanas_antes_se8 semanas antes</span>, com erro típico de $erro_se8 vezes, e reconheceu $epid_detectadas_se8 das $n_epidemias epidemias. O fim do ano anterior quase não diz nada.</p>
 
     <div class="calendario" role="group" aria-labelledby="cal-titulo">
       <h2 id="cal-titulo">O calendário da dengue em Campinas</h2>
@@ -430,7 +430,7 @@ img.reserva + img.reserva { margin-top: 1rem; }
       <h2 id="s3">Quanto antes dá para ver o surto chegando?</h2>
       <p class="resposta">No fim de fevereiro. Com os casos das semanas 1 a 8, uma regressão simples erra tipicamente <strong>$erro_se8 vezes</strong> para mais ou para menos, cerca de $semanas_antes_se8 semanas antes do pico típico. Com os casos de agosto a dezembro, erra $erro_agodez vezes, pior do que não olhar nada ($erro_sem_dado vezes).</p>
       <p class="apoio">Cada temporada foi prevista por um modelo ajustado sem ela. O intervalo de 95% do erro, por bootstrap, vai de $erro_se8_ic_inf a $erro_se8_ic_sup vezes. Contra chutar a média, o modelo ganhou em $melhor_que_media_se8 de $temporadas temporadas (teste exato pareado, p = $p_se8_uni unilateral e $p_se8_bi bilateral).</p>
-      <p class="apoio">Como alarme de epidemia (20 mil casos ou mais), acertou $acerto_epid_se8 de $temporadas temporadas (intervalo exato: $acerto_epid_ic_inf% a $acerto_epid_ic_sup%) e deixou passar $epid_perdidas.</p>
+      <p class="apoio">Como alarme de epidemia (20 mil casos ou mais), reconheceu $epid_detectadas_se8 das $n_epidemias epidemias e deixou passar $epid_perdidas. No total acertou $acerto_epid_se8 de $temporadas temporadas (intervalo exato: $acerto_epid_ic_inf% a $acerto_epid_ic_sup%); a regra que nunca aponta epidemia acertaria $acerto_nunca_epidemia de $temporadas.</p>
     </div>
     <div class="painel">
       <div class="bloco">
@@ -518,7 +518,7 @@ img.reserva + img.reserva { margin-top: 1rem; }
     <div class="secao-cabeca">
       <span class="num">Recomendação</span>
       <h2 id="s6">O que fazer com isso</h2>
-      <p class="resposta">Usar <strong>fevereiro como mês de decisão</strong>. A ação contra criadouros vale mais em janeiro e fevereiro, quando ainda dá tempo de mudar a curva; no fim de fevereiro, a conta com as semanas 1 a 8 diz se vem epidemia.</p>
+      <p class="resposta">Usar <strong>fevereiro como mês de decisão</strong>. A ação contra criadouros vale mais em janeiro e fevereiro, quando ainda dá tempo de mudar a curva; no fim de fevereiro, a conta com as semanas 1 a 8 dá uma estimativa do tamanho da temporada, que nas temporadas testadas reconheceu $epid_detectadas_se8 das $n_epidemias epidemias.</p>
     </div>
     <div>
       <ol class="linha-tempo">
@@ -545,12 +545,12 @@ img.reserva + img.reserva { margin-top: 1rem; }
     <div>
       <dl class="feito">
         <div><dt>Fonte</dt><dd>Notificações de dengue do SINAN, publicadas pelo Ministério da Saúde no <a href="https://dadosabertos.saude.gov.br/dataset/arboviroses-dengue">Portal de Dados Abertos da Saúde</a>, um arquivo por ano.</dd></div>
-        <div><dt>Licença</dt><dd>Creative Commons Atribuição (CC BY), conforme a <a href="https://dadosabertos.saude.gov.br/dataset/arboviroses-dengue">página do conjunto</a>. Por ser dado federal aberto, vale também o <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm">Decreto 8.777/2016</a>, que libera o reuso citando a fonte. O aviso CC BY-ND 3.0 do rodapé do portal vale para os textos e as páginas do site; os dados têm licença própria (CC BY). Este projeto usa só os dados e publica apenas números agregados.</dd></div>
+        <div><dt>Licença</dt><dd>O reuso se apoia no <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm">Decreto 8.777/2016</a>, que trata dos dados abertos do governo federal e prevê o reuso citando a fonte. A <a href="https://dadosabertos.saude.gov.br/dataset/arboviroses-dengue">página do conjunto</a> não informa uma licença própria (consulta de 14/12/2026); o rodapé do portal diz: "Todo o conteúdo deste site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0". Este projeto publica apenas números agregados e cita a fonte.</dd></div>
         <div><dt>Período</dt><dd>Temporadas de agosto a julho, de $periodo, mais a $temporada_atual até a semana $semana_atual de 2026. Contados pelo município onde a pessoa mora e pela semana dos primeiros sintomas.</dd></div>
         <div><dt>Caso provável</dt><dd>Toda notificação, menos as descartadas, como faz o Ministério da Saúde. Nenhum dado pessoal foi guardado: só município, semana, classificação, internação e evolução.</dd></div>
         <div><dt>Previsão</dt><dd>Regressão linear entre o logaritmo dos casos até o corte e o logaritmo do total da temporada, testada deixando uma temporada de fora de cada vez. Os casos até cada corte vêm de uma consulta SQL com CTE e funções de janela (sql/07_acumulado_por_corte.sql). O erro é o fator entre previsto e real (2 = metade ou o dobro).</dd></div>
         <div><dt>Estatística</dt><dd>Intervalo de 95% do erro mediano por bootstrap ($sorteios sorteios das temporadas, semente fixa). Comparação com chutar a média nas mesmas temporadas, por teste exato de permutação pareado. Acerto de epidemia com intervalo exato de Clopper-Pearson.</dd></div>
-        <div><dt>Cuidados</dt><dd>São só $temporadas temporadas. O SINAN não traz chuva nem temperatura. Os dados de 2026 são preliminares e os casos entram com atraso. Sem população, os números são contagens, não taxas. Esta página descreve o histórico e não traz orientação médica.</dd></div>
+        <div><dt>Cuidados</dt><dd>São só $temporadas temporadas. O SINAN não traz chuva nem temperatura. Os dados de 2026 são preliminares e os casos entram com atraso. Sem população, os números são contagens de casos. Esta página descreve o histórico e não traz orientação médica.</dd></div>
       </dl>
       <div class="acoes">
         <a class="botao botao-principal" href="https://github.com/CarvalhoO3/dengue-campinas">Ver o código no GitHub</a>
@@ -560,7 +560,7 @@ img.reserva + img.reserva { margin-top: 1rem; }
   </section>
 
   <footer class="rodape">
-    <p>Fonte: SINAN, Ministério da Saúde, dados abertos, licença CC BY. Análise de dados históricos, sem orientação médica.</p>
+    <p>Fonte: SINAN, Ministério da Saúde, Portal de Dados Abertos do SUS. Análise de dados históricos, sem orientação médica.</p>
     <p>Luan Carvalho · SQL (SQLite) · Python (pandas, NumPy, matplotlib)</p>
   </footer>
 </main>

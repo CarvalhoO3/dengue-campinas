@@ -541,6 +541,8 @@ def calcular_numeros(r, previsao, pico_tipico, fev):
         "acerto_epid_ic_sup": br(100 * acerto_ic[1], 0),
         "epid_detectadas_se8": inteiro((fev["epidemia_real"] & fev["epidemia_prevista"]).sum()),
         "falsos_alarmes_se8": inteiro((~fev["epidemia_real"] & fev["epidemia_prevista"]).sum()),
+        # régua de comparação: a regra que nunca aponta epidemia acerta todas as temporadas menores
+        "acerto_nunca_epidemia": inteiro((~fev["epidemia_real"]).sum()),
         "epid_perdidas": " e ".join(rotulo_temporada(x) for x in
                                     fev.loc[fev["epidemia_real"] & ~fev["epidemia_prevista"], "temporada"]),
         "erro_se10": br(previsao.loc[previsao["semana_corte"] == 10, "erro_mediano_fator"].iloc[0], 2),
@@ -582,8 +584,10 @@ def calcular_numeros(r, previsao, pico_tipico, fev):
         f"de {t['erro_se8_ic_inf']} a {t['erro_se8_ic_sup']} vezes. O modelo errou menos que a média em "
         f"{t['melhor_que_media_se8']} das {t['temporadas']} temporadas (teste exato de permutação pareado: "
         f"p = {t['p_se8_uni']} unilateral, {t['p_se8_bi']} bilateral). Separando epidemia (20 mil casos ou mais) "
-        f"de temporada menor, acertou {t['acerto_epid_se8']} de {t['temporadas']} (intervalo exato de 95%: "
-        f"{t['acerto_epid_ic_inf']}% a {t['acerto_epid_ic_sup']}%). Deixou passar {t['epid_perdidas']}, e "
+        f"de temporada menor, reconheceu {t['epid_detectadas_se8']} das {t['n_epidemias']} epidemias e deixou passar "
+        f"{t['epid_perdidas']}. No total acertou {t['acerto_epid_se8']} de {t['temporadas']} temporadas (intervalo "
+        f"exato de 95%: {t['acerto_epid_ic_inf']}% a {t['acerto_epid_ic_sup']}%), contra "
+        f"{t['acerto_nunca_epidemia']} de {t['temporadas']} da regra que nunca aponta epidemia; "
         f"{'nenhuma temporada menor foi apontada como epidemia' if t['falsos_alarmes_se8'] == '0' else t['falsos_alarmes_se8'] + ' temporadas menores foram apontadas como epidemia'}. São só {t['temporadas']} temporadas, então é uma régua aproximada. Isso dá cerca "
         f"de {t['semanas_antes_se8']} semanas de antecedência em relação ao pico típico.",
         f"Vizinhos: nas epidemias, os outros 19 municípios da Região Metropolitana, somados, fizeram o pico "
@@ -609,7 +613,8 @@ def destaques(t):
     """Os 3 números principais, já formatados, com texto que se entende sozinho."""
     return [
         {"numero": f"{t['semanas_antes_se8']} semanas",
-         "texto": "de antecedência: o fim de fevereiro já mostra o tamanho da temporada"},
+         "texto": f"de antecedência: o fim de fevereiro dá uma estimativa do tamanho da temporada, que "
+                  f"reconheceu {t['epid_detectadas_se8']} das {t['n_epidemias']} epidemias"},
         {"numero": f"{t['pct_casos_epidemias']}%",
          "texto": f"dos casos de dengue de Campinas vieram de {t['n_epidemias']} das {t['temporadas']} temporadas"},
         {"numero": f"{t['erro_se8']} vezes",

@@ -2,7 +2,7 @@
 
 Português | [English](README.en.md)
 
-Dá, com margem larga. Com os casos de janeiro até a semana epidemiológica 8 (fim de fevereiro), uma regressão simples prevê o tamanho da temporada com erro típico de **1,95 vezes** para mais ou para menos (intervalo de 95% por bootstrap: 1,49 a 2,98 vezes). Quem só chuta a média das outras temporadas erra 3,96 vezes. Como alarme de epidemia, a conta acertou 11 das 13 temporadas (intervalo exato de 95%: 55% a 98%), nunca chamou de epidemia uma temporada menor e deixou passar duas: 2013/14 e 2018/19. A resposta chega cerca de 7 semanas antes do pico típico, que cai perto de 12 de abril.
+Em parte, e com margem de erro larga. Com os casos de janeiro até a semana epidemiológica 8 (fim de fevereiro), uma regressão simples prevê o tamanho da temporada com erro típico de **1,95 vezes** para mais ou para menos (intervalo de 95% por bootstrap: 1,49 a 2,98 vezes). Quem só chuta a média das outras temporadas erra 3,96 vezes, mas com 13 temporadas essa diferença não passa no teste bilateral (p = 0,078). Como alarme, a conta reconheceu **3 das 5 epidemias** e deixou passar 2013/14 e 2018/19. Somando as temporadas menores, acertou 11 de 13; a regra que nunca aponta epidemia acertaria 8 de 13. A estimativa chega cerca de 7 semanas antes do pico típico, que cai perto de 12 de abril.
 
 São 340.187 casos prováveis de dengue de moradores de Campinas em 13 temporadas (2013/14 a 2025/26), das notificações do SINAN. O calendário semana a semana, as temporadas e o teste da previsão estão no [painel interativo](https://carvalhoo3.github.io/dengue-campinas/painel.html).
 
@@ -34,7 +34,7 @@ Mudei o corte para os casos de janeiro em diante e fui avançando a semana. O re
 | janeiro até a semana 10 | 5 | 1,87 vezes | 1,38 a 2,49 | 9 de 13 | 0,015 | 11 de 13 |
 | janeiro até a semana 12 | 3 | 1,53 vezes | 1,14 a 2,12 | 12 de 13 | 0,004 | 12 de 13 |
 
-O erro cai a cada corte, e a folga até o pico também. Fiquei com a semana 8.
+O erro cai a cada corte, e a folga até o pico também. Fiquei com a semana 8. Na última coluna, a régua de comparação é a regra que nunca aponta epidemia: ela acerta 8 de 13, porque 8 das 13 temporadas foram menores.
 
 ![Erro típico da previsão em cada ponto de corte, com o intervalo de 95% de cada um](graficos/antecedencia.png)
 
@@ -83,11 +83,11 @@ Como o acumulado só cresce, o `MAX` de cada grupo é o valor no corte. Para nã
 
 Com 13 temporadas, cada número tem incerteza grande, e preferi mostrar isso a esconder.
 
-O intervalo do erro típico vem de bootstrap: sorteei 10.000 vezes, com reposição, as 13 temporadas já testadas e recalculei a mediana em cada sorteio (semente fixa, então o resultado se repete). Com tão poucos pontos a mediana sorteada só pode assumir os 13 valores observados, então o intervalo é grosseiro. Na semana 8 ele vai de 1,49 a 2,98 vezes; o teto fica abaixo dos 3,96 de chutar a média.
+O intervalo do erro típico vem de bootstrap: sorteei 10.000 vezes, com reposição, as 13 temporadas já testadas e recalculei a mediana em cada sorteio (semente fixa, então o resultado se repete). Com tão poucos pontos a mediana sorteada só pode assumir os 13 valores observados, então o intervalo é grosseiro. Na semana 8 ele vai de 1,49 a 2,98 vezes. Esse intervalo é só do erro do modelo e não serve para comparar com a média; a comparação está no teste abaixo.
 
 A comparação com a média é justa porque as duas previsões são feitas nas mesmas temporadas, cada uma sem ver a temporada prevista. Para testar se o modelo erra menos, usei um teste exato de permutação pareado: em cada temporada calculei a diferença entre os dois erros (em log) e listei as 8.192 maneiras de trocar os sinais dessas 13 diferenças. Na semana 8 o p é 0,039 na hipótese de que o modelo é melhor e 0,078 no teste bilateral. O modelo ganhou da média em 8 das 13 temporadas. Perdeu em 2015/16, 2018/19, 2021/22, 2022/23 e 2025/26; tirando 2018/19, eram temporadas de tamanho médio, em que chutar a média já acerta bem. O pior caso foi 2021/22: 180 casos até a semana 8, previsão de 1.546 e fechamento com 10.858, 7,02 vezes acima ([`resultados/09_previsao_fevereiro_por_temporada.csv`](resultados/09_previsao_fevereiro_por_temporada.csv)).
 
-O acerto de "epidemia ou não" (11 de 13) tem intervalo exato de Clopper-Pearson de 55% a 98%. As duas epidemias perdidas foram subestimadas: 2013/14 teve 1.473 casos até a semana 8, previsão de 14.236 e fechou com 42.465; 2018/19 teve 431, previsão de 4.020 e fechou com 26.139. Nas duas o pico veio mais tarde que o típico (semanas 16 e 19).
+O acerto de "epidemia ou não" (11 de 13) tem intervalo exato de Clopper-Pearson de 55% a 98%, e boa parte dele vem das temporadas menores: a regra que nunca aponta epidemia já acerta 8 de 13, o mesmo que o corte de agosto a dezembro. Nas epidemias, a conta reconheceu 3 das 5. Não chamar de epidemia nenhuma temporada menor também diz pouco, porque a conta quase nunca aponta epidemia. As duas epidemias perdidas foram subestimadas: 2013/14 teve 1.473 casos até a semana 8, previsão de 14.236 e fechou com 42.465; 2018/19 teve 431, previsão de 4.020 e fechou com 26.139. Nas duas o pico veio mais tarde que o típico (semanas 16 e 19).
 
 ## Decisões que tomei, e as que eu mudaria
 
@@ -131,7 +131,7 @@ Trocar contagem por taxa com as estimativas de população do IBGE, para compara
 
 Os dados vêm do conjunto [Arboviroses: Dengue, no Portal de Dados Abertos do SUS](https://dadosabertos.saude.gov.br/dataset/arboviroses-dengue) (SINAN, Ministério da Saúde), um CSV compactado por ano, de `DENGBR13.csv.zip` a `DENGBR26.csv.zip`, baixados em 07/12/2026.
 
-A página do conjunto informa a licença "Creative Commons Atribuição" (CC BY). Como dado aberto do governo federal, vale também o [Decreto 8.777/2016](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm) (art. 2º, III, e art. 3º, IV): reuso livre, citando a fonte. O rodapé do portal mostra outro aviso, Creative Commons Atribuição-SemDerivações 3.0, que vale para os textos e as páginas do site. Este projeto usa só os dados, não copia texto do site e publica apenas números agregados. Do arquivo, o `analise.py` guarda só município, semana dos primeiros sintomas, classificação, internação e evolução; nada que identifique uma pessoa entra no banco, que fica em `dados/`, fora do Git.
+O reuso se apoia no [Decreto 8.777/2016](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm) (art. 2º, III, e art. 3º, IV), que trata dos dados abertos do governo federal e prevê o reuso citando a fonte. Na consulta de 14/12/2026, a página do conjunto não informava uma licença própria: o campo de licença mostra só um texto genérico. O rodapé do portal diz: "Todo o conteúdo deste site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0". Este projeto não copia texto do site, publica apenas números agregados e cita a fonte. Do arquivo, o `analise.py` guarda só município, semana dos primeiros sintomas, classificação, internação e evolução; nada que identifique uma pessoa entra no banco, que fica em `dados/`, fora do Git.
 
 O código está sob a [licença MIT](LICENSE).
 

@@ -2,7 +2,7 @@
 
 [Português](README.md) | English
 
-Yes, with a wide margin. Using cases from January up to epidemiological week 8 (end of February), a simple regression predicts the size of the season with a typical error of **1.95 times** either way (95% bootstrap interval: 1.49 to 2.98 times). Guessing the average of the other seasons misses by 3.96 times. As an epidemic alarm, it was right in 11 of 13 seasons (exact 95% interval: 55% to 98%), never flagged a smaller season as an epidemic and missed two: 2013/14 and 2018/19. The answer arrives about 7 weeks before the typical peak, around April 12.
+Partly, and with a wide error margin. Using cases from January up to epidemiological week 8 (end of February), a simple regression predicts the size of the season with a typical error of **1.95 times** either way (95% bootstrap interval: 1.49 to 2.98 times). Guessing the average of the other seasons misses by 3.96 times, but with 13 seasons that difference does not pass the two-sided test (p = 0.078). As an epidemic alarm, it caught **3 of the 5 epidemics** and missed 2013/14 and 2018/19. Counting the smaller seasons too, it was right in 11 of 13; a rule that never calls an epidemic would be right in 8 of 13. The estimate arrives about 7 weeks before the typical peak, around April 12.
 
 The data: 340,187 probable dengue cases among residents of Campinas, Brazil, over 13 seasons (2013/14 to 2025/26), from SINAN notifications. The week-by-week calendar and the forecast test are in the [interactive dashboard](https://carvalhoo3.github.io/dengue-campinas/painel.html) (in Portuguese).
 
@@ -32,7 +32,7 @@ It failed. Log correlation 0.45, typical error 7.91 times, worse than guessing t
 | January to week 10 | 5 | 1.87 times | 1.38 to 2.49 | 9 of 13 | 0.015 | 11 of 13 |
 | January to week 12 | 3 | 1.53 times | 1.14 to 2.12 | 12 of 13 | 0.004 | 12 of 13 |
 
-Source: [`resultados/08_previsao_tamanho.csv`](resultados/08_previsao_tamanho.csv). The error drops with each cutoff, and so does the lead time. I kept week 8.
+Source: [`resultados/08_previsao_tamanho.csv`](resultados/08_previsao_tamanho.csv). The error drops with each cutoff, and so does the lead time. I kept week 8. In the last column, the baseline is a rule that never calls an epidemic: it gets 8 of 13, because 8 of the 13 seasons were smaller.
 
 ## The query behind the forecast
 
@@ -40,11 +40,11 @@ Cumulative cases at each cutoff come from [`sql/07_acumulado_por_corte.sql`](sql
 
 ## How much to trust the 1.95
 
-The interval comes from a bootstrap: 10,000 resamples of the 13 tested seasons, recomputing the median each time, with a fixed seed. With 13 points the interval is coarse. At week 8 it runs from 1.49 to 2.98; its top stays below the 3.96 of guessing the average.
+The interval comes from a bootstrap: 10,000 resamples of the 13 tested seasons, recomputing the median each time, with a fixed seed. With 13 points the interval is coarse. At week 8 it runs from 1.49 to 2.98. That interval covers the model error only and cannot be compared with the average; the comparison is the test below.
 
 The comparison with the average is fair because both forecasts are made on the same seasons, each without seeing the season it predicts. An exact paired permutation test (all 8,192 sign flips of the 13 log-error differences) gives p = 0.039 one-sided and 0.078 two-sided at week 8. The model beat the average in 8 of 13 seasons. It lost in 2015/16, 2018/19, 2021/22, 2022/23 and 2025/26; apart from 2018/19 these were mid-sized seasons, where the average is already close. The worst case was 2021/22: 180 cases by week 8, a forecast of 1,546 and a final count of 10,858, 7.02 times higher ([`resultados/09_previsao_fevereiro_por_temporada.csv`](resultados/09_previsao_fevereiro_por_temporada.csv)).
 
-The epidemic call (11 of 13) has an exact Clopper-Pearson interval of 55% to 98%. Both missed epidemics were underestimated and peaked later than usual (weeks 16 and 19).
+The epidemic call (11 of 13) has an exact Clopper-Pearson interval of 55% to 98%, and much of it comes from the smaller seasons: a rule that never calls an epidemic already gets 8 of 13, the same as the August to December cutoff. Among epidemics, it caught 3 of 5. Never flagging a smaller season says little too, since the model rarely calls an epidemic at all. Both missed epidemics were underestimated and peaked later than usual (weeks 16 and 19).
 
 ## Choices I made
 
@@ -66,7 +66,7 @@ Correct the reporting delay of the latest weeks (nowcasting) before running the 
 
 ## Source and license
 
-Data: [Arboviroses: Dengue, SUS Open Data Portal](https://dadosabertos.saude.gov.br/dataset/arboviroses-dengue) (SINAN, Brazilian Ministry of Health), files `DENGBR13.csv.zip` to `DENGBR26.csv.zip`, downloaded on 2026-12-07. The dataset page lists "Creative Commons Atribuição" (CC BY), and federal open data also falls under [Decree 8,777/2016](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm) (free reuse, citing the source). The portal footer notice (CC BY-ND 3.0) covers the site's texts and pages. Only aggregated numbers are published; no personal data is stored.
+Data: [Arboviroses: Dengue, SUS Open Data Portal](https://dadosabertos.saude.gov.br/dataset/arboviroses-dengue) (SINAN, Brazilian Ministry of Health), files `DENGBR13.csv.zip` to `DENGBR26.csv.zip`, downloaded on 2026-12-07. Reuse relies on [Decree 8,777/2016](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm) (art. 2, III, and art. 3, IV), the federal open data policy, which allows reuse citing the source. When checked on 2026-12-14, the dataset page showed no license of its own, only a generic placeholder in the license field. The portal footer reads: "Todo o conteúdo deste site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0" (all content on this site is published under CC BY-ND 3.0). Only aggregated numbers are published, with the source cited; no personal data is stored.
 
 Code: [MIT license](LICENSE).
 

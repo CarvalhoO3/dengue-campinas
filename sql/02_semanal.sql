@@ -1,5 +1,7 @@
 -- Série semanal para os gráficos: Campinas, o resto da Região Metropolitana de
 -- Campinas (19 municípios) e o resto do estado de SP, de ago/2013 até o último dado.
+-- As 2 últimas semanas com casos ficam de fora, o mesmo corte de 06_temporada_atual.sql,
+-- porque os casos recentes ainda estão sendo digitados.
 WITH por_semana AS (
     SELECT n.se,
            SUM(n.municipio = '350950')                                       AS campinas,
@@ -17,5 +19,7 @@ SELECT s.temporada, s.semana_temporada, s.ano, s.semana, s.se, s.inicio,
 FROM semanas s
 LEFT JOIN por_semana p ON p.se = s.se
 WHERE s.temporada >= 2014
-  AND s.se <= (SELECT MAX(se) FROM notificacoes WHERE municipio = '350950')
+  AND s.se <= (SELECT se FROM semanas
+               WHERE se < (SELECT MAX(se) FROM notificacoes WHERE municipio = '350950')
+               ORDER BY se DESC LIMIT 1 OFFSET 1)
 ORDER BY s.se;
